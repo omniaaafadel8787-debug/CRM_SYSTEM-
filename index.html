@@ -97,6 +97,7 @@
       font-size: 0.85rem;
     }
 
+    /* شاشة الدخول */
     #authScreen {
       min-height: 100vh;
       display: flex;
@@ -159,6 +160,7 @@
       box-shadow: 0 0 0 3px #195e8e18;
     }
 
+    /* التطبيق الرئيسي */
     #appShell { display: none; min-height: 100vh; flex-direction: column; }
 
     .topbar {
@@ -224,6 +226,7 @@
       max-width: 100%;
     }
 
+    /* قائمة الأقسام الجانبية */
     .drawer {
       width: 255px;
       background: var(--bg-card);
@@ -265,6 +268,7 @@
       color: #fff;
     }
 
+    /* أزرار التواصل المكدسة يمين الشاشة */
     .floating-contact {
       position: fixed;
       left: 14px;
@@ -291,6 +295,7 @@
     .float-wa { background: #16a34a; }
     .float-calc { background: var(--accent); }
 
+    /* زر سحب الشيت أسفل اليسار */
     .bottom-sheet-fab {
       position: fixed;
       left: 14px;
@@ -363,6 +368,7 @@
     .badge-warn { background: var(--warn-soft); color: var(--warn); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
 
+    /* صندوق الحاسبة الفورية */
     .calc-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -385,6 +391,7 @@
     .calc-stat span { display: block; font-size: 0.75rem; color: var(--text-muted); }
     .calc-stat strong { font-size: 0.96rem; color: var(--primary); }
 
+    /* الجداول */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td {
@@ -398,6 +405,7 @@
     tr.row-warn-7 { background: #fffbeb; }
     tr.row-danger-14 { background: #fef2f2; }
 
+    /* الشات */
     .chat-box {
       max-height: 360px;
       overflow-y: auto;
@@ -425,6 +433,7 @@
     .msg-meta { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 3px; }
     .msg-img { max-width: 220px; border-radius: 8px; margin-top: 6px; display: block; }
 
+    /* مودال */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -456,6 +465,7 @@
 </head>
 <body>
 
+  <!-- شاشة الدخول -->
   <div id="authScreen">
     <div class="auth-card">
       <div class="brand-badge">
@@ -484,6 +494,7 @@
     </div>
   </div>
 
+  <!-- التطبيق الرئيسي -->
   <div id="appShell">
     <header class="topbar">
       <div class="topbar-left">
@@ -516,6 +527,7 @@
       </aside>
 
       <main class="content-area">
+        <!-- 1. لوحة المتابعة -->
         <section id="sec-dashboard" class="section-view active">
           <div class="section-header">
             <h2>لوحة المتابعة السريعة</h2>
@@ -532,6 +544,7 @@
             <div class="card"><div style="color:var(--text-muted); font-size:0.82rem;">شركات تحتاج متابعة (+7 أيام)</div><strong id="kpiFollowup" style="font-size:1.5rem; color:var(--danger);">0</strong></div>
           </div>
 
+          <!-- حاسبة إلكترونية مباشرة في لوحة المتابعة -->
           <div class="card">
             <h3 style="font-size:1rem; margin-bottom:6px;">🧮 حاسبة خطة السداد الفورية</h3>
             <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
@@ -541,6 +554,7 @@
           </div>
         </section>
 
+        <!-- 2. المتاح للبيع -->
         <section id="sec-sale" class="section-view">
           <div class="section-header">
             <h2>الوحدات المتاحة للبيع (سكني وتجاري)</h2>
@@ -577,6 +591,7 @@
           </div>
         </section>
 
+        <!-- 3. الريسيل -->
         <section id="sec-resale" class="section-view">
           <div class="section-header">
             <h2>وحدات الريسيل (Resale)</h2>
@@ -598,6 +613,7 @@
           </div>
         </section>
 
+        <!-- 4. طلبات العملاء -->
         <section id="sec-requests" class="section-view">
           <div class="section-header">
             <h2>طلبات العملاء (Leads & Requests)</h2>
@@ -609,6 +625,7 @@
           <div id="list-req" class="cards-grid"></div>
         </section>
 
+        <!-- 5. الشركات (Owners ملاك/مطورين + Brokers شركات تسويق) -->
         <section id="sec-companies" class="section-view">
           <div class="section-header">
             <h2>الشركات العقارية (Owners ملاك/مطورين — Brokers تسويق)</h2>
@@ -652,6 +669,7 @@
           </div>
         </section>
 
+        <!-- 6. المواعيد -->
         <section id="sec-appointments" class="section-view">
           <div class="section-header">
             <h2>المواعيد والمعاينات (AM / PM)</h2>
@@ -668,6 +686,7 @@
           <div id="appointmentsList" class="cards-grid"></div>
         </section>
 
+        <!-- 7. المشاريع والسكريبتات -->
         <section id="sec-scripts" class="section-view">
           <div class="section-header">
             <h2>المشاريع والسكريبتات البيعية</h2>
@@ -685,6 +704,7 @@
           <div id="scriptsList" class="cards-grid"></div>
         </section>
 
+        <!-- 8. مولد الإعلانات -->
         <section id="sec-ads" class="section-view">
           <div class="section-header">
             <h2>مولد الإعلانات المرتبط بالوحدات والحاسبة</h2>
@@ -702,6 +722,7 @@
           </div>
         </section>
 
+        <!-- 9. شات الفريق والملفات -->
         <section id="sec-chat" class="section-view">
           <div class="section-header">
             <h2>شات الفريق والمرفقات (عام وخاص)</h2>
@@ -727,6 +748,7 @@
           </div>
         </section>
 
+        <!-- 10. البرودكاست -->
         <section id="sec-broadcast" class="section-view">
           <div class="section-header">
             <h2>حملات البرودكاست</h2>
@@ -741,6 +763,7 @@
           <div id="broadcastList" class="cards-grid"></div>
         </section>
 
+        <!-- 11. الإعدادات والفريق -->
         <section id="sec-settings" class="section-view">
           <div class="section-header">
             <h2>إعدادات المساحة وفريق العمل</h2>
@@ -774,18 +797,21 @@
       </main>
     </div>
 
+    <!-- أزرار التواصل المكدسة يمين الشاشة -->
     <div class="floating-contact no-print">
       <button class="float-btn float-calc" title="حاسبة السداد" onclick="openQuickCalcModal()">🧮</button>
       <a id="floatCallBtn" class="float-btn float-call" title="اتصال" href="tel:">📞</a>
       <a id="floatWaBtn" class="float-btn float-wa" title="واتساب" href="https://wa.me/" target="_blank" rel="noopener">💬</a>
     </div>
 
+    <!-- زر سحب الشيت أسفل اليسار -->
     <button class="bottom-sheet-fab no-print" onclick="document.getElementById('sheetFileInput').click()">
       📥 سحب شيت
     </button>
     <input id="sheetFileInput" type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleSheetUpload(event)" />
   </div>
 
+  <!-- مودال إضافة/تعديل وحدة أو طلب -->
   <div id="recordModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -836,6 +862,7 @@
         </div>
       </div>
 
+      <!-- حقول نظام السداد والحاسبة اللحظية -->
       <div class="calc-box">
         <strong style="font-size:0.9rem; color:var(--primary);">🧮 بيانات نظام السداد والحساب اللحظي</strong>
         <div class="grid-4" style="margin-top:8px;">
@@ -881,6 +908,7 @@
     </div>
   </div>
 
+  <!-- مودال حاسبة السداد السريعة لأي وحدة -->
   <div id="quickCalcModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -891,6 +919,7 @@
     </div>
   </div>
 
+  <!-- مودال إضافة/تعديل شركة -->
   <div id="companyModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -947,6 +976,9 @@
   </div>
 
   <script>
+    // ==========================================
+    // إعدادات Supabase والاتصال
+    // ==========================================
     const SUPABASE_URL = 'https://wasxoxtuejwgbyurmdbz.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_lwjcxGQuHY-fuk7If-P9jw_KuS11kRE';
     const STORAGE_BUCKET = 'chat_attachments';
@@ -960,6 +992,7 @@
       console.warn('Supabase init fallback:', e);
     }
 
+    // نطاق الأكواد المعتمد: MGR-2026..MGR-2075 و SLS-2026..SLS-2045
     function parseAccessCode(rawCode) {
       const code = (rawCode || '').trim().toUpperCase();
       const mgrMatch = code.match(/^MGR-(\d{4})$/);
@@ -975,6 +1008,7 @@
       return { valid: false };
     }
 
+    // حالة التطبيق
     let state = {
       session: null,
       records: [],
@@ -1096,6 +1130,9 @@
       }
     }
 
+    // ==========================================
+    // الدخول والخروج
+    // ==========================================
     function handleLogin() {
       const name = document.getElementById('loginName').value.trim();
       const codeRaw = document.getElementById('loginCode').value.trim();
@@ -1139,6 +1176,9 @@
       location.reload();
     }
 
+    // ==========================================
+    // التنقل والأدوات الجانبية
+    // ==========================================
     function toggleDrawer() {
       document.getElementById('sideDrawer').classList.toggle('open');
     }
@@ -1166,11 +1206,15 @@
       document.getElementById('floatWaBtn').href = wa ? `https://wa.me/${wa}` : 'https://wa.me/';
     }
 
+    // ==========================================
+    // الحاسبة الإلكترونية لخطة السداد
+    // ==========================================
     function calculatePaymentPlan({ price, dpPct, years, annualVal, quarterlyVal }) {
       const total = Math.max(0, Number(price) || 0);
       const pct = Math.max(0, Math.min(100, Number(dpPct) || 0));
       const yrs = Math.max(0, Number(years) || 0);
 
+      // إذا أدخل المستخدم رقماً أقل من أو يساوي 100 كدفعة سنوية/ربع سنوية نعتبره نسبة مئوية، وإلا مبلغ مباشر
       let annualTotal = 0;
       const annInput = Math.max(0, Number(annualVal) || 0);
       if (annInput > 0 && yrs > 0) {
@@ -1307,6 +1351,9 @@
       document.getElementById('quickCalcModal').classList.add('open');
     }
 
+    // ==========================================
+    // الوحدات والطلبات (المتاح للبيع + الريسيل + الطلبات)
+    // ==========================================
     function detectSegment(textOrType, currentSeg) {
       if (currentSeg === 'commercial' || currentSeg === 'residential') return currentSeg;
       const t = (textOrType || '').toLowerCase();
@@ -1483,11 +1530,15 @@
       renderRecordsSection(category);
     }
 
+    // ==========================================
+    // سحب شيتات Excel / CSV (أفقي ورأسي ومتعدد التبويبات)
+    // ==========================================
     function parseSheetMatrix(rows) {
       if (!Array.isArray(rows) || !rows.length) return [];
       const cleanRows = rows.filter(r => Array.isArray(r) && r.some(c => String(c || '').trim() !== ''));
       if (cleanRows.length < 2) return [];
 
+      // إذا كانت الصفوف الأولى تمثل مفاتيح رأسية (Key : Value)
       const isVerticalKeyVal = cleanRows.every(r => r.filter(c => String(c || '').trim() !== '').length === 2);
       if (isVerticalKeyVal) {
         const obj = {};
@@ -1578,6 +1629,9 @@
       reader.readAsArrayBuffer(file);
     }
 
+    // ==========================================
+    // الشركات (Owners و Brokers + تنبيهات 7 و 14 يوم)
+    // ==========================================
     function openCompanyModal(comp = null) {
       document.getElementById('compId').value = comp?.id || '';
       document.getElementById('compRole').value = comp?.company_role || 'owner';
@@ -1714,6 +1768,9 @@
       alert(`تمت إضافة ${added} شركة إلى قائمة البرودكاست.`);
     }
 
+    // ==========================================
+    // المواعيد والسكريبتات والإعلانات والبرودكاست
+    // ==========================================
     async function addAppointment() {
       const title = document.getElementById('apptTitle').value.trim();
       if (!title) return;
@@ -1858,6 +1915,9 @@
       }).join('');
     }
 
+    // ==========================================
+    // الشات العام والخاص + رفع المرفقات إلى chat_attachments
+    // ==========================================
     function refreshChatRecipients() {
       const sel = document.getElementById('chatRecipient');
       if (!sel) return;
@@ -1958,6 +2018,9 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    // ==========================================
+    // الإعدادات والفريق
+    // ==========================================
     function renderSettings() {
       document.getElementById('setUserName').value = state.settings.user_name || state.session?.name || '';
       document.getElementById('setPhone').value = state.settings.phone || state.session?.phone || '';
@@ -1995,6 +2058,9 @@
       alert('تم حفظ الإعدادات.');
     }
 
+    // ==========================================
+    // تحديث المؤشرات والعرض العام
+    // ==========================================
     function updateKPIs() {
       document.getElementById('kpiSale').textContent = state.records.filter(r => r.category === 'sale').length;
       document.getElementById('kpiResale').textContent = state.records.filter(r => r.category === 'resale').length;
@@ -2027,6 +2093,7 @@
       window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
     }
 
+    // استرجاع الجلسة تلقائياً إن وُجدت
     (function init() {
       try {
         const saved = localStorage.getItem('KEYORA_SESSION');
