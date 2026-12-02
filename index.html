@@ -3,1842 +3,2041 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F3D2E" />
-  <title>KEYORA CRM</title>
+  <title>KEYORA CRM — نظام إدارة العقارات والمبيعات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --emerald: #0F3D2E;
-      --emerald-dark: #09271D;
-      --gold: #F4C95D;
-      --gold-soft: #F9F5E8;
-      --gold-border: #E2CE8B;
-      --bg: #F4F7F5;
-      --card: #FFFFFF;
-      --text: #13221C;
-      --muted: #5A6A63;
-      --border: #DCE5E0;
+      --bg-app: #f3f5f9;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --primary: #0f3d5e;
+      --primary-2: #195e8e;
+      --accent: #c88a2b;
+      --accent-soft: #fdf4e4;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe3ee;
+      --radius: 14px;
+      --shadow: 0 6px 22px rgba(15, 61, 94, 0.06);
     }
 
-    * { box-sizing: border-box; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.55;
       min-height: 100vh;
     }
 
-    /* شعار البرج والمفتاح الذكي */
-    .keyora-mark-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--emerald);
-      border: 1.5px solid rgba(244, 201, 93, 0.65);
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.92rem;
     }
 
-    .keyora-mark-lg {
-      width: 76px;
-      height: 76px;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 20px;
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: all 0.18s ease;
     }
 
-    .keyora-mark-sm {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      padding: 9px 15px;
+      font-weight: 600;
+    }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 13px;
+      font-weight: 600;
     }
 
-    /* شاشة الدخول */
-    .login-screen {
-      min-height: 100vh;
-      background: linear-gradient(165deg, var(--emerald-dark) 0%, var(--emerald) 48%, var(--bg) 48.2%, var(--bg) 100%);
-      padding: 20px 16px 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      position: relative;
-    }
-
-    .login-lang-top {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-    }
-
-    .login-brand-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
-      color: #FFFFFF;
-    }
-
-    .brand-title-pro {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #FFFFFF;
-      line-height: 1.2;
-    }
-
-    .brand-subtitle-pro {
-      margin: 0;
-      font-size: 13.5px;
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 8px 13px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--card);
-      border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: 0 12px 30px rgba(15, 61, 46, 0.14);
       border: 1px solid var(--border);
     }
+    .btn-soft:hover { background: #e2e8f0; }
 
-    .field-group {
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 7px 11px;
+      font-weight: 600;
+      border: 1px solid #fecaca;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      padding: 7px 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    #authScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #195e8e22, transparent 55%), var(--bg-app);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
       margin-bottom: 14px;
     }
 
-    .field-group label {
+    .brand-sub {
+      color: var(--accent);
+      font-size: 0.8rem;
+      background: #ffffff22;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
       display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--emerald);
-      margin-bottom: 6px;
-    }
-
-    .field-group input,
-    .field-group select,
-    .field-group textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #C9D6CF;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14px;
-      background: #FAFDFB;
-      color: var(--text);
-    }
-
-    .btn-primary-full {
-      width: 100%;
-      background: var(--emerald);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .login-hint {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.6;
-    }
-
-    /* الهيدر العلوي */
-    .app-shell {
-      display: none;
-      min-height: 100vh;
-    }
-
-    .app-header {
-      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: #FFFFFF;
-      padding: 14px 16px 16px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 6px 20px rgba(15, 61, 46, 0.16);
-    }
-
-    .header-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .header-right-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .header-btn-sections {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 11px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .header-btn-lang {
-      background: rgba(244, 201, 93, 0.16);
-      color: var(--gold);
-      border: 1px solid rgba(244, 201, 93, 0.45);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .header-left-brand {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-      text-align: right;
-    }
-
-    .header-user-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 2px;
-    }
-
-    .brand-title-header {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #FFFFFF;
-      line-height: 1.2;
-    }
-
-    .header-user-name {
-      font-size: 13px;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--gold);
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
-
-    .header-user-code {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .header-contacts-bar {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .header-actions-row {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .hdr-action-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      padding: 9px 8px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* القائمة الجانبية */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 26, 20, 0.48);
-      z-index: 900;
-      display: none;
-    }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      right: -340px;
-      width: 320px;
-      max-width: 88vw;
-      height: 100vh;
-      background: var(--card);
-      z-index: 950;
-      transition: right 0.25s ease;
-      overflow-y: auto;
-      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.18);
-    }
-
-    .side-drawer.open {
-      right: 0;
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .drawer-title-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .drawer-brand-name {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--emerald);
-    }
-
-    .drawer-user-code {
-      font-size: 12px;
-      font-weight: 700;
-      color: #8A6514;
-    }
-
-    .drawer-close-btn {
-      border: none;
-      background: rgba(15, 61, 46, 0.08);
-      color: var(--emerald);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .drawer-group-title {
-      padding: 12px 16px 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-    }
-
-    .drawer-item-btn {
+    .form-control {
       width: 100%;
-      border: none;
-      background: transparent;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 3px #195e8e18;
+    }
+
+    #appShell { display: none; min-height: 100vh; flex-direction: column; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
       padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      text-align: right;
-    }
-
-    .drawer-item-btn.active {
-      background: var(--emerald);
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-
-    .drawer-badge {
-      background: var(--gold-soft);
-      color: #7D5B12;
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 1px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    /* المحتوى الرئيسي والبطاقات */
-    .main-container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px 14px 48px;
-    }
-
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 61, 46, 0.05);
-    }
-
-    .section-title {
-      margin: 0 0 6px;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .section-sub {
-      margin: 0 0 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .toolbar-row {
-      display: flex;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .sync-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .sync-pill.offline {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    .btn-emerald {
-      background: var(--emerald);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-family: inherit;
-      font-size: 13px;
+    .main-layout {
+      display: flex;
+      flex: 1;
+      position: relative;
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 16px;
+      padding-left: 72px;
+      max-width: 100%;
+    }
+
+    .drawer {
+      width: 255px;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      padding: 14px 10px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .drawer {
+        position: fixed;
+        top: 60px;
+        right: -275px;
+        bottom: 0;
+        z-index: 50;
+        box-shadow: var(--shadow);
+        transition: right 0.22s ease;
+      }
+      .drawer.open { right: 0; }
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    .nav-item:hover { background: var(--bg-soft); }
+    .nav-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .floating-contact {
+      position: fixed;
+      left: 14px;
+      bottom: 76px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .float-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
       font-weight: 700;
-      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+      text-decoration: none;
     }
+    .float-call { background: var(--primary-2); }
+    .float-wa { background: #16a34a; }
+    .float-calc { background: var(--accent); }
 
-    .btn-gold-soft {
-      background: var(--gold-soft);
-      color: var(--emerald);
-      border: 1px solid var(--gold-border);
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-family: inherit;
-      font-size: 13px;
+    .bottom-sheet-fab {
+      position: fixed;
+      left: 14px;
+      bottom: 16px;
+      z-index: 45;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
       font-weight: 700;
-      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 61, 94, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .units-grid {
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 11px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 11px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 11px; }
+
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 12px;
     }
 
     .unit-card {
-      background: #FFFFFF;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      box-shadow: 0 3px 12px rgba(15,61,94,0.04);
     }
 
-    .unit-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .unit-project {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .unit-tag {
-      background: var(--gold-soft);
-      color: #7D5B12;
-      border: 1px solid var(--gold-border);
-      border-radius: 8px;
+    .badge {
+      display: inline-block;
       padding: 2px 8px;
-      font-size: 11.5px;
+      border-radius: 999px;
+      font-size: 0.76rem;
       font-weight: 700;
+    }
+    .badge-res { background: #e0f2fe; color: #0369a1; }
+    .badge-com { background: var(--accent-soft); color: var(--warn); }
+    .badge-ok { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .calc-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .calc-stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .calc-stat span { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .calc-stat strong { font-size: 0.96rem; color: var(--primary); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
       white-space: nowrap;
     }
+    th { background: var(--bg-soft); font-weight: 700; color: var(--primary); }
 
-    .unit-price-box {
-      background: #F4F8F6;
-      border: 1px solid #D9E6DF;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--emerald);
-    }
+    tr.row-warn-7 { background: #fffbeb; }
+    tr.row-danger-14 { background: #fef2f2; }
 
-    .unit-meta-list {
-      font-size: 12.5px;
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    .unit-note-pill {
-      background: #FFF8E6;
-      color: #8A5A00;
-      border: 1px solid #F0D28A;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* نافذة رسائل الفريق */
-    .chat-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 28, 22, 0.55);
-      z-index: 980;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    .chat-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      background: #FFFFFF;
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .chat-top {
-      background: var(--emerald);
-      color: #FFFFFF;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .chat-live-pill {
-      background: rgba(244, 201, 93, 0.2);
-      color: var(--gold);
-      border: 1px solid rgba(244, 201, 93, 0.5);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .chat-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px 12px;
-      background: #F7FAF8;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .chat-tab-btn {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chat-tab-btn.active {
-      background: var(--emerald);
-      color: #FFFFFF;
-      border-color: var(--emerald);
-    }
-
-    .chat-messages {
-      flex: 1;
+    .chat-box {
+      max-height: 360px;
       overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-height: 220px;
-    }
-
-    .chat-msg {
-      background: #F4F7F5;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
-
-    .chat-msg.mine {
-      background: #E5F3EC;
-      align-self: flex-start;
-      border: 1px solid #BFE0D0;
-    }
-
-    .chat-input-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-top: 1px solid var(--border);
-      background: #FFFFFF;
-    }
-
-    /* نافذة الاتصال السريع */
-    .call-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(10, 28, 22, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .call-modal-card {
-      width: 100%;
-      max-width: 390px;
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(15, 61, 46, 0.14);
-    }
-
-    .call-modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .call-modal-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .call-modal-close {
-      border: none;
-      background: rgba(15, 61, 46, 0.08);
-      color: var(--emerald);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .call-modal-subtitle {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .call-phone-display {
-      background: #F4F7F5;
-      border: 1px solid #D8E2DC;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--emerald);
-      direction: ltr;
       margin-bottom: 10px;
     }
-
-    .call-status-note {
-      min-height: 20px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #0F766E;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .call-modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-call-now {
-      background: var(--emerald);
-      color: #FFFFFF;
-      border: none;
+    .msg-bubble {
+      background: #fff;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 9px 12px;
+      max-width: 85%;
+    }
+    .msg-bubble.mine {
+      align-self: flex-start;
+      background: #e6f0f8;
+      border-color: #b8d4ea;
+    }
+    .msg-meta { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 3px; }
+    .msg-img { max-width: 220px; border-radius: 8px; margin-top: 6px; display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.22);
     }
 
-    .btn-copy-num {
-      background: var(--gold-soft);
-      color: var(--emerald);
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-wa-direct {
-      background: #16A34A;
-      color: #FFFFFF;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+    @media print {
+      .topbar, .drawer, .floating-contact, .bottom-sheet-fab, .no-print { display: none !important; }
+      .content-area { padding: 0; }
+      body { background: #fff; }
     }
   </style>
 </head>
 <body>
 
-  <!-- قالب اللوجو الرسمي المدمج -->
-  <template id="keyora-brand-svg">
-    <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="11" y="14" width="21" height="38" rx="3" fill="#FFFFFF" fill-opacity="0.95"/>
-      <rect x="15" y="19" width="4" height="4" rx="0.8" fill="#0F3D2E"/>
-      <rect x="23" y="19" width="4" height="4" rx="0.8" fill="#0F3D2E"/>
-      <rect x="15" y="27" width="4" height="4" rx="0.8" fill="#0F3D2E"/>
-      <rect x="23" y="27" width="4" height="4" rx="0.8" fill="#0F3D2E"/>
-      <rect x="15" y="35" width="4" height="4" rx="0.8" fill="#0F3D2E"/>
-      <rect x="23" y="35" width="4" height="4" rx="0.8" fill="#0F3D2E"/>
-      <circle cx="44" cy="23" r="8.5" stroke="#F4C95D" stroke-width="4.2" fill="#0F3D2E"/>
-      <circle cx="44" cy="23" r="3.2" fill="#F4C95D"/>
-      <rect x="41.9" y="31" width="4.2" height="21" rx="2" fill="#F4C95D"/>
-      <rect x="46" y="39" width="6.5" height="3.6" rx="1.5" fill="#F4C95D"/>
-      <rect x="46" y="46" width="5" height="3.6" rx="1.5" fill="#F4C95D"/>
-    </svg>
-  </template>
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="brand-badge">
+        <span>KEYORA CRM</span>
+        <span class="brand-sub">إصدار 2026</span>
+      </div>
+      <h2 style="font-size:1.15rem; margin-bottom:6px;">تسجيل الدخول إلى مساحة العمل</h2>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">
+        أكواد المديرين من <strong>MGR-2026</strong> إلى <strong>MGR-2075</strong> وأكواد السيلز من <strong>SLS-2026</strong> إلى <strong>SLS-2045</strong>.
+      </p>
 
-  <!-- 1. شاشة الدخول -->
-  <section id="loginScreen" class="login-screen" dir="rtl">
-    <div class="login-lang-top">
-      <button type="button" id="loginLangBtn" class="header-btn-lang" onclick="toggleLanguage()">English</button>
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input id="loginName" class="form-control" placeholder="مثال: أمنية فاضل" />
+      </div>
+      <div class="form-group">
+        <label>كود التفعيل (مدير MGR أو سيلز SLS)</label>
+        <input id="loginCode" class="form-control" placeholder="مثال: MGR-2026 أو SLS-2026" />
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف / واتساب</label>
+        <input id="loginPhone" class="form-control" placeholder="01xxxxxxxxx" />
+      </div>
+      <div id="authError" style="color:var(--danger); font-size:0.84rem; margin-bottom:10px; min-height:20px;"></div>
+      <button class="btn-primary" style="width:100%;" onclick="handleLogin()">دخول للنظام</button>
     </div>
+  </div>
 
-    <div class="login-brand-center">
-      <div class="keyora-mark-box keyora-mark-lg" data-brand-slot></div>
-      <h1 class="brand-title-pro">KEYORA CRM</h1>
-      <p class="brand-subtitle-pro">نظام إدارة المبيعات العقارية</p>
-    </div>
-
-    <form id="loginForm" class="login-card" onsubmit="handleLoginSubmit(event)">
-      <div class="field-group">
-        <label for="loginName">الاسم بالكامل *</label>
-        <input id="loginName" type="text" required placeholder="أدخل الاسم بالكامل" />
-      </div>
-
-      <div class="field-group">
-        <label for="loginPhone">رقم الموبايل / واتساب *</label>
-        <input id="loginPhone" type="tel" required placeholder="أدخل رقم الهاتف" />
-      </div>
-
-      <div class="field-group">
-        <label for="loginCode">كود التفعيل *</label>
-        <input id="loginCode" type="text" required placeholder="أدخل كود التفعيل" />
-      </div>
-
-      <button type="submit" class="btn-primary-full">تفعيل والدخول إلى KEYORA CRM</button>
-      <div class="login-hint">يتم حفظ بيانات الدخول تلقائياً على جهازك لمرة واحدة، ويعمل النظام أونلاين وأوفلاين.</div>
-    </form>
-  </section>
-
-  <!-- 2. التطبيق الرئيسي -->
-  <div id="appShell" class="app-shell" dir="rtl">
-    <header class="app-header">
-      <div class="header-top-row">
-        <!-- اليمين: الأقسام واللغة -->
-        <div class="header-right-controls">
-          <button type="button" class="header-btn-sections" onclick="toggleDrawer(true)">
-            <span>الأقسام</span>
-            <span>☰</span>
-          </button>
-          <button type="button" id="appLangBtn" class="header-btn-lang" onclick="toggleLanguage()">English</button>
+  <div id="appShell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-soft no-print" onclick="toggleDrawer()">☰ الأقسام</button>
+        <div class="brand-badge" style="margin:0; padding:6px 12px; font-size:0.95rem;">
+          <span>KEYORA CRM</span>
         </div>
-
-        <!-- اليسار: الاسم والكود واللوجو -->
-        <div class="header-left-brand">
-          <div class="header-user-meta">
-            <span class="brand-title-header">KEYORA CRM</span>
-            <span id="headerUserName" class="header-user-name"></span>
-            <span id="headerUserCode" class="header-user-code"></span>
-          </div>
-          <div class="keyora-mark-box keyora-mark-sm" data-brand-slot></div>
-        </div>
+        <span id="userBadge" class="user-chip"></span>
+        <span id="syncStatus" class="sync-pill">متصل بالسحابة 🟢</span>
       </div>
-
-      <div class="header-contacts-bar">
-        <span>هاتف: <strong id="headerPhoneText">—</strong></span>
-        <span>واتساب: <strong id="headerWaText">—</strong></span>
-      </div>
-
-      <div class="header-actions-row">
-        <button type="button" class="hdr-action-btn" onclick="openQuickCallModal(currentUser.phone, currentUser.name)">اتصال</button>
-        <button type="button" class="hdr-action-btn" onclick="openWhatsAppSafe(currentUser.phone)">واتساب</button>
-        <button type="button" class="hdr-action-btn" onclick="exportBackupJSON()">حفظ نسخة</button>
-        <button type="button" class="hdr-action-btn" onclick="openChatModal()">رسائل الفريق <span id="unreadChatBadge" class="drawer-badge">0</span></button>
+      <div class="topbar-right no-print">
+        <button class="btn-soft" onclick="window.print()">🖨️ طباعة / PDF</button>
+        <button class="btn-danger" onclick="logoutUser()">خروج</button>
       </div>
     </header>
 
-    <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-    <aside id="sectionsDrawer" class="side-drawer">
-      <div class="drawer-header">
-        <div class="drawer-brand-group">
-          <div class="keyora-mark-box keyora-mark-sm" data-brand-slot></div>
-          <div class="drawer-title-stack">
-            <span class="drawer-brand-name">KEYORA CRM</span>
-            <span id="drawerUserCode" class="drawer-user-code"></span>
+    <div class="main-layout">
+      <aside id="sideDrawer" class="drawer no-print">
+        <button class="nav-item active" data-sec="dashboard" onclick="switchSection('dashboard', this)">📊 لوحة المتابعة</button>
+        <button class="nav-item" data-sec="sale" onclick="switchSection('sale', this)">🏢 المتاح للبيع</button>
+        <button class="nav-item" data-sec="resale" onclick="switchSection('resale', this)">🔄 الريسيل (Resale)</button>
+        <button class="nav-item" data-sec="requests" onclick="switchSection('requests', this)">📝 طلبات العملاء</button>
+        <button class="nav-item" data-sec="companies" onclick="switchSection('companies', this)">🏗️ الشركات (Owners / Brokers)</button>
+        <button class="nav-item" data-sec="appointments" onclick="switchSection('appointments', this)">📅 المواعيد (AM/PM)</button>
+        <button class="nav-item" data-sec="scripts" onclick="switchSection('scripts', this)">📜 المشاريع والسكريبتات</button>
+        <button class="nav-item" data-sec="ads" onclick="switchSection('ads', this)">📣 مولد الإعلانات</button>
+        <button class="nav-item" data-sec="chat" onclick="switchSection('chat', this)">💬 شات الفريق والملفات</button>
+        <button class="nav-item" data-sec="broadcast" onclick="switchSection('broadcast', this)">📢 البرودكاست</button>
+        <button class="nav-item" data-sec="settings" onclick="switchSection('settings', this)">⚙️ الإعدادات والفريق</button>
+      </aside>
+
+      <main class="content-area">
+        <section id="sec-dashboard" class="section-view active">
+          <div class="section-header">
+            <h2>لوحة المتابعة السريعة</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="openRecordModal('sale')">+ إضافة وحدة للبيع</button>
+              <button class="btn-soft" onclick="openQuickCalcModal()">🧮 حاسبة السداد السريعة</button>
+            </div>
           </div>
-        </div>
-        <button type="button" class="drawer-close-btn" onclick="toggleDrawer(false)">✕</button>
-      </div>
 
-      <div class="drawer-group-title">الوحدات والعقارات</div>
-      <button type="button" class="drawer-item-btn active" data-sec="residential" onclick="switchSection('residential')">
-        <span>1. المتاح للبيع (سكني)</span>
-        <span id="cnt-residential" class="drawer-badge">0</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="commercial" onclick="switchSection('commercial')">
-        <span>2. بيع تجاري ومولات</span>
-        <span id="cnt-commercial" class="drawer-badge">0</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="resale" onclick="switchSection('resale')">
-        <span>3. ريسيل ولانشات</span>
-        <span id="cnt-resale" class="drawer-badge">0</span>
-      </button>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="card"><div style="color:var(--text-muted); font-size:0.82rem;">المتاح للبيع</div><strong id="kpiSale" style="font-size:1.5rem; color:var(--primary);">0</strong></div>
+            <div class="card"><div style="color:var(--text-muted); font-size:0.82rem;">وحدات الريسيل</div><strong id="kpiResale" style="font-size:1.5rem; color:var(--primary);">0</strong></div>
+            <div class="card"><div style="color:var(--text-muted); font-size:0.82rem;">طلبات العملاء</div><strong id="kpiReq" style="font-size:1.5rem; color:var(--primary);">0</strong></div>
+            <div class="card"><div style="color:var(--text-muted); font-size:0.82rem;">شركات تحتاج متابعة (+7 أيام)</div><strong id="kpiFollowup" style="font-size:1.5rem; color:var(--danger);">0</strong></div>
+          </div>
 
-      <div class="drawer-group-title">العملاء والمبيعات</div>
-      <button type="button" class="drawer-item-btn" data-sec="leads" onclick="switchSection('leads')">
-        <span>4. طلبات العملاء</span>
-        <span id="cnt-leads" class="drawer-badge">0</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="viewings" onclick="switchSection('viewings')">
-        <span>5. المعاينات AM/PM</span>
-        <span id="cnt-viewings" class="drawer-badge">0</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="commissions" onclick="switchSection('commissions')">
-        <span>6. العمولات المتوقعة</span>
-        <span id="cnt-commissions" class="drawer-badge">0</span>
-      </button>
+          <div class="card">
+            <h3 style="font-size:1rem; margin-bottom:6px;">🧮 حاسبة خطة السداد الفورية</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+              أدخل إجمالي سعر الوحدة ونسبة المقدم وعدد السنوات (وأي دفعة سنوية أو ربع سنوية) ليظهر لك الحساب فوراً.
+            </p>
+            <div id="dashCalcContainer"></div>
+          </div>
+        </section>
 
-      <div class="drawer-group-title">الشركات والأدوات</div>
-      <button type="button" class="drawer-item-btn" data-sec="projects" onclick="switchSection('projects')">
-        <span>7. دليل المشاريع والسداد</span>
-        <span id="cnt-projects" class="drawer-badge">0</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="ads" onclick="switchSection('ads')">
-        <span>8. مولد الإعلانات العقارية</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="owners" onclick="switchSection('owners')">
-        <span>9. شركات الأونرز (Owners)</span>
-        <span id="cnt-owners" class="drawer-badge">0</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="brokers" onclick="switchSection('brokers')">
-        <span>10. شركات الوسطاء (Brokers)</span>
-        <span id="cnt-brokers" class="drawer-badge">0</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="guides" onclick="switchSection('guides')">
-        <span>11. الشروحات والتعليمات</span>
-      </button>
-      <button type="button" class="drawer-item-btn" data-sec="reports" onclick="switchSection('reports')">
-        <span>12. تقارير الأداء</span>
-      </button>
-    </aside>
+        <section id="sec-sale" class="section-view">
+          <div class="section-header">
+            <h2>الوحدات المتاحة للبيع (سكني وتجاري)</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="openRecordModal('sale')">+ إضافة وحدة</button>
+              <button class="btn-soft" onclick="document.getElementById('sheetFileInput').click()">📥 سحب شيت Excel/CSV</button>
+            </div>
+          </div>
 
-    <main class="main-container">
-      <div class="section-card">
-        <div class="toolbar-row">
-          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelFileUpload(event)" />
-          <button type="button" class="btn-emerald" onclick="document.getElementById('excelFileInput').click()">سحب شيت Excel / CSV</button>
-          <button type="button" class="btn-gold-soft" onclick="addManualUnitPrompt()">+ إضافة وحدة</button>
-          <input type="text" id="searchUnitsInput" placeholder="بحث بالمشروع أو رقم الوحدة أو الاستمارة..." oninput="renderActiveSection()" style="flex:1;min-width:190px;padding:8px 12px;border-radius:10px;border:1px solid #C9D6CF;" />
-        </div>
-        <div id="importSummaryBar" class="section-sub" style="margin-bottom:0;">جاهز لاستيراد شيتات الوحدات وتوزيعها تلقائياً على السكني والتجاري/الإداري/الطبي.</div>
-      </div>
+          <div class="card">
+            <div class="grid-3">
+              <input id="searchSale" class="form-control" placeholder="بحث بالمنطقة، الكمبوند، الكود، أو النوع..." oninput="renderRecordsSection('sale')" />
+              <select id="filterSegmentSale" class="form-control" onchange="renderRecordsSection('sale')">
+                <option value="all">كل التصنيفات (سكني + تجاري/إداري/طبي)</option>
+                <option value="residential">سكني فقط</option>
+                <option value="commercial">تجاري / إداري / طبي / مولات</option>
+              </select>
+              <select id="filterTypeSale" class="form-control" onchange="renderRecordsSection('sale')">
+                <option value="all">كل أنواع الوحدات</option>
+                <option value="شقة">شقة</option>
+                <option value="فيلا">فيلا</option>
+                <option value="تاون هاوس">تاون هاوس</option>
+                <option value="دوبلكس">دوبلكس</option>
+                <option value="محل تجاري">محل تجاري</option>
+                <option value="مكتب إداري">مكتب إداري</option>
+                <option value="عيادة طبية">عيادة طبية</option>
+              </select>
+            </div>
+          </div>
 
-      <div id="dynamicSectionContainer" class="section-card"></div>
-    </main>
+          <div id="list-sale" class="cards-grid"></div>
+          <div style="text-align:center; margin-top:14px;">
+            <button id="more-sale" class="btn-soft" style="display:none;" onclick="loadMoreRecords('sale')">عرض المزيد من الوحدات</button>
+          </div>
+        </section>
+
+        <section id="sec-resale" class="section-view">
+          <div class="section-header">
+            <h2>وحدات الريسيل (Resale)</h2>
+            <button class="btn-primary" onclick="openRecordModal('resale')">+ إضافة وحدة ريسيل</button>
+          </div>
+          <div class="card">
+            <div class="grid-2">
+              <input id="searchResale" class="form-control" placeholder="بحث في الريسيل..." oninput="renderRecordsSection('resale')" />
+              <select id="filterSegmentResale" class="form-control" onchange="renderRecordsSection('resale')">
+                <option value="all">كل التصنيفات</option>
+                <option value="residential">سكني</option>
+                <option value="commercial">تجاري / إداري / طبي</option>
+              </select>
+            </div>
+          </div>
+          <div id="list-resale" class="cards-grid"></div>
+          <div style="text-align:center; margin-top:14px;">
+            <button id="more-resale" class="btn-soft" style="display:none;" onclick="loadMoreRecords('resale')">عرض المزيد</button>
+          </div>
+        </section>
+
+        <section id="sec-requests" class="section-view">
+          <div class="section-header">
+            <h2>طلبات العملاء (Leads & Requests)</h2>
+            <button class="btn-primary" onclick="openRecordModal('req')">+ إضافة طلب عميل</button>
+          </div>
+          <div class="card">
+            <input id="searchReq" class="form-control" placeholder="بحث باسم العميل، الهاتف، المنطقة، أو الحالة..." oninput="renderRecordsSection('req')" />
+          </div>
+          <div id="list-req" class="cards-grid"></div>
+        </section>
+
+        <section id="sec-companies" class="section-view">
+          <div class="section-header">
+            <h2>الشركات العقارية (Owners ملاك/مطورين — Brokers تسويق)</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="openCompanyModal()">+ إضافة شركة</button>
+              <button class="btn-soft" onclick="exportCompaniesToBroadcast()">📢 إرسال للبرودكاست</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="grid-3">
+              <select id="filterCompanyRole" class="form-control" onchange="renderCompanies()">
+                <option value="all">كل الشركات (Owners + Brokers)</option>
+                <option value="owner">الملاك والمطورون (Owners)</option>
+                <option value="broker">شركات التسويق (Brokers)</option>
+              </select>
+              <select id="filterFollowupAlert" class="form-control" onchange="renderCompanies()">
+                <option value="all">كل حالات المتابعة</option>
+                <option value="warn7">تنبيه أصفر (+7 أيام)</option>
+                <option value="danger14">تنبيه أحمر (+14 يوم)</option>
+              </select>
+              <input id="searchCompany" class="form-control" placeholder="بحث باسم الشركة، المشروع، أو الهاتف..." oninput="renderCompanies()" />
+            </div>
+          </div>
+
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التصنيف</th>
+                  <th>اسم الشركة</th>
+                  <th>هاتف المالك / المسؤول</th>
+                  <th>المشروع / الوحدة</th>
+                  <th>آخر متابعة</th>
+                  <th>حالة التنبيه</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="companiesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-appointments" class="section-view">
+          <div class="section-header">
+            <h2>المواعيد والمعاينات (AM / PM)</h2>
+          </div>
+          <div class="card">
+            <div class="grid-4">
+              <input id="apptTitle" class="form-control" placeholder="عنوان المعاينة / العميل" />
+              <input id="apptDate" type="date" class="form-control" />
+              <input id="apptTime" type="time" class="form-control" />
+              <button class="btn-primary" onclick="addAppointment()">+ حفظ موعد</button>
+            </div>
+            <input id="apptNotes" class="form-control" style="margin-top:9px;" placeholder="ملاحظات إضافية..." />
+          </div>
+          <div id="appointmentsList" class="cards-grid"></div>
+        </section>
+
+        <section id="sec-scripts" class="section-view">
+          <div class="section-header">
+            <h2>المشاريع والسكريبتات البيعية</h2>
+          </div>
+          <div class="card">
+            <div class="grid-3">
+              <input id="scrProject" class="form-control" placeholder="اسم المشروع / الكمبوند" />
+              <input id="scrDev" class="form-control" placeholder="اسم المطور" />
+              <input id="scrArea" class="form-control" placeholder="المنطقة" />
+            </div>
+            <textarea id="scrAr" class="form-control" rows="2" style="margin-top:9px;" placeholder="سكريبت التسويق بالعربية..."></textarea>
+            <textarea id="scrEn" class="form-control" rows="2" style="margin-top:8px;" placeholder="Sales script in English..."></textarea>
+            <button class="btn-primary" style="margin-top:9px;" onclick="addScript()">+ حفظ سكريبت المشروع</button>
+          </div>
+          <div id="scriptsList" class="cards-grid"></div>
+        </section>
+
+        <section id="sec-ads" class="section-view">
+          <div class="section-header">
+            <h2>مولد الإعلانات المرتبط بالوحدات والحاسبة</h2>
+          </div>
+          <div class="card">
+            <div class="form-group">
+              <label>اختر وحدة من المتاح للبيع أو الريسيل لتوليد إعلانها مع خطة السداد</label>
+              <select id="adUnitSelect" class="form-control" onchange="generateAdFromUnit()"></select>
+            </div>
+            <textarea id="adOutput" class="form-control" rows="8"></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <button class="btn-primary" onclick="copyText(document.getElementById('adOutput').value)">📋 نسخ الإعلان</button>
+              <button class="btn-wa" onclick="shareTextWhatsApp(document.getElementById('adOutput').value)">💬 إرسال واتساب</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-chat" class="section-view">
+          <div class="section-header">
+            <h2>شات الفريق والمرفقات (عام وخاص)</h2>
+          </div>
+          <div class="card">
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label style="font-size:0.82rem; font-weight:600;">نوع المحادثة</label>
+                <select id="chatRecipient" class="form-control" onchange="renderChat()">
+                  <option value="ALL">🌐 شات عام للجميع</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.82rem; font-weight:600;">إرفاق صورة أو ملف (chat_attachments)</label>
+                <input id="chatAttachmentInput" type="file" class="form-control" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" />
+              </div>
+            </div>
+            <div id="chatMessagesBox" class="chat-box"></div>
+            <div style="display:flex; gap:8px;">
+              <input id="chatInput" class="form-control" placeholder="اكتب رسالتك للفريق..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+              <button class="btn-primary" onclick="sendChatMessage()">إرسال</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-broadcast" class="section-view">
+          <div class="section-header">
+            <h2>حملات البرودكاست</h2>
+          </div>
+          <div class="card">
+            <div class="grid-3">
+              <input id="bcGroupName" class="form-control" placeholder="اسم الجروب أو قائمة التوزيع" />
+              <input id="bcTargetVal" class="form-control" placeholder="رقم واتساب أو رابط/كود المجموعة" />
+              <button class="btn-primary" onclick="addBroadcastGroup()">+ إضافة للقائمة</button>
+            </div>
+          </div>
+          <div id="broadcastList" class="cards-grid"></div>
+        </section>
+
+        <section id="sec-settings" class="section-view">
+          <div class="section-header">
+            <h2>إعدادات المساحة وفريق العمل</h2>
+          </div>
+          <div class="card">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>اسم المستخدم</label>
+                <input id="setUserName" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input id="setPhone" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>رقم الواتساب</label>
+                <input id="setWhatsapp" class="form-control" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>إضافة عضو للفريق (للمحادثات الخاصة وإسناد المهام)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="newMemberName" class="form-control" placeholder="اسم عضو الفريق" />
+                <button class="btn-soft" onclick="addTeamMember()">+ إضافة</button>
+              </div>
+            </div>
+            <div id="teamMembersChips" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;"></div>
+            <button class="btn-primary" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="floating-contact no-print">
+      <button class="float-btn float-calc" title="حاسبة السداد" onclick="openQuickCalcModal()">🧮</button>
+      <a id="floatCallBtn" class="float-btn float-call" title="اتصال" href="tel:">📞</a>
+      <a id="floatWaBtn" class="float-btn float-wa" title="واتساب" href="https://wa.me/" target="_blank" rel="noopener">💬</a>
+    </div>
+
+    <button class="bottom-sheet-fab no-print" onclick="document.getElementById('sheetFileInput').click()">
+      📥 سحب شيت
+    </button>
+    <input id="sheetFileInput" type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleSheetUpload(event)" />
   </div>
 
-  <!-- 3. نافذة رسائل الفريق -->
-  <div id="chatModal" class="chat-modal" dir="rtl">
-    <div class="chat-card">
-      <div class="chat-top">
-        <strong>رسائل الفريق</strong>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span id="chatStatusBadge" class="chat-live-pill">مباشر</span>
-          <button type="button" class="drawer-close-btn" onclick="closeChatModal()">✕</button>
+  <div id="recordModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="recordModalTitle">إضافة وحدة جديدة</h3>
+        <button class="btn-soft" onclick="closeModal('recordModal')">✕</button>
+      </div>
+      <input type="hidden" id="recId" />
+      <input type="hidden" id="recCategory" value="sale" />
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label>التصنيف الرئيسي</label>
+          <select id="recSegment" class="form-control">
+            <option value="residential">سكني</option>
+            <option value="commercial">تجاري / إداري / طبي / مولات</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>نوع الوحدة</label>
+          <select id="recPropType" class="form-control">
+            <option value="شقة">شقة</option>
+            <option value="فيلا">فيلا</option>
+            <option value="تاون هاوس">تاون هاوس</option>
+            <option value="دوبلكس">دوبلكس</option>
+            <option value="محل تجاري">محل تجاري</option>
+            <option value="مكتب إداري">مكتب إداري</option>
+            <option value="عيادة طبية">عيادة طبية</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>المنطقة / الكمبوند</label>
+          <input id="recArea" class="form-control" placeholder="مثال: العاصمة الإدارية / التجمع" />
         </div>
       </div>
 
-      <div class="chat-tabs">
-        <button type="button" id="tabTeamChat" class="chat-tab-btn active" onclick="setChatMode('team')">شات التيم العام</button>
-        <button type="button" id="tabDirectChat" class="chat-tab-btn" onclick="setChatMode('direct')">شات خاص (فردي)</button>
+      <div class="grid-3">
+        <div class="form-group">
+          <label>كود الوحدة</label>
+          <input id="recUnitCode" class="form-control" placeholder="مثال: A-102" />
+        </div>
+        <div class="form-group">
+          <label>المساحة (م²)</label>
+          <input id="recSize" class="form-control" placeholder="مثال: 145" />
+        </div>
+        <div class="form-group">
+          <label>التشطيب والاستلام</label>
+          <input id="recFinishing" class="form-control" placeholder="نصف تشطيب / استلام 2027" />
+        </div>
       </div>
 
-      <div id="directTargetRow" style="display:none;padding:8px 12px;border-bottom:1px solid var(--border);background:#FAFDFB;">
-        <input type="text" id="directPeerCodeInput" placeholder="أدخل كود الطرف الآخر (مثال SLS-2026 أو MGR-2026)" oninput="renderChatMessages()" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid #C9D6CF;" />
+      <div class="calc-box">
+        <strong style="font-size:0.9rem; color:var(--primary);">🧮 بيانات نظام السداد والحساب اللحظي</strong>
+        <div class="grid-4" style="margin-top:8px;">
+          <div class="form-group">
+            <label>إجمالي سعر الوحدة (ج.م)</label>
+            <input id="recPrice" type="number" class="form-control" placeholder="0" oninput="recalcModalPlan()" />
+          </div>
+          <div class="form-group">
+            <label>المقدم (%)</label>
+            <input id="recDpPct" type="number" class="form-control" placeholder="10" oninput="recalcModalPlan()" />
+          </div>
+          <div class="form-group">
+            <label>عدد السنوات</label>
+            <input id="recYears" type="number" class="form-control" placeholder="8" oninput="recalcModalPlan()" />
+          </div>
+          <div class="form-group">
+            <label>دفعة سنوية (قيمة أو %)</label>
+            <input id="recAnnual" type="number" class="form-control" placeholder="0" oninput="recalcModalPlan()" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>دفعة ربع سنوية (قيمة أو %)</label>
+            <input id="recQuarterly" type="number" class="form-control" placeholder="0" oninput="recalcModalPlan()" />
+          </div>
+          <div class="form-group">
+            <label>اسم العميل / الهاتف (لطلبات العملاء)</label>
+            <input id="recClientInfo" class="form-control" placeholder="اسم العميل - 01xxxxxxxxx" />
+          </div>
+        </div>
+        <div id="modalCalcPreview" class="calc-results"></div>
       </div>
 
-      <div id="chatMessagesBox" class="chat-messages"></div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>ملاحظات / الفيو</label>
+        <textarea id="recNotes" class="form-control" rows="2" placeholder="تفاصيل إضافية عن الوحدة أو الطلب..."></textarea>
+      </div>
 
-      <form class="chat-input-bar" onsubmit="sendChatMessage(event)">
-        <input type="file" id="chatAttachmentInput" style="display:none;" onchange="handleChatAttachment(event)" />
-        <button type="button" class="btn-gold-soft" onclick="document.getElementById('chatAttachmentInput').click()">📎</button>
-        <input type="text" id="chatTextInput" placeholder="اكتب رسالتك..." style="flex:1;padding:9px 12px;border-radius:10px;border:1px solid #C9D6CF;" />
-        <button type="submit" class="btn-emerald">إرسال</button>
-      </form>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn-soft" onclick="closeModal('recordModal')">إلغاء</button>
+        <button class="btn-primary" onclick="saveRecordFromModal()">حفظ الوحدة</button>
+      </div>
     </div>
   </div>
 
-  <!-- 4. نافذة الاتصال السريع -->
-  <div id="quickCallModal" class="call-modal-backdrop" dir="rtl">
-    <div class="call-modal-card">
-      <div class="call-modal-top">
-        <h3 id="callModalTitle" class="call-modal-title">اتصال سريع</h3>
-        <button type="button" class="call-modal-close" onclick="closeQuickCallModal()" aria-label="إغلاق">✕</button>
+  <div id="quickCalcModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="quickCalcTitle">🧮 حاسبة السداد للوحدة</h3>
+        <button class="btn-soft" onclick="closeModal('quickCalcModal')">✕</button>
       </div>
-      <p id="callModalSubtitle" class="call-modal-subtitle"></p>
-      <div id="callModalPhoneBox" class="call-phone-display"></div>
-      <div id="callModalStatus" class="call-status-note"></div>
-      <div class="call-modal-actions">
-        <button type="button" id="startCallActionBtn" class="btn-call-now">بدء المكالمة</button>
-        <button type="button" id="copyPhoneActionBtn" class="btn-copy-num">نسخ الرقم</button>
-        <button type="button" id="waFromModalBtn" class="btn-wa-direct">واتساب</button>
+      <div id="quickCalcBody"></div>
+    </div>
+  </div>
+
+  <div id="companyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>إضافة شركة (Owner / Broker)</h3>
+        <button class="btn-soft" onclick="closeModal('companyModal')">✕</button>
+      </div>
+      <input type="hidden" id="compId" />
+      <div class="grid-2">
+        <div class="form-group">
+          <label>نوع الشركة</label>
+          <select id="compRole" class="form-control">
+            <option value="owner">مالك / مطور عقاري (Owner)</option>
+            <option value="broker">شركة تسويق / بروكر (Broker)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>اسم الشركة</label>
+          <input id="compName" class="form-control" placeholder="اسم الشركة" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>هاتف المالك / المسؤول</label>
+          <input id="compOwnerPhone" class="form-control" placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label>هاتف الإدارة / المبيعات</label>
+          <input id="compAdminPhone" class="form-control" placeholder="01xxxxxxxxx" />
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label>المشروع</label>
+          <input id="compProject" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>الوحدة / المبنى / الدور</label>
+          <input id="compUnit" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>تاريخ آخر متابعة</label>
+          <input id="compFollowup" type="date" class="form-control" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>ملاحظات وروابط</label>
+        <textarea id="compComments" class="form-control" rows="2"></textarea>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn-soft" onclick="closeModal('companyModal')">إلغاء</button>
+        <button class="btn-primary" onclick="saveCompany()">حفظ الشركة</button>
       </div>
     </div>
   </div>
 
   <script>
-    // إعدادات مشروع Supabase المدمجة
-    const SUPABASE_CONFIG = {
-      url: 'https://wasxoxtuejwgbyurmdbz.supabase.co',
-      anonKey: 'sb_publishable_lwjcxGQuHY-fuk7If-P9jw_KuS11kRE',
-      table: 'keyora_chat_messages',
-      bucket: 'chat_attachments'
-    };
+    const SUPABASE_URL = 'https://wasxoxtuejwgbyurmdbz.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_lwjcxGQuHY-fuk7If-P9jw_KuS11kRE';
+    const STORAGE_BUCKET = 'chat_attachments';
 
-    const STORAGE_KEY = 'KEYORA_CRM_STATE_V1';
-    const SESSION_KEY = 'KEYORA_CRM_SESSION_V1';
-
-    let currentLang = 'ar';
-    let activeSection = 'residential';
-    let chatMode = 'team';
-    let pendingAttachment = null;
-    let supabaseClient = null;
-    let activeCallContext = { phone: '', label: '' };
-
-    let appState = {
-      user: null,
-      units: {
-        residential: [],
-        commercial: [],
-        resale: []
-      },
-      leads: [],
-      viewings: [],
-      commissions: [],
-      projects: [],
-      owners: [],
-      brokers: [],
-      messages: []
-    };
-
-    let currentUser = { name: '', phone: '', code: '' };
-
-    // حقن اللوجو الموحد في جميع الأماكن
-    function mountBrandLogos() {
-      const tpl = document.getElementById('keyora-brand-svg');
-      if (!tpl) return;
-      document.querySelectorAll('[data-brand-slot]').forEach(slot => {
-        slot.innerHTML = '';
-        slot.appendChild(tpl.content.cloneNode(true));
-      });
+    let sbClient = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (e) {
+      console.warn('Supabase init fallback:', e);
     }
 
-    // حفظ واستعادة الجلسة والبيانات عبر طبقات متعددة
-    function saveMultiLayerSession(sessionObj) {
-      const serialized = JSON.stringify(sessionObj);
-      try { localStorage.setItem(SESSION_KEY, serialized); } catch (e) {}
-      try { sessionStorage.setItem(SESSION_KEY, serialized); } catch (e) {}
-      try { window.name = 'KEYORA_SESSION:' + serialized; } catch (e) {}
-      try {
-        document.cookie = `${SESSION_KEY}=${encodeURIComponent(serialized)}; max-age=31536000; path=/; SameSite=Lax`;
-      } catch (e) {}
-    }
-
-    function loadMultiLayerSession() {
-      try {
-        const ls = localStorage.getItem(SESSION_KEY);
-        if (ls) return JSON.parse(ls);
-      } catch (e) {}
-      try {
-        const ss = sessionStorage.getItem(SESSION_KEY);
-        if (ss) return JSON.parse(ss);
-      } catch (e) {}
-      try {
-        if (window.name && window.name.startsWith('KEYORA_SESSION:')) {
-          return JSON.parse(window.name.replace('KEYORA_SESSION:', ''));
-        }
-      } catch (e) {}
-      try {
-        const match = document.cookie.match(new RegExp('(?:^|; )' + SESSION_KEY + '=([^;]*)'));
-        if (match && match[1]) return JSON.parse(decodeURIComponent(match[1]));
-      } catch (e) {}
-      return null;
-    }
-
-    function saveAppState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-    }
-
-    function loadAppState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = {
-            ...appState,
-            ...parsed,
-            units: {
-              residential: (parsed.units && parsed.units.residential) || [],
-              commercial: (parsed.units && parsed.units.commercial) || [],
-              resale: (parsed.units && parsed.units.resale) || []
-            }
-          };
-        }
-      } catch (e) {}
-    }
-
-    function isValidActivationCode(codeStr) {
-      const c = String(codeStr || '').trim().toUpperCase();
-      const mgrMatch = c.match(/^MGR-(\d{4})$/);
+    function parseAccessCode(rawCode) {
+      const code = (rawCode || '').trim().toUpperCase();
+      const mgrMatch = code.match(/^MGR-(\d{4})$/);
       if (mgrMatch) {
-        const n = parseInt(mgrMatch[1], 10);
-        return n >= 2026 && n <= 2075;
+        const num = parseInt(mgrMatch[1], 10);
+        if (num >= 2026 && num <= 2075) return { valid: true, role: 'manager', code };
       }
-      const slsMatch = c.match(/^SLS-(\d{4})$/);
+      const slsMatch = code.match(/^SLS-(\d{4})$/);
       if (slsMatch) {
-        const n = parseInt(slsMatch[1], 10);
-        return n >= 2026 && n <= 2045;
+        const num = parseInt(slsMatch[1], 10);
+        if (num >= 2026 && num <= 2045) return { valid: true, role: 'sales', code };
       }
-      return false;
+      return { valid: false };
     }
 
-    function handleLoginSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('loginName').value.trim();
-      const phone = document.getElementById('loginPhone').value.trim();
-      const code = document.getElementById('loginCode').value.trim().toUpperCase();
+    let state = {
+      session: null,
+      records: [],
+      companies: [],
+      appointments: [],
+      scripts: [],
+      chat: [],
+      broadcast: [],
+      settings: { user_name: '', phone: '', whatsapp: '', team_members: [] },
+      limits: { sale: 30, resale: 30, req: 30 }
+    };
 
-      if (!name || !phone || !code) return;
-      if (!isValidActivationCode(code)) {
-        alert('يرجى إدخال كود تفعيل صحيح.');
+    function wsKey() {
+      const ws = state.session?.code || 'MGR-2026';
+      return 'KEYORA_CRM_STATE_' + ws;
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(wsKey(), JSON.stringify({
+          records: state.records,
+          companies: state.companies,
+          appointments: state.appointments,
+          scripts: state.scripts,
+          chat: state.chat,
+          broadcast: state.broadcast,
+          settings: state.settings
+        }));
+      } catch (e) {
+        console.warn('LocalStorage error:', e);
+      }
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(wsKey());
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state.records = parsed.records || [];
+        state.companies = parsed.companies || [];
+        state.appointments = parsed.appointments || [];
+        state.scripts = parsed.scripts || [];
+        state.chat = parsed.chat || [];
+        state.broadcast = parsed.broadcast || [];
+        state.settings = Object.assign({ user_name: '', phone: '', whatsapp: '', team_members: [] }, parsed.settings || {});
+      } catch (e) {
+        console.warn('Load local error:', e);
+      }
+    }
+
+    function setSyncBadge(online) {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      if (online) {
+        el.textContent = 'متصل بالسحابة 🟢';
+        el.classList.remove('offline');
+      } else {
+        el.textContent = 'وضع أوفلاين 🟡';
+        el.classList.add('offline');
+      }
+    }
+
+    async function syncFromCloud() {
+      if (!sbClient || !state.session) {
+        setSyncBadge(false);
+        return;
+      }
+      const ws = state.session.code;
+      try {
+        const [rRes, cRes, aRes, sRes, chRes, bRes, stRes] = await Promise.all([
+          sbClient.from('crm_records').select('*').eq('workspace_code', ws),
+          sbClient.from('crm_companies').select('*').eq('workspace_code', ws),
+          sbClient.from('crm_appointments').select('*').eq('workspace_code', ws),
+          sbClient.from('crm_scripts').select('*').eq('workspace_code', ws),
+          sbClient.from('crm_chat_messages').select('*').eq('workspace_code', ws),
+          sbClient.from('crm_broadcast_groups').select('*').eq('workspace_code', ws),
+          sbClient.from('crm_workspace_settings').select('*').eq('workspace_code', ws).maybeSingle()
+        ]);
+
+        if (!rRes.error && Array.isArray(rRes.data) && rRes.data.length) state.records = rRes.data;
+        if (!cRes.error && Array.isArray(cRes.data) && cRes.data.length) state.companies = cRes.data;
+        if (!aRes.error && Array.isArray(aRes.data) && aRes.data.length) state.appointments = aRes.data;
+        if (!sRes.error && Array.isArray(sRes.data) && sRes.data.length) state.scripts = sRes.data;
+        if (!chRes.error && Array.isArray(chRes.data) && chRes.data.length) state.chat = chRes.data;
+        if (!bRes.error && Array.isArray(bRes.data) && bRes.data.length) state.broadcast = bRes.data;
+        if (!stRes.error && stRes.data) {
+          state.settings = Object.assign(state.settings, stRes.data);
+        }
+
+        saveLocal();
+        setSyncBadge(true);
+        renderAll();
+      } catch (e) {
+        console.warn('Cloud sync warning:', e);
+        setSyncBadge(false);
+      }
+    }
+
+    async function upsertRow(table, row) {
+      saveLocal();
+      if (!sbClient || !state.session) return;
+      try {
+        const payload = Object.assign({ workspace_code: state.session.code }, row);
+        const { error } = await sbClient.from(table).upsert(payload);
+        setSyncBadge(!error);
+      } catch (e) {
+        setSyncBadge(false);
+      }
+    }
+
+    async function deleteRow(table, id) {
+      saveLocal();
+      if (!sbClient || !state.session) return;
+      try {
+        const { error } = await sbClient.from(table).delete().eq('id', id);
+        setSyncBadge(!error);
+      } catch (e) {
+        setSyncBadge(false);
+      }
+    }
+
+    function handleLogin() {
+      const name = document.getElementById('loginName').value.trim();
+      const codeRaw = document.getElementById('loginCode').value.trim();
+      const phone = document.getElementById('loginPhone').value.trim();
+      const errEl = document.getElementById('authError');
+
+      if (!name) {
+        errEl.textContent = 'من فضلك أدخل الاسم الكامل.';
+        return;
+      }
+      const parsed = parseAccessCode(codeRaw);
+      if (!parsed.valid) {
+        errEl.textContent = 'كود غير صحيح. استخدم MGR-2026..MGR-2075 أو SLS-2026..SLS-2045.';
         return;
       }
 
-      const sessionObj = { name, phone, code };
-      currentUser = sessionObj;
-      appState.user = sessionObj;
-      saveMultiLayerSession(sessionObj);
-      saveAppState();
-      enterMainApp();
+      errEl.textContent = '';
+      const session = { name, code: parsed.code, role: parsed.role, phone };
+      localStorage.setItem('KEYORA_SESSION', JSON.stringify(session));
+      bootApp(session);
     }
 
-    function enterMainApp() {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('appShell').style.display = 'block';
-      document.getElementById('headerUserName').textContent = currentUser.name;
-      document.getElementById('headerUserCode').textContent = currentUser.code;
-      document.getElementById('drawerUserCode').textContent = currentUser.code;
-      document.getElementById('headerPhoneText').textContent = currentUser.phone;
-      document.getElementById('headerWaText').textContent = currentUser.phone;
-      initSupabaseClient();
-      updateDrawerCounts();
-      renderActiveSection();
-      renderChatMessages();
+    function bootApp(session) {
+      state.session = session;
+      loadLocal();
+      if (!state.settings.user_name) state.settings.user_name = session.name;
+      if (!state.settings.phone && session.phone) state.settings.phone = session.phone;
+
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appShell').style.display = 'flex';
+
+      const roleLabel = session.role === 'manager' ? 'مدير' : 'سيلز';
+      document.getElementById('userBadge').textContent = `${session.name} (${session.code} — ${roleLabel})`;
+      updateContactLinks();
+      renderAll();
+      syncFromCloud();
     }
 
-    function toggleDrawer(open) {
-      const drawer = document.getElementById('sectionsDrawer');
-      const backdrop = document.getElementById('drawerBackdrop');
-      if (open) {
-        drawer.classList.add('open');
-        backdrop.style.display = 'block';
-      } else {
-        drawer.classList.remove('open');
-        backdrop.style.display = 'none';
+    function logoutUser() {
+      localStorage.removeItem('KEYORA_SESSION');
+      location.reload();
+    }
+
+    function toggleDrawer() {
+      document.getElementById('sideDrawer').classList.toggle('open');
+    }
+
+    function switchSection(secId, btnEl) {
+      document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('sec-' + secId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.getElementById('sideDrawer').classList.remove('open');
+      if (secId === 'ads') populateAdUnitSelect();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function updateContactLinks() {
+      const phone = (state.settings.phone || state.session?.phone || '').replace(/[^\d+]/g, '');
+      const wa = (state.settings.whatsapp || phone).replace(/[^\d]/g, '');
+      document.getElementById('floatCallBtn').href = phone ? `tel:${phone}` : 'tel:';
+      document.getElementById('floatWaBtn').href = wa ? `https://wa.me/${wa}` : 'https://wa.me/';
+    }
+
+    function calculatePaymentPlan({ price, dpPct, years, annualVal, quarterlyVal }) {
+      const total = Math.max(0, Number(price) || 0);
+      const pct = Math.max(0, Math.min(100, Number(dpPct) || 0));
+      const yrs = Math.max(0, Number(years) || 0);
+
+      let annualTotal = 0;
+      const annInput = Math.max(0, Number(annualVal) || 0);
+      if (annInput > 0 && yrs > 0) {
+        const perYear = annInput <= 100 ? (total * annInput / 100) : annInput;
+        annualTotal = perYear * yrs;
       }
-    }
 
-    function switchSection(sec) {
-      activeSection = sec;
-      document.querySelectorAll('.drawer-item-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.sec === sec);
-      });
-      toggleDrawer(false);
-      renderActiveSection();
-    }
+      let quarterlyTotal = 0;
+      const qInput = Math.max(0, Number(quarterlyVal) || 0);
+      if (qInput > 0 && yrs > 0) {
+        const perQuarter = qInput <= 100 ? (total * qInput / 100) : qInput;
+        quarterlyTotal = perQuarter * (yrs * 4);
+      }
 
-    function updateDrawerCounts() {
-      const map = {
-        residential: appState.units.residential.length,
-        commercial: appState.units.commercial.length,
-        resale: appState.units.resale.length,
-        leads: appState.leads.length,
-        viewings: appState.viewings.length,
-        commissions: appState.commissions.length,
-        projects: appState.projects.length,
-        owners: appState.owners.length,
-        brokers: appState.brokers.length
+      const downPayment = total * (pct / 100);
+      const remaining = Math.max(0, total - downPayment - annualTotal - quarterlyTotal);
+      const totalMonths = yrs * 12;
+      const totalQuarters = yrs * 4;
+      const monthlyInstallment = totalMonths > 0 ? remaining / totalMonths : 0;
+      const quarterlyInstallment = totalQuarters > 0 ? remaining / totalQuarters : 0;
+
+      return {
+        total,
+        dpPct: pct,
+        years: yrs,
+        downPayment,
+        annualTotal,
+        quarterlyTotal,
+        remaining,
+        monthlyInstallment,
+        quarterlyInstallment
       };
-      Object.entries(map).forEach(([k, val]) => {
-        const el = document.getElementById('cnt-' + k);
-        if (el) el.textContent = val;
+    }
+
+    function fmtNum(n) {
+      return Math.round(Number(n) || 0).toLocaleString('en-US') + ' ج.م';
+    }
+
+    function buildCalculatorHTML(prefix, initial = {}) {
+      return `
+        <div class="grid-4">
+          <div class="form-group">
+            <label>إجمالي السعر</label>
+            <input id="${prefix}_price" type="number" class="form-control" value="${initial.price || ''}" placeholder="0" oninput="refreshCalcBox('${prefix}')" />
+          </div>
+          <div class="form-group">
+            <label>المقدم (%)</label>
+            <input id="${prefix}_dp" type="number" class="form-control" value="${initial.dpPct ?? 10}" oninput="refreshCalcBox('${prefix}')" />
+          </div>
+          <div class="form-group">
+            <label>السنوات</label>
+            <input id="${prefix}_yrs" type="number" class="form-control" value="${initial.years ?? 8}" oninput="refreshCalcBox('${prefix}')" />
+          </div>
+          <div class="form-group">
+            <label>دفعة سنوية</label>
+            <input id="${prefix}_ann" type="number" class="form-control" value="${initial.annualVal || ''}" placeholder="0" oninput="refreshCalcBox('${prefix}')" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>دفعة ربع سنوية</label>
+          <input id="${prefix}_qtr" type="number" class="form-control" value="${initial.quarterlyVal || ''}" placeholder="0" oninput="refreshCalcBox('${prefix}')" />
+        </div>
+        <div id="${prefix}_out" class="calc-results"></div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn-soft" onclick="copyPlanSummary('${prefix}')">📋 نسخ خطة السداد</button>
+          <button class="btn-wa" onclick="sharePlanWhatsApp('${prefix}')">💬 إرسال واتساب</button>
+        </div>
+      `;
+    }
+
+    function refreshCalcBox(prefix) {
+      const price = document.getElementById(`${prefix}_price`)?.value || 0;
+      const dpPct = document.getElementById(`${prefix}_dp`)?.value || 0;
+      const years = document.getElementById(`${prefix}_yrs`)?.value || 0;
+      const annualVal = document.getElementById(`${prefix}_ann`)?.value || 0;
+      const quarterlyVal = document.getElementById(`${prefix}_qtr`)?.value || 0;
+
+      const res = calculatePaymentPlan({ price, dpPct, years, annualVal, quarterlyVal });
+      const out = document.getElementById(`${prefix}_out`);
+      if (!out) return;
+
+      out.innerHTML = `
+        <div class="calc-stat"><span>قيمة المقدم (${res.dpPct}%)</span><strong>${fmtNum(res.downPayment)}</strong></div>
+        <div class="calc-stat"><span>القسط الشهري (${res.years} س)</span><strong>${fmtNum(res.monthlyInstallment)}</strong></div>
+        <div class="calc-stat"><span>القسط الربع سنوي</span><strong>${fmtNum(res.quarterlyInstallment)}</strong></div>
+        <div class="calc-stat"><span>إجمالي الدفعات السنوية</span><strong>${fmtNum(res.annualTotal)}</strong></div>
+        <div class="calc-stat"><span>إجمالي الدفعات الربع سنوية</span><strong>${fmtNum(res.quarterlyTotal)}</strong></div>
+        <div class="calc-stat"><span>المتبقي للتقسيط</span><strong>${fmtNum(res.remaining)}</strong></div>
+      `;
+    }
+
+    function getPlanText(prefix) {
+      const price = document.getElementById(`${prefix}_price`)?.value || 0;
+      const dpPct = document.getElementById(`${prefix}_dp`)?.value || 0;
+      const years = document.getElementById(`${prefix}_yrs`)?.value || 0;
+      const annualVal = document.getElementById(`${prefix}_ann`)?.value || 0;
+      const quarterlyVal = document.getElementById(`${prefix}_qtr`)?.value || 0;
+      const res = calculatePaymentPlan({ price, dpPct, years, annualVal, quarterlyVal });
+
+      return [
+        `خطة السداد المقترحة:`,
+        `• إجمالي السعر: ${fmtNum(res.total)}`,
+        `• المقدم (${res.dpPct}%): ${fmtNum(res.downPayment)}`,
+        `• مدة التقسيط: ${res.years} سنوات`,
+        `• القسط الشهري: ${fmtNum(res.monthlyInstallment)}`,
+        res.annualTotal > 0 ? `• إجمالي الدفعات السنوية: ${fmtNum(res.annualTotal)}` : '',
+        res.quarterlyTotal > 0 ? `• إجمالي الدفعات الربع سنوية: ${fmtNum(res.quarterlyTotal)}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyPlanSummary(prefix) {
+      copyText(getPlanText(prefix));
+    }
+
+    function sharePlanWhatsApp(prefix) {
+      shareTextWhatsApp(getPlanText(prefix));
+    }
+
+    function openQuickCalcModal(record = null) {
+      const titleEl = document.getElementById('quickCalcTitle');
+      const bodyEl = document.getElementById('quickCalcBody');
+      titleEl.textContent = record
+        ? `🧮 حاسبة السداد — ${record.prop_type || 'وحدة'} (${record.area_compound || record.unit_code || ''})`
+        : '🧮 حاسبة السداد السريعة';
+
+      bodyEl.innerHTML = buildCalculatorHTML('qcalc', {
+        price: record?.price || '',
+        dpPct: record?.down_payment_pct ?? 10,
+        years: record?.installments_years ?? 8,
+        annualVal: record?.annual_payment_val || '',
+        quarterlyVal: record?.quarterly_payment_val || ''
+      });
+      refreshCalcBox('qcalc');
+      document.getElementById('quickCalcModal').classList.add('open');
+    }
+
+    function detectSegment(textOrType, currentSeg) {
+      if (currentSeg === 'commercial' || currentSeg === 'residential') return currentSeg;
+      const t = (textOrType || '').toLowerCase();
+      if (/محل|تجاري|اداري|إداري|عيادة|طبي|مول|مكتب|commercial|retail|clinic|office/.test(t)) {
+        return 'commercial';
+      }
+      return 'residential';
+    }
+
+    function openRecordModal(category, existing = null) {
+      document.getElementById('recCategory').value = category;
+      document.getElementById('recId').value = existing?.id || '';
+      document.getElementById('recordModalTitle').textContent = existing
+        ? 'تعديل بيانات الوحدة'
+        : (category === 'req' ? 'إضافة طلب عميل' : (category === 'resale' ? 'إضافة وحدة ريسيل' : 'إضافة وحدة للبيع'));
+
+      document.getElementById('recSegment').value = existing?.segment_type || 'residential';
+      document.getElementById('recPropType').value = existing?.prop_type || 'شقة';
+      document.getElementById('recArea').value = existing?.area_compound || '';
+      document.getElementById('recUnitCode').value = existing?.unit_code || '';
+      document.getElementById('recSize').value = existing?.size_sqm || '';
+      document.getElementById('recFinishing').value = existing?.finishing || '';
+      document.getElementById('recPrice').value = existing?.price || '';
+      document.getElementById('recDpPct').value = existing?.down_payment_pct ?? 10;
+      document.getElementById('recYears').value = existing?.installments_years ?? 8;
+      document.getElementById('recAnnual').value = existing?.annual_payment_val || '';
+      document.getElementById('recQuarterly').value = existing?.quarterly_payment_val || '';
+      document.getElementById('recClientInfo').value = existing?.client_name
+        ? `${existing.client_name} - ${existing.client_phone || ''}`
+        : '';
+      document.getElementById('recNotes').value = existing?.view_notes || '';
+
+      recalcModalPlan();
+      document.getElementById('recordModal').classList.add('open');
+    }
+
+    function recalcModalPlan() {
+      const res = calculatePaymentPlan({
+        price: document.getElementById('recPrice').value,
+        dpPct: document.getElementById('recDpPct').value,
+        years: document.getElementById('recYears').value,
+        annualVal: document.getElementById('recAnnual').value,
+        quarterlyVal: document.getElementById('recQuarterly').value
+      });
+      document.getElementById('modalCalcPreview').innerHTML = `
+        <div class="calc-stat"><span>المقدم</span><strong>${fmtNum(res.downPayment)}</strong></div>
+        <div class="calc-stat"><span>القسط الشهري</span><strong>${fmtNum(res.monthlyInstallment)}</strong></div>
+        <div class="calc-stat"><span>الربع سنوي</span><strong>${fmtNum(res.quarterlyInstallment)}</strong></div>
+        <div class="calc-stat"><span>المتبقي</span><strong>${fmtNum(res.remaining)}</strong></div>
+      `;
+    }
+
+    async function saveRecordFromModal() {
+      const id = document.getElementById('recId').value || ('rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+      const category = document.getElementById('recCategory').value || 'sale';
+      const prop_type = document.getElementById('recPropType').value;
+      const area_compound = document.getElementById('recArea').value.trim();
+      const rawSeg = document.getElementById('recSegment').value;
+      const segment_type = detectSegment(prop_type + ' ' + area_compound, rawSeg);
+      const clientRaw = document.getElementById('recClientInfo').value.trim();
+      const [cName, cPhone] = clientRaw.split('-').map(s => (s || '').trim());
+
+      const record = {
+        id,
+        category,
+        segment_type,
+        prop_type,
+        area_compound,
+        unit_code: document.getElementById('recUnitCode').value.trim(),
+        size_sqm: document.getElementById('recSize').value.trim(),
+        finishing: document.getElementById('recFinishing').value.trim(),
+        price: Number(document.getElementById('recPrice').value) || 0,
+        down_payment_pct: Number(document.getElementById('recDpPct').value) || 0,
+        installments_years: Number(document.getElementById('recYears').value) || 0,
+        annual_payment_val: Number(document.getElementById('recAnnual').value) || 0,
+        quarterly_payment_val: Number(document.getElementById('recQuarterly').value) || 0,
+        client_name: cName || '',
+        client_phone: cPhone || '',
+        view_notes: document.getElementById('recNotes').value.trim(),
+        sales_rep: state.session?.name || '',
+        updated_at: new Date().toISOString()
+      };
+
+      const idx = state.records.findIndex(r => r.id === id);
+      if (idx >= 0) state.records[idx] = record;
+      else state.records.unshift(record);
+
+      await upsertRow('crm_records', record);
+      closeModal('recordModal');
+      renderAll();
+    }
+
+    async function removeRecord(id) {
+      state.records = state.records.filter(r => r.id !== id);
+      await deleteRow('crm_records', id);
+      renderAll();
+    }
+
+    function renderRecordsSection(category) {
+      const container = document.getElementById('list-' + category);
+      if (!container) return;
+
+      const q = (document.getElementById(
+        category === 'sale' ? 'searchSale' : (category === 'resale' ? 'searchResale' : 'searchReq')
+      )?.value || '').trim().toLowerCase();
+
+      const segFilter = document.getElementById(
+        category === 'sale' ? 'filterSegmentSale' : (category === 'resale' ? 'filterSegmentResale' : '')
+      )?.value || 'all';
+
+      const typeFilter = category === 'sale' ? (document.getElementById('filterTypeSale')?.value || 'all') : 'all';
+
+      const filtered = state.records.filter(r => {
+        if (r.category !== category) return false;
+        const seg = detectSegment(r.prop_type + ' ' + r.area_compound, r.segment_type);
+        if (segFilter !== 'all' && seg !== segFilter) return false;
+        if (typeFilter !== 'all' && r.prop_type !== typeFilter) return false;
+        if (q) {
+          const hay = `${r.prop_type} ${r.area_compound} ${r.unit_code} ${r.client_name} ${r.client_phone} ${r.view_notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const limit = state.limits[category] || 30;
+      const visible = filtered.slice(0, limit);
+      const moreBtn = document.getElementById('more-' + category);
+      if (moreBtn) {
+        moreBtn.style.display = filtered.length > limit ? 'inline-block' : 'none';
+      }
+
+      if (!visible.length) {
+        container.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">لا توجد سجلات مطابقة حالياً.</div>`;
+        return;
+      }
+
+      container.innerHTML = visible.map(r => {
+        const seg = detectSegment(r.prop_type + ' ' + r.area_compound, r.segment_type);
+        const plan = calculatePaymentPlan({
+          price: r.price,
+          dpPct: r.down_payment_pct,
+          years: r.installments_years,
+          annualVal: r.annual_payment_val,
+          quarterlyVal: r.quarterly_payment_val
+        });
+
+        return `
+          <div class="unit-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong>${r.prop_type || 'وحدة'} ${r.unit_code ? '— ' + r.unit_code : ''}</strong>
+              <span class="badge ${seg === 'commercial' ? 'badge-com' : 'badge-res'}">${seg === 'commercial' ? 'تجاري/إداري' : 'سكني'}</span>
+            </div>
+            <div style="font-size:0.85rem; color:var(--text-muted);">
+              ${r.area_compound ? '📍 ' + r.area_compound : ''} ${r.size_sqm ? ' | 📐 ' + r.size_sqm + ' م²' : ''}
+            </div>
+            ${r.client_name ? `<div style="font-size:0.84rem;">👤 ${r.client_name} ${r.client_phone ? '(' + r.client_phone + ')' : ''}</div>` : ''}
+            <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px; font-size:0.82rem;">
+              <div><strong>الإجمالي:</strong> ${fmtNum(plan.total)} | <strong>مقدم (${plan.dpPct}%):</strong> ${fmtNum(plan.downPayment)}</div>
+              <div><strong>القسط الشهري (${plan.years} س):</strong> ${fmtNum(plan.monthlyInstallment)}</div>
+            </div>
+            ${r.view_notes ? `<div style="font-size:0.8rem; color:var(--text-muted);">${r.view_notes}</div>` : ''}
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:auto;">
+              <button class="btn-accent" onclick='openQuickCalcModal(${JSON.stringify(r).replace(/'/g, "&apos;")})'>🧮 الحاسبة</button>
+              <button class="btn-soft" onclick='openRecordModal("${category}", ${JSON.stringify(r).replace(/'/g, "&apos;")})'>تعديل</button>
+              <button class="btn-danger" onclick="removeRecord('${r.id}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadMoreRecords(category) {
+      state.limits[category] = (state.limits[category] || 30) + 30;
+      renderRecordsSection(category);
+    }
+
+    function parseSheetMatrix(rows) {
+      if (!Array.isArray(rows) || !rows.length) return [];
+      const cleanRows = rows.filter(r => Array.isArray(r) && r.some(c => String(c || '').trim() !== ''));
+      if (cleanRows.length < 2) return [];
+
+      const isVerticalKeyVal = cleanRows.every(r => r.filter(c => String(c || '').trim() !== '').length === 2);
+      if (isVerticalKeyVal) {
+        const obj = {};
+        cleanRows.forEach(r => {
+          const k = String(r[0] || '').trim();
+          const v = String(r[1] || '').trim();
+          if (k) obj[k] = v;
+        });
+        return [obj];
+      }
+
+      const headers = cleanRows[0].map((h, i) => String(h || `col_${i}`).trim());
+      return cleanRows.slice(1).map(r => {
+        const item = {};
+        headers.forEach((h, i) => {
+          item[h] = r[i] !== undefined ? String(r[i]).trim() : '';
+        });
+        return item;
       });
     }
 
-    // قراءة وتوزيع شيتات الشركة المصفوفية والأسعار كاملة على الكارت
-    function normalizeArabicLabel(v) {
-      if (v === null || v === undefined) return '';
-      return String(v)
-        .trim()
-        .toLowerCase()
-        .replace(/[\u064B-\u065F\u0640]/g, '')
-        .replace(/[أإآ]/g, 'ا')
-        .replace(/ة/g, 'ه')
-        .replace(/ى/g, 'ي')
-        .replace(/\s+/g, ' ');
-    }
-
-    function cleanSheetNumber(v) {
-      if (v === null || v === undefined || v === '') return null;
-      if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-      const arabicMap = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
-      let s = String(v).trim().replace(/[٠-٩]/g, d => arabicMap[d]);
-      if (s.includes('%')) return null;
-      s = s.replace(/[^\d.,-]/g, '');
-      if (!s) return null;
-
-      const dotCount = (s.match(/\./g) || []).length;
-      const commaCount = (s.match(/,/g) || []).length;
-      if (dotCount > 1 && commaCount === 0) s = s.replace(/\./g, '');
-      else if (commaCount > 1 && dotCount === 0) s = s.replace(/,/g, '');
-      else if (commaCount > 0 && dotCount > 0) s = s.replace(/,/g, '');
-      else if (commaCount === 1) {
-        const parts = s.split(',');
-        if (parts[1] && parts[1].length === 3) s = s.replace(/,/g, '');
+    function pickField(obj, keys) {
+      for (const k of keys) {
+        const foundKey = Object.keys(obj).find(ok => ok.toLowerCase().includes(k.toLowerCase()));
+        if (foundKey && obj[foundKey] !== '') return obj[foundKey];
       }
-
-      const n = parseFloat(s);
-      return Number.isFinite(n) ? n : null;
+      return '';
     }
 
-    function formatPriceEGP(num) {
-      const n = Number(num || 0);
-      if (!Number.isFinite(n) || n <= 0) return '';
-      return n.toLocaleString('en-US') + ' EGP';
-    }
-
-    function classifyFormCell(rawVal) {
-      if (rawVal === null || rawVal === undefined) return { formNumber: '', unitNote: '' };
-      const txt = String(rawVal).trim();
-      if (!txt) return { formNumber: '', unitNote: '' };
-      const arabicMap = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
-      const ascii = txt.replace(/[٠-٩]/g, d => arabicMap[d]).trim();
-      if (/^\d+(\.0+)?$/.test(ascii)) {
-        return { formNumber: ascii.replace(/\.0+$/, ''), unitNote: '' };
-      }
-      return { formNumber: '', unitNote: txt };
-    }
-
-    function buildCardPriceSummary(unit) {
-      const baseP = Number(unit.price || 0);
-      const furnP = Number(unit.priceFurnished || 0);
-      const parts = [];
-      if (baseP > 0) {
-        parts.push(furnP > 0 ? `بدون فرش: ${formatPriceEGP(baseP)}` : formatPriceEGP(baseP));
-      }
-      if (furnP > 0 && furnP !== baseP) {
-        parts.push(`بالفرش: ${formatPriceEGP(furnP)}`);
-      }
-      return parts.length ? parts.join(' | ') : 'حسب الطلب';
-    }
-
-    function parseMatrixSheetRows(rows, sheetName = 'Sheet1') {
-      const maxR = rows.length;
-      const maxC = rows.reduce((m, r) => Math.max(m, Array.isArray(r) ? r.length : 0), 0);
-
-      let currentProject = sheetName;
-      let currentBuilding = '';
-      let currentFloor = '';
-      const residential = [];
-      const commercial = [];
-
-      const commercialHints = [
-        'مول', 'اداري', 'ادراي', 'تجاري', 'تجارى', 'طبي', 'طبى',
-        'admin', 'medical', 'clinic', 'mall', 'شانزليزيه', 'شانزلزيه',
-        'b07', 'b02', 'b04', 'ch-', 'pm', 'p04', 'p02'
-      ];
-
-      let r = 0;
-      while (r < maxR) {
-        const row = Array.isArray(rows[r]) ? rows[r] : [];
-        const lblNorm = normalizeArabicLabel(row[0]);
-
-        if (lblNorm.includes('رقم الوحده') || lblNorm.includes('كود الوحده')) {
-          const unitCols = [];
-          for (let c = 1; c < maxC; c++) {
-            const rawCode = row[c];
-            if (rawCode !== null && rawCode !== undefined && String(rawCode).trim() !== '') {
-              let codeStr = String(rawCode).trim();
-              if (/^\d+\.0$/.test(codeStr)) codeStr = codeStr.replace(/\.0$/, '');
-              unitCols.push({ c, code: codeStr });
-            }
-          }
-
-          const block = {};
-          let nr = r + 1;
-          while (nr < maxR) {
-            const nrow = Array.isArray(rows[nr]) ? rows[nr] : [];
-            const nl = normalizeArabicLabel(nrow[0]);
-            if (nl.includes('رقم الوحده') || nl.includes('كود الوحده')) break;
-
-            const hasUnitValues = unitCols.some(({ c }) => nrow[c] !== null && nrow[c] !== undefined && String(nrow[c]).trim() !== '');
-            if (!nl && !hasUnitValues) {
-              const nextRow = Array.isArray(rows[nr + 1]) ? rows[nr + 1] : [];
-              const nextNl = normalizeArabicLabel(nextRow[0]);
-              const nextHasVals = unitCols.some(({ c }) => nextRow[c] !== null && nextRow[c] !== undefined && String(nextRow[c]).trim() !== '');
-              if (nextNl.includes('رقم الوحده') || (!nextNl && !nextHasVals)) break;
-              nr++;
-              continue;
-            }
-
-            if (nl.includes('مساحه') && !nl.includes('جاردن') && !nl.includes('ترس') && !nl.includes('terrace')) {
-              block.area = nr;
-            } else if (nl.includes('جاردن') || nl.includes('garden')) {
-              if (nl.includes('م /') || nl.includes('م/') || nl.includes('مساحه')) block.gardenArea = nr;
-              else if (nl.includes('سعر') || nl.includes('/ م') || nl.includes('/م')) block.gardenPrice = nr;
-              else if (!block.gardenVal) block.gardenVal = nr;
-            } else if (nl.includes('terrace') || nl.includes('ترس')) {
-              if (nl.includes('/ م') || nl.includes('/م') || nl.includes('سعر')) block.terracePrice = nr;
-              else block.terraceArea = nr;
-            } else if (nl.includes('/ م') || nl.includes('/م') || nl.includes('سعر المتر')) {
-              if (block.terraceArea !== undefined && block.terracePrice === undefined) block.terracePrice = nr;
-              else if (block.gardenArea !== undefined && block.gardenPrice === undefined) block.gardenPrice = nr;
-              else if (block.area !== undefined && block.pricePerM === undefined) block.pricePerM = nr;
-            } else if (nl.includes('بدون فرش')) {
-              block.priceUnfurnished = nr;
-            } else if (nl.includes('بالفرش')) {
-              block.priceFurnished = nr;
-            } else if (nl === 'متشطب' || nl.includes('تشطيب') || nl.includes('طوب')) {
-              if (block.priceMain === undefined) block.priceMain = nr;
-              block.finishingLabel = String(nrow[0] || '').trim();
-            } else if (nl.includes('سعر الوحده') || nl.includes('الاجمالي') || nl.includes('السعر')) {
-              block.priceTotal = nr;
-            } else if (nl.includes('استماره')) {
-              block.formNo = nr;
-            } else if (!nl && hasUnitValues) {
-              if (block.priceMain !== undefined && block.priceAlt === undefined) block.priceAlt = nr;
-              else if (block.formNo !== undefined && block.statusNote === undefined) block.statusNote = nr;
-            }
-            nr++;
-          }
-
-          for (const { c, code } of unitCols) {
-            const cellAt = (rowIdx) => (rowIdx !== undefined && Array.isArray(rows[rowIdx])) ? rows[rowIdx][c] : null;
-
-            const area = cleanSheetNumber(cellAt(block.area));
-            const gardenArea = cleanSheetNumber(cellAt(block.gardenArea));
-            const gardenPrice = cleanSheetNumber(cellAt(block.gardenPrice));
-            const gardenVal = cleanSheetNumber(cellAt(block.gardenVal));
-            const terraceArea = cleanSheetNumber(cellAt(block.terraceArea));
-            const terracePrice = cleanSheetNumber(cellAt(block.terracePrice));
-            const pricePerM = cleanSheetNumber(cellAt(block.pricePerM));
-
-            const priceTotal = cleanSheetNumber(cellAt(block.priceTotal));
-            const priceMain = cleanSheetNumber(cellAt(block.priceMain));
-            const priceUnfurnished = cleanSheetNumber(cellAt(block.priceUnfurnished));
-            const priceFurnished = cleanSheetNumber(cellAt(block.priceFurnished));
-            const priceAlt = cleanSheetNumber(cellAt(block.priceAlt));
-
-            const formRaw = cellAt(block.formNo);
-            const statusRaw = cellAt(block.statusNote);
-
-            let finalPrice = priceTotal || priceMain || priceUnfurnished || priceFurnished || priceAlt || 0;
-            if (!finalPrice && pricePerM && area) {
-              let total = pricePerM * area;
-              if (gardenArea && gardenPrice) total += gardenArea * gardenPrice;
-              else if (gardenVal && gardenVal > 10000) total += gardenVal;
-              if (terraceArea && terracePrice) total += terraceArea * terracePrice;
-              finalPrice = Math.round(total);
-            }
-
-            const { formNumber, unitNote: formNote } = classifyFormCell(formRaw);
-            const extraNote = statusRaw !== null && statusRaw !== undefined ? String(statusRaw).trim() : '';
-            const combinedNotes = [extraNote, formNote].filter(Boolean).join(' - ');
-
-            const metaText = normalizeArabicLabel(`${sheetName} ${currentProject} ${currentBuilding} ${currentFloor} ${code}`);
-            const isCommercial = commercialHints.some(h => metaText.includes(normalizeArabicLabel(h)));
-
-            const baseUnit = {
-              id: `U-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-              sheet: sheetName,
-              project: currentProject,
-              building: currentBuilding,
-              floor: currentFloor,
-              unitNumber: code,
-              area: area || 0,
-              price: finalPrice || 0,
-              pricePerM: pricePerM || 0,
-              priceFurnished: priceFurnished || 0,
-              gardenArea: gardenArea || 0,
-              gardenPrice: gardenPrice || gardenVal || 0,
-              terraceArea: terraceArea || 0,
-              finishing: block.finishingLabel || (priceFurnished ? 'متشطب / متاح بالفرش' : '-'),
-              formNumber,
-              unitNote: combinedNotes,
-              category: isCommercial ? 'commercial' : 'residential',
-              status: 'متاح'
-            };
-
-            baseUnit.cardPriceLabel = buildCardPriceSummary(baseUnit);
-
-            if (isCommercial) commercial.push(baseUnit);
-            else residential.push(baseUnit);
-          }
-
-          r = nr;
-          continue;
-        }
-
-        const nonEmpty = row
-          .map((val, idx) => ({ idx, val }))
-          .filter(({ val }) => val !== null && val !== undefined && String(val).trim() !== '');
-
-        if (nonEmpty.length === 1 && nonEmpty[0].idx === 0) {
-          const txt = String(nonEmpty[0].val).trim();
-          if (!/^\.+$/.test(txt)) {
-            const tNorm = normalizeArabicLabel(txt);
-            if (['كمبوند', 'مول', 'sky', 'vertex', 'infinty', 'شانزليزيه', 'شانزلزيه'].some(k => tNorm.includes(k))) {
-              currentProject = txt;
-            } else if (['الدور', 'الارضى', 'الارضي', 'الأول', 'الاول', 'الثانى', 'الثاني', 'الثالث', 'الرابع', 'الخامس'].some(k => tNorm.includes(k))) {
-              currentFloor = txt;
-            } else {
-              currentBuilding = txt;
-            }
-          }
-        }
-        r++;
-      }
-
-      return { residential, commercial };
-    }
-
-    function handleExcelFileUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+    async function handleSheetUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || typeof XLSX === 'undefined') return;
 
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = async function (e) {
         try {
           const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          let addedRes = 0;
-          let addedComm = 0;
+          const wb = XLSX.read(data, { type: 'array' });
+          let importedCount = 0;
 
-          workbook.SheetNames.forEach(sName => {
-            const ws = workbook.Sheets[sName];
-            const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null });
-            const { residential, commercial } = parseMatrixSheetRows(rows, sName);
-            appState.units.residential.push(...residential);
-            appState.units.commercial.push(...commercial);
-            addedRes += residential.length;
-            addedComm += commercial.length;
-          });
+          for (const sheetName of wb.SheetNames) {
+            const rawRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1 });
+            const items = parseSheetMatrix(rawRows);
+            const sheetSegHint = detectSegment(sheetName, '');
 
-          saveAppState();
-          updateDrawerCounts();
-          renderActiveSection();
-          document.getElementById('importSummaryBar').textContent =
-            `تم سحب ${addedRes + addedComm} وحدة من ${workbook.SheetNames.length} شيت (${addedRes} سكني، ${addedComm} تجاري/إداري/طبي).`;
+            for (const row of items) {
+              const prop_type = pickField(row, ['نوع', 'unit type', 'type', 'الوحدة']) || 'شقة';
+              const area_compound = pickField(row, ['منطقة', 'كمبوند', 'مشروع', 'area', 'compound', 'project']) || sheetName;
+              const priceNum = Number(String(pickField(row, ['سعر', 'اجمالي', 'إجمالي', 'price', 'total'])).replace(/[^\d.]/g, '')) || 0;
+              const dpPctNum = Number(String(pickField(row, ['مقدم', 'dp', 'down'])).replace(/[^\d.]/g, '')) || 10;
+              const yrsNum = Number(String(pickField(row, ['سنوات', 'تقسيط', 'years', 'installment'])).replace(/[^\d.]/g, '')) || 8;
+              const segment_type = detectSegment(`${sheetName} ${prop_type} ${area_compound}`, sheetSegHint);
+
+              const rec = {
+                id: 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                category: 'sale',
+                segment_type,
+                prop_type,
+                area_compound,
+                unit_code: pickField(row, ['كود', 'code', 'unit']),
+                size_sqm: pickField(row, ['مساحة', 'متر', 'area_sqm', 'size']),
+                price: priceNum,
+                down_payment_pct: dpPctNum,
+                installments_years: yrsNum,
+                annual_payment_val: Number(String(pickField(row, ['سنوية', 'annual'])).replace(/[^\d.]/g, '')) || 0,
+                quarterly_payment_val: Number(String(pickField(row, ['ربع سنوية', 'quarterly'])).replace(/[^\d.]/g, '')) || 0,
+                finishing: pickField(row, ['تشطيب', 'استلام', 'finishing', 'delivery']),
+                view_notes: pickField(row, ['ملاحظات', 'notes', 'فيو']),
+                sales_rep: state.session?.name || '',
+                updated_at: new Date().toISOString()
+              };
+
+              state.records.unshift(rec);
+              await upsertRow('crm_records', rec);
+              importedCount++;
+            }
+          }
+
+          renderAll();
+          alert(`تم سحب ${importedCount} وحدة بنجاح وتصنيفها تلقائياً.`);
         } catch (err) {
-          alert('حدث خطأ أثناء قراءة الملف: ' + err.message);
+          console.error(err);
+          alert('حدث خطأ أثناء قراءة الشيت.');
+        } finally {
+          event.target.value = '';
         }
       };
       reader.readAsArrayBuffer(file);
-      event.target.value = '';
     }
 
-    function addManualUnitPrompt() {
-      const project = prompt('اسم المشروع:');
-      if (!project) return;
-      const unitNumber = prompt('رقم الوحدة:');
-      const area = cleanSheetNumber(prompt('المساحة بالمتر:'));
-      const price = cleanSheetNumber(prompt('السعر الإجمالي (EGP):'));
-      const unit = {
-        id: 'U-' + Date.now(),
-        project: project.trim(),
-        building: '',
-        floor: '',
-        unitNumber: (unitNumber || '').trim(),
-        area: area || 0,
-        price: price || 0,
-        priceFurnished: 0,
-        finishing: '-',
-        formNumber: '',
-        unitNote: ''
+    function openCompanyModal(comp = null) {
+      document.getElementById('compId').value = comp?.id || '';
+      document.getElementById('compRole').value = comp?.company_role || 'owner';
+      document.getElementById('compName').value = comp?.name || '';
+      document.getElementById('compOwnerPhone').value = comp?.owner_phone || '';
+      document.getElementById('compAdminPhone').value = comp?.admin_phone || '';
+      document.getElementById('compProject').value = comp?.project || '';
+      document.getElementById('compUnit').value = comp?.unit || '';
+      document.getElementById('compFollowup').value = comp?.last_followup || new Date().toISOString().slice(0, 10);
+      document.getElementById('compComments').value = comp?.comments || '';
+      document.getElementById('companyModal').classList.add('open');
+    }
+
+    async function saveCompany() {
+      const name = document.getElementById('compName').value.trim();
+      if (!name) return alert('أدخل اسم الشركة.');
+
+      const comp = {
+        id: document.getElementById('compId').value || ('comp_' + Date.now()),
+        company_role: document.getElementById('compRole').value,
+        name,
+        owner_phone: document.getElementById('compOwnerPhone').value.trim(),
+        admin_phone: document.getElementById('compAdminPhone').value.trim(),
+        project: document.getElementById('compProject').value.trim(),
+        unit: document.getElementById('compUnit').value.trim(),
+        last_followup: document.getElementById('compFollowup').value || new Date().toISOString().slice(0, 10),
+        comments: document.getElementById('compComments').value.trim(),
+        updated_at: new Date().toISOString()
       };
-      unit.cardPriceLabel = buildCardPriceSummary(unit);
-      const targetList = activeSection === 'commercial' ? appState.units.commercial : appState.units.residential;
-      targetList.unshift(unit);
-      saveAppState();
-      updateDrawerCounts();
-      renderActiveSection();
+
+      const idx = state.companies.findIndex(c => c.id === comp.id);
+      if (idx >= 0) state.companies[idx] = comp;
+      else state.companies.unshift(comp);
+
+      await upsertRow('crm_companies', comp);
+      closeModal('companyModal');
+      renderCompanies();
+      updateKPIs();
     }
 
-    function renderActiveSection() {
-      const container = document.getElementById('dynamicSectionContainer');
-      const query = normalizeArabicLabel(document.getElementById('searchUnitsInput').value || '');
+    function daysSince(dateStr) {
+      if (!dateStr) return 0;
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return 0;
+      return Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
+    }
 
-      if (activeSection === 'residential' || activeSection === 'commercial' || activeSection === 'resale') {
-        const titleMap = {
-          residential: '1. المتاح للبيع (سكني)',
-          commercial: '2. بيع تجاري ومولات',
-          resale: '3. ريسيل ولانشات'
-        };
-        const list = (appState.units[activeSection] || []).filter(u => {
-          if (!query) return true;
-          const hay = normalizeArabicLabel(`${u.project} ${u.building} ${u.floor} ${u.unitNumber} ${u.formNumber} ${u.unitNote}`);
-          return hay.includes(query);
-        });
+    function renderCompanies() {
+      const tbody = document.getElementById('companiesTableBody');
+      if (!tbody) return;
 
-        let html = `<h2 class="section-title">${titleMap[activeSection]} (${list.length})</h2>`;
-        if (!list.length) {
-          html += `<p class="section-sub">لا توجد وحدات معروضة في هذا القسم حالياً.</p>`;
-          container.innerHTML = html;
-          return;
+      const roleFilter = document.getElementById('filterCompanyRole')?.value || 'all';
+      const alertFilter = document.getElementById('filterFollowupAlert')?.value || 'all';
+      const q = (document.getElementById('searchCompany')?.value || '').trim().toLowerCase();
+
+      const list = state.companies.filter(c => {
+        if (roleFilter !== 'all' && (c.company_role || 'owner') !== roleFilter) return false;
+        const days = daysSince(c.last_followup);
+        if (alertFilter === 'warn7' && days < 7) return false;
+        if (alertFilter === 'danger14' && days < 14) return false;
+        if (q) {
+          const hay = `${c.name} ${c.project} ${c.owner_phone} ${c.admin_phone}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-
-        html += `<div class="units-grid">`;
-        list.forEach(u => {
-          html += `
-            <div class="unit-card">
-              <div class="unit-card-top">
-                <h3 class="unit-project">${escapeHtml(u.project)}</h3>
-                <span class="unit-tag">رقم الوحدة: ${escapeHtml(u.unitNumber || '—')}</span>
-              </div>
-              <div class="unit-price-box">${escapeHtml(u.cardPriceLabel || formatPriceEGP(u.price) || 'حسب الطلب')}</div>
-              <div class="unit-meta-list">
-                ${u.area ? `<div>المساحة: <strong>${u.area} m²</strong></div>` : ''}
-                ${u.building ? `<div>العمارة / البلوك: <strong>${escapeHtml(u.building)}</strong></div>` : ''}
-                ${u.floor ? `<div>الدور: <strong>${escapeHtml(u.floor)}</strong></div>` : ''}
-                ${u.formNumber ? `<div>رقم الاستمارة: <strong>${escapeHtml(u.formNumber)}</strong></div>` : ''}
-              </div>
-              ${u.unitNote ? `<div class="unit-note-pill">${escapeHtml(u.unitNote)}</div>` : ''}
-            </div>
-          `;
-        });
-        html += `</div>`;
-        container.innerHTML = html;
-        return;
-      }
-
-      const sectionLabels = {
-        leads: '4. طلبات العملاء',
-        viewings: '5. المعاينات AM/PM',
-        commissions: '6. العمولات المتوقعة',
-        projects: '7. دليل المشاريع والسداد',
-        ads: '8. مولد الإعلانات العقارية',
-        owners: '9. شركات الأونرز (Owners)',
-        brokers: '10. شركات الوسطاء (Brokers)',
-        guides: '11. الشروحات والتعليمات',
-        reports: '12. تقارير الأداء'
-      };
-      container.innerHTML = `<h2 class="section-title">${sectionLabels[activeSection] || 'القسم'}</h2><p class="section-sub">القسم جاهز للاستخدام وحفظ البيانات محلياً.</p>`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      const label = currentLang === 'ar' ? 'English' : 'العربية';
-      const lBtn = document.getElementById('loginLangBtn');
-      const aBtn = document.getElementById('appLangBtn');
-      if (lBtn) lBtn.textContent = label;
-      if (aBtn) aBtn.textContent = label;
-    }
-
-    // الاتصال والواتساب الآمن دون خروج من البرنامج
-    function normalizePhoneDigits(rawPhone) {
-      if (!rawPhone) return '';
-      const arabicMap = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
-      let digits = String(rawPhone)
-        .replace(/[٠-٩]/g, d => arabicMap[d])
-        .replace(/[^\d+]/g, '');
-      if (digits.startsWith('+')) digits = digits.slice(1);
-      if (digits.startsWith('00')) digits = digits.slice(2);
-      if (/^01[0125]\d{8}$/.test(digits)) {
-        digits = '20' + digits.slice(1);
-      }
-      return digits;
-    }
-
-    function copyPhoneToClipboard(rawPhone) {
-      const clean = String(rawPhone || '').trim();
-      if (!clean) return Promise.resolve(false);
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        return navigator.clipboard.writeText(clean).then(() => true).catch(() => fallbackCopy(clean));
-      }
-      return Promise.resolve(fallbackCopy(clean));
-    }
-
-    function fallbackCopy(text) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        return ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function triggerSafeTelDial(rawPhone) {
-      const digitsOnly = String(rawPhone || '').replace(/[^\d+]/g, '');
-      if (!digitsOnly) return;
-      const tempLink = document.createElement('a');
-      tempLink.href = 'tel:' + digitsOnly;
-      tempLink.rel = 'noopener noreferrer';
-      tempLink.style.display = 'none';
-      document.body.appendChild(tempLink);
-      tempLink.click();
-      setTimeout(() => {
-        if (tempLink.parentNode) tempLink.parentNode.removeChild(tempLink);
-      }, 300);
-    }
-
-    function openQuickCallModal(rawPhone, label = '') {
-      const phoneStr = String(rawPhone || '').trim();
-      activeCallContext = { phone: phoneStr, label };
-
-      const modal = document.getElementById('quickCallModal');
-      const titleEl = document.getElementById('callModalTitle');
-      const subEl = document.getElementById('callModalSubtitle');
-      const boxEl = document.getElementById('callModalPhoneBox');
-      const statusEl = document.getElementById('callModalStatus');
-      if (!modal) return;
-
-      titleEl.textContent = label ? `اتصال - ${label}` : 'اتصال سريع';
-      subEl.textContent = phoneStr ? 'اختر بدء المكالمة أو نسخ الرقم أو فتح واتساب' : 'لا يوجد رقم هاتف مسجل حالياً';
-      boxEl.textContent = phoneStr || '—';
-      statusEl.textContent = '';
-
-      document.getElementById('startCallActionBtn').onclick = async () => {
-        if (!phoneStr) return;
-        await copyPhoneToClipboard(phoneStr);
-        statusEl.textContent = 'تم نسخ الرقم وجارٍ فتح لوحة الاتصال...';
-        triggerSafeTelDial(phoneStr);
-      };
-
-      document.getElementById('copyPhoneActionBtn').onclick = async () => {
-        if (!phoneStr) return;
-        const copied = await copyPhoneToClipboard(phoneStr);
-        statusEl.textContent = copied ? 'تم نسخ الرقم بنجاح' : 'تعذر النسخ تلقائياً';
-      };
-
-      document.getElementById('waFromModalBtn').onclick = () => {
-        openWhatsAppSafe(phoneStr);
-      };
-
-      modal.style.display = 'flex';
-    }
-
-    function closeQuickCallModal() {
-      const modal = document.getElementById('quickCallModal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    function openWhatsAppSafe(rawPhone, presetText = '') {
-      const intlPhone = normalizePhoneDigits(rawPhone);
-      if (!intlPhone) {
-        const statusEl = document.getElementById('callModalStatus');
-        if (statusEl) statusEl.textContent = 'يرجى التأكد من صحة رقم الواتساب';
-        return;
-      }
-
-      let waUrl = `https://api.whatsapp.com/send?phone=${encodeURIComponent(intlPhone)}`;
-      if (presetText && String(presetText).trim() !== '') {
-        waUrl += `&text=${encodeURIComponent(String(presetText).trim())}`;
-      }
-
-      const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
-      if (!win) {
-        const a = document.createElement('a');
-        a.href = waUrl;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 300);
-      }
-    }
-
-    // رسائل الفريق وربط Supabase
-    function initSupabaseClient() {
-      try {
-        if (window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey) {
-          supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-          fetchCloudMessages();
-          subscribeCloudMessages();
-        }
-      } catch (e) {}
-    }
-
-    async function fetchCloudMessages() {
-      if (!supabaseClient) return;
-      try {
-        const { data, error } = await supabaseClient
-          .from(SUPABASE_CONFIG.table)
-          .select('*')
-          .order('created_at', { ascending: true })
-          .limit(100);
-        if (!error && Array.isArray(data)) {
-          appState.messages = data;
-          saveAppState();
-          renderChatMessages();
-        }
-      } catch (e) {}
-    }
-
-    function subscribeCloudMessages() {
-      if (!supabaseClient) return;
-      try {
-        supabaseClient
-          .channel('keyora-messages-channel')
-          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: SUPABASE_CONFIG.table }, payload => {
-            if (payload && payload.new) {
-              appState.messages.push(payload.new);
-              saveAppState();
-              renderChatMessages();
-            }
-          })
-          .subscribe();
-      } catch (e) {}
-    }
-
-    function openChatModal() {
-      document.getElementById('chatModal').style.display = 'flex';
-      renderChatMessages();
-    }
-
-    function closeChatModal() {
-      document.getElementById('chatModal').style.display = 'none';
-    }
-
-    function setChatMode(mode) {
-      chatMode = mode;
-      document.getElementById('tabTeamChat').classList.toggle('active', mode === 'team');
-      document.getElementById('tabDirectChat').classList.toggle('active', mode === 'direct');
-      document.getElementById('directTargetRow').style.display = mode === 'direct' ? 'block' : 'none';
-      renderChatMessages();
-    }
-
-    async function handleChatAttachment(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      pendingAttachment = { file, name: file.name };
-      document.getElementById('chatTextInput').placeholder = `ملف مرفق: ${file.name}`;
-    }
-
-    async function sendChatMessage(e) {
-      e.preventDefault();
-      const input = document.getElementById('chatTextInput');
-      const text = input.value.trim();
-      const peerCode = (document.getElementById('directPeerCodeInput').value || '').trim().toUpperCase();
-
-      if (!text && !pendingAttachment) return;
-      if (chatMode === 'direct' && !peerCode) {
-        alert('يرجى إدخال كود الطرف الآخر للمحادثة الفردية.');
-        return;
-      }
-
-      let attachmentUrl = '';
-      let attachmentName = '';
-
-      if (pendingAttachment && supabaseClient) {
-        try {
-          const safeName = `${Date.now()}_${pendingAttachment.name.replace(/\s+/g, '_')}`;
-          const { error: upErr } = await supabaseClient.storage
-            .from(SUPABASE_CONFIG.bucket)
-            .upload(safeName, pendingAttachment.file);
-          if (!upErr) {
-            const { data: pub } = supabaseClient.storage
-              .from(SUPABASE_CONFIG.bucket)
-              .getPublicUrl(safeName);
-            attachmentUrl = (pub && pub.publicUrl) || '';
-            attachmentName = pendingAttachment.name;
-          }
-        } catch (err) {}
-      }
-
-      const msgPayload = {
-        sender_code: currentUser.code,
-        sender_name: currentUser.name,
-        channel_type: chatMode,
-        recipient_code: chatMode === 'direct' ? peerCode : 'TEAM',
-        body: text,
-        attachment_url: attachmentUrl,
-        attachment_name: attachmentName,
-        created_at: new Date().toISOString()
-      };
-
-      appState.messages.push(msgPayload);
-      saveAppState();
-      renderChatMessages();
-
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from(SUPABASE_CONFIG.table).insert([msgPayload]);
-        } catch (err) {}
-      }
-
-      input.value = '';
-      input.placeholder = 'اكتب رسالتك...';
-      pendingAttachment = null;
-    }
-
-    function renderChatMessages() {
-      const box = document.getElementById('chatMessagesBox');
-      if (!box) return;
-      const peerCode = (document.getElementById('directPeerCodeInput').value || '').trim().toUpperCase();
-
-      const filtered = (appState.messages || []).filter(m => {
-        if (chatMode === 'team') {
-          return m.channel_type === 'team' || m.recipient_code === 'TEAM';
-        }
-        if (!peerCode) return false;
-        return m.channel_type === 'direct' && (
-          (m.sender_code === currentUser.code && m.recipient_code === peerCode) ||
-          (m.sender_code === peerCode && m.recipient_code === currentUser.code)
-        );
+        return true;
       });
 
-      document.getElementById('unreadChatBadge').textContent = (appState.messages || []).length;
-
-      if (!filtered.length) {
-        box.innerHTML = `<p class="section-sub" style="text-align:center;margin-top:20px;">${
-          chatMode === 'direct' && !peerCode ? 'أدخل كود الطرف الآخر لعرض المحادثة الفردية.' : 'لا توجد رسائل بعد.'
-        }</p>`;
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">لا توجد شركات مسجلة.</td></tr>`;
         return;
       }
 
-      box.innerHTML = filtered.map(m => {
-        const mine = m.sender_code === currentUser.code;
+      tbody.innerHTML = list.map(c => {
+        const days = daysSince(c.last_followup);
+        let rowClass = '';
+        let alertBadge = `<span class="badge badge-ok">محدّث (${days} يوم)</span>`;
+        if (days >= 14) {
+          rowClass = 'row-danger-14';
+          alertBadge = `<span class="badge badge-danger">متأخر +14 يوم (${days}ي)</span>`;
+        } else if (days >= 7) {
+          rowClass = 'row-warn-7';
+          alertBadge = `<span class="badge badge-warn">متابعة +7 أيام (${days}ي)</span>`;
+        }
+
+        const phoneClean = (c.owner_phone || c.admin_phone || '').replace(/[^\d]/g, '');
+        const roleBadge = (c.company_role === 'broker')
+          ? `<span class="badge badge-com">Broker</span>`
+          : `<span class="badge badge-res">Owner</span>`;
+
         return `
-          <div class="chat-msg ${mine ? 'mine' : ''}">
-            <div style="font-size:11.5px;font-weight:700;color:#0F3D2E;margin-bottom:3px;">${escapeHtml(m.sender_name || m.sender_code)} (${escapeHtml(m.sender_code)})</div>
-            ${m.body ? `<div>${escapeHtml(m.body)}</div>` : ''}
-            ${m.attachment_url ? `<div style="margin-top:4px;"><a href="${escapeHtml(m.attachment_url)}" target="_blank" rel="noopener noreferrer">📎 ${escapeHtml(m.attachment_name || 'مرفق')}</a></div>` : ''}
+          <tr class="${rowClass}">
+            <td>${roleBadge}</td>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.owner_phone || c.admin_phone || '-'}</td>
+            <td>${c.project || '-'} ${c.unit ? '/ ' + c.unit : ''}</td>
+            <td>${c.last_followup || '-'}</td>
+            <td>${alertBadge}</td>
+            <td style="display:flex; gap:5px;">
+              ${phoneClean ? `<a class="btn-wa" href="https://wa.me/${phoneClean}" target="_blank" rel="noopener">واتساب</a>` : ''}
+              <button class="btn-soft" onclick='openCompanyModal(${JSON.stringify(c).replace(/'/g, "&apos;")})'>تعديل</button>
+              <button class="btn-danger" onclick="removeCompany('${c.id}')">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function removeCompany(id) {
+      state.companies = state.companies.filter(c => c.id !== id);
+      await deleteRow('crm_companies', id);
+      renderCompanies();
+      updateKPIs();
+    }
+
+    function exportCompaniesToBroadcast() {
+      let added = 0;
+      state.companies.forEach(c => {
+        const target = (c.owner_phone || c.admin_phone || c.name).trim();
+        if (!target) return;
+        const exists = state.broadcast.some(b => b.target_val === target);
+        if (!exists) {
+          const item = {
+            id: 'bc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            group_name: `${c.name} (${c.company_role === 'broker' ? 'Broker' : 'Owner'})`,
+            target_val: target,
+            sent: false
+          };
+          state.broadcast.unshift(item);
+          upsertRow('crm_broadcast_groups', item);
+          added++;
+        }
+      });
+      renderBroadcast();
+      alert(`تمت إضافة ${added} شركة إلى قائمة البرودكاست.`);
+    }
+
+    async function addAppointment() {
+      const title = document.getElementById('apptTitle').value.trim();
+      if (!title) return;
+      const appt = {
+        id: 'appt_' + Date.now(),
+        title,
+        appt_date: document.getElementById('apptDate').value,
+        appt_time: document.getElementById('apptTime').value,
+        notes: document.getElementById('apptNotes').value.trim(),
+        done: false
+      };
+      state.appointments.unshift(appt);
+      await upsertRow('crm_appointments', appt);
+      document.getElementById('apptTitle').value = '';
+      document.getElementById('apptNotes').value = '';
+      renderAppointments();
+    }
+
+    function renderAppointments() {
+      const el = document.getElementById('appointmentsList');
+      if (!el) return;
+      if (!state.appointments.length) {
+        el.innerHTML = `<div class="card" style="color:var(--text-muted);">لا توجد مواعيد مسجلة.</div>`;
+        return;
+      }
+      el.innerHTML = state.appointments.map(a => `
+        <div class="unit-card">
+          <strong>${a.title}</strong>
+          <div style="font-size:0.84rem; color:var(--text-muted);">📅 ${a.appt_date || '-'} | ⏰ ${a.appt_time || '-'}</div>
+          ${a.notes ? `<div style="font-size:0.84rem;">${a.notes}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function addScript() {
+      const project = document.getElementById('scrProject').value.trim();
+      if (!project) return;
+      const sc = {
+        id: 'scr_' + Date.now(),
+        project,
+        developer: document.getElementById('scrDev').value.trim(),
+        area: document.getElementById('scrArea').value.trim(),
+        script_ar: document.getElementById('scrAr').value.trim(),
+        script_en: document.getElementById('scrEn').value.trim()
+      };
+      state.scripts.unshift(sc);
+      await upsertRow('crm_scripts', sc);
+      document.getElementById('scrProject').value = '';
+      document.getElementById('scrAr').value = '';
+      document.getElementById('scrEn').value = '';
+      renderScripts();
+    }
+
+    function renderScripts() {
+      const el = document.getElementById('scriptsList');
+      if (!el) return;
+      if (!state.scripts.length) {
+        el.innerHTML = `<div class="card" style="color:var(--text-muted);">لا توجد سكريبتات بعد.</div>`;
+        return;
+      }
+      el.innerHTML = state.scripts.map(s => `
+        <div class="unit-card">
+          <strong>${s.project}</strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);">${s.developer || ''} ${s.area ? '— ' + s.area : ''}</div>
+          ${s.script_ar ? `<p style="font-size:0.86rem;">${s.script_ar}</p>` : ''}
+          ${s.script_en ? `<p style="font-size:0.84rem; direction:ltr; text-align:left;">${s.script_en}</p>` : ''}
+          <button class="btn-soft" onclick="copyText('${(s.script_ar || s.script_en || '').replace(/'/g, '')}')">📋 نسخ السكريبت</button>
+        </div>
+      `).join('');
+    }
+
+    function populateAdUnitSelect() {
+      const sel = document.getElementById('adUnitSelect');
+      if (!sel) return;
+      const units = state.records.filter(r => r.category === 'sale' || r.category === 'resale');
+      sel.innerHTML = units.length
+        ? units.map((u, idx) => `<option value="${idx}">${u.prop_type} — ${u.area_compound || ''} (${fmtNum(u.price)})</option>`).join('')
+        : `<option value="">أضف وحدة أولاً في المتاح للبيع أو الريسيل</option>`;
+      generateAdFromUnit();
+    }
+
+    function generateAdFromUnit() {
+      const sel = document.getElementById('adUnitSelect');
+      const out = document.getElementById('adOutput');
+      if (!sel || !out) return;
+      const units = state.records.filter(r => r.category === 'sale' || r.category === 'resale');
+      const u = units[Number(sel.value)];
+      if (!u) { out.value = ''; return; }
+
+      const plan = calculatePaymentPlan({
+        price: u.price,
+        dpPct: u.down_payment_pct,
+        years: u.installments_years,
+        annualVal: u.annual_payment_val,
+        quarterlyVal: u.quarterly_payment_val
+      });
+
+      out.value = [
+        `✨ فرصة مميزة: ${u.prop_type} في ${u.area_compound || 'موقع متميز'}`,
+        u.size_sqm ? `📐 المساحة: ${u.size_sqm} م²` : '',
+        u.finishing ? `🛠️ التشطيب/الاستلام: ${u.finishing}` : '',
+        `💰 السعر الإجمالي: ${fmtNum(plan.total)}`,
+        `🔑 مقدم (${plan.dpPct}%): ${fmtNum(plan.downPayment)}`,
+        `📆 تقسيط حتى ${plan.years} سنوات — قسط شهري يبدأ من ${fmtNum(plan.monthlyInstallment)}`,
+        `📞 للتواصل والحجز: ${state.settings.whatsapp || state.settings.phone || state.session?.phone || ''}`
+      ].filter(Boolean).join('\n');
+    }
+
+    async function addBroadcastGroup() {
+      const name = document.getElementById('bcGroupName').value.trim();
+      const target = document.getElementById('bcTargetVal').value.trim();
+      if (!name || !target) return;
+      const item = {
+        id: 'bc_' + Date.now(),
+        group_name: name,
+        target_val: target,
+        sent: false
+      };
+      state.broadcast.unshift(item);
+      await upsertRow('crm_broadcast_groups', item);
+      document.getElementById('bcGroupName').value = '';
+      document.getElementById('bcTargetVal').value = '';
+      renderBroadcast();
+    }
+
+    function renderBroadcast() {
+      const el = document.getElementById('broadcastList');
+      if (!el) return;
+      if (!state.broadcast.length) {
+        el.innerHTML = `<div class="card" style="color:var(--text-muted);">قائمة البرودكاست فارغة.</div>`;
+        return;
+      }
+      el.innerHTML = state.broadcast.map(b => {
+        const clean = (b.target_val || '').replace(/[^\d]/g, '');
+        return `
+          <div class="unit-card">
+            <strong>${b.group_name}</strong>
+            <div style="font-size:0.84rem; color:var(--text-muted);">${b.target_val}</div>
+            ${clean ? `<a class="btn-wa" href="https://wa.me/${clean}" target="_blank" rel="noopener">إرسال واتساب</a>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function refreshChatRecipients() {
+      const sel = document.getElementById('chatRecipient');
+      if (!sel) return;
+      const current = sel.value || 'ALL';
+      const members = state.settings.team_members || [];
+      sel.innerHTML = `<option value="ALL">🌐 شات عام للجميع</option>` +
+        members.filter(m => m !== state.session?.name).map(m => `<option value="${m}">🔒 خاص مع: ${m}</option>`).join('');
+      sel.value = [...sel.options].some(o => o.value === current) ? current : 'ALL';
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const fileInput = document.getElementById('chatAttachmentInput');
+      const recipient = document.getElementById('chatRecipient').value || 'ALL';
+      const text = input.value.trim();
+      const file = fileInput.files?.[0];
+
+      if (!text && !file) return;
+
+      let attachment_name = '';
+      let attachment_url = '';
+      let attachment_type = '';
+
+      if (file) {
+        attachment_name = file.name;
+        attachment_type = file.type || '';
+        if (sbClient) {
+          const safePath = `${state.session.code}/${Date.now()}_${file.name.replace(/[^\w.\-]/g, '_')}`;
+          const up = await sbClient.storage.from(STORAGE_BUCKET).upload(safePath, file);
+          if (!up.error) {
+            const pub = sbClient.storage.from(STORAGE_BUCKET).getPublicUrl(safePath);
+            attachment_url = pub.data?.publicUrl || '';
+          }
+        }
+        if (!attachment_url && file.type.startsWith('image/')) {
+          attachment_url = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.readAsDataURL(file);
+          });
+        }
+      }
+
+      const msg = {
+        id: 'msg_' + Date.now(),
+        sender: state.session?.name || 'مستخدم',
+        recipient,
+        message_text: text,
+        attachment_name,
+        attachment_url,
+        attachment_type,
+        created_label: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.chat.push(msg);
+      await upsertRow('crm_chat_messages', msg);
+      input.value = '';
+      fileInput.value = '';
+      renderChat();
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chatMessagesBox');
+      if (!box) return;
+      const recipient = document.getElementById('chatRecipient')?.value || 'ALL';
+      const me = state.session?.name || '';
+
+      const msgs = state.chat.filter(m => {
+        if (recipient === 'ALL') return !m.recipient || m.recipient === 'ALL';
+        return (m.sender === me && m.recipient === recipient) || (m.sender === recipient && m.recipient === me);
+      });
+
+      if (!msgs.length) {
+        box.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.85rem;">لا توجد رسائل في هذه المحادثة بعد.</div>`;
+        return;
+      }
+
+      box.innerHTML = msgs.map(m => {
+        const isMine = m.sender === me;
+        const isImg = (m.attachment_type || '').startsWith('image/') || /\.(png|jpe?g|gif|webp)$/i.test(m.attachment_name || '');
+        let attachHtml = '';
+        if (m.attachment_url) {
+          attachHtml = isImg
+            ? `<img class="msg-img" src="${m.attachment_url}" alt="${m.attachment_name}" />`
+            : `<a href="${m.attachment_url}" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; font-size:0.82rem; color:var(--primary-2);">📎 ${m.attachment_name || 'مرفق'}</a>`;
+        } else if (m.attachment_name) {
+          attachHtml = `<div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">📎 ${m.attachment_name}</div>`;
+        }
+
+        return `
+          <div class="msg-bubble ${isMine ? 'mine' : ''}">
+            <div class="msg-meta"><strong>${m.sender}</strong> • ${m.created_label || ''}</div>
+            ${m.message_text ? `<div>${m.message_text}</div>` : ''}
+            ${attachHtml}
           </div>
         `;
       }).join('');
       box.scrollTop = box.scrollHeight;
     }
 
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'keyora-crm-backup.json';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-        a.remove();
-      }, 300);
+    function renderSettings() {
+      document.getElementById('setUserName').value = state.settings.user_name || state.session?.name || '';
+      document.getElementById('setPhone').value = state.settings.phone || state.session?.phone || '';
+      document.getElementById('setWhatsapp').value = state.settings.whatsapp || '';
+
+      const chips = document.getElementById('teamMembersChips');
+      const members = state.settings.team_members || [];
+      chips.innerHTML = members.map((m, i) => `
+        <span class="user-chip">${m} <button style="background:none; color:var(--danger); font-weight:700;" onclick="removeTeamMember(${i})">×</button></span>
+      `).join('');
+      refreshChatRecipients();
     }
 
-    // بدء التشغيل
-    window.addEventListener('DOMContentLoaded', () => {
-      mountBrandLogos();
-      loadAppState();
-      const savedSession = loadMultiLayerSession() || appState.user;
-      if (savedSession && savedSession.code && isValidActivationCode(savedSession.code)) {
-        currentUser = savedSession;
-        appState.user = savedSession;
-        enterMainApp();
-      }
-    });
+    function addTeamMember() {
+      const inp = document.getElementById('newMemberName');
+      const name = inp.value.trim();
+      if (!name) return;
+      state.settings.team_members = state.settings.team_members || [];
+      if (!state.settings.team_members.includes(name)) state.settings.team_members.push(name);
+      inp.value = '';
+      renderSettings();
+    }
+
+    function removeTeamMember(idx) {
+      state.settings.team_members.splice(idx, 1);
+      renderSettings();
+    }
+
+    async function saveSettings() {
+      state.settings.user_name = document.getElementById('setUserName').value.trim();
+      state.settings.phone = document.getElementById('setPhone').value.trim();
+      state.settings.whatsapp = document.getElementById('setWhatsapp').value.trim();
+      updateContactLinks();
+      await upsertRow('crm_workspace_settings', Object.assign({ workspace_code: state.session.code }, state.settings));
+      alert('تم حفظ الإعدادات.');
+    }
+
+    function updateKPIs() {
+      document.getElementById('kpiSale').textContent = state.records.filter(r => r.category === 'sale').length;
+      document.getElementById('kpiResale').textContent = state.records.filter(r => r.category === 'resale').length;
+      document.getElementById('kpiReq').textContent = state.records.filter(r => r.category === 'req').length;
+      document.getElementById('kpiFollowup').textContent = state.companies.filter(c => daysSince(c.last_followup) >= 7).length;
+    }
+
+    function renderAll() {
+      updateKPIs();
+      document.getElementById('dashCalcContainer').innerHTML = buildCalculatorHTML('dash', { dpPct: 10, years: 8 });
+      refreshCalcBox('dash');
+      renderRecordsSection('sale');
+      renderRecordsSection('resale');
+      renderRecordsSection('req');
+      renderCompanies();
+      renderAppointments();
+      renderScripts();
+      renderBroadcast();
+      renderSettings();
+      renderChat();
+    }
+
+    function copyText(txt) {
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => alert('تم النسخ إلى الحافظة.'));
+    }
+
+    function shareTextWhatsApp(txt) {
+      if (!txt) return;
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    }
+
+    (function init() {
+      try {
+        const saved = localStorage.getItem('KEYORA_SESSION');
+        if (saved) {
+          const sess = JSON.parse(saved);
+          if (sess?.code && parseAccessCode(sess.code).valid) {
+            bootApp(sess);
+          }
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
