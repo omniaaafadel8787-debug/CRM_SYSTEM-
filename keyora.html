@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0D3B2E">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KEYORA CRM">
 <title>KEYORA CRM — نظام إدارة العقارات والعملاء والشركات</title>
@@ -166,6 +167,39 @@ select.kc-hidden{display:none!important}
 .obox{background:#F3F8F4;border:1.5px dashed #BFD8C8;border-radius:16px;padding:10px 10px 0;margin-bottom:12px}
 details.more{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px;background:var(--card)}
 details.more summary{cursor:pointer;color:var(--gold2);font-weight:700;list-style:none}details.more[open] summary{margin-bottom:10px}
+body.dark{--cream:#0E2720;--card:#123A2E;--line:#2B5546;--text:#EFE8D6;--muted:#A7B8AE;--redbg:#3B201C;--amberbg:#2F2A1B;--g3:#1E6B53}
+body.dark,body.dark html{background:#0E2720}
+body.dark .sec,body.dark .ucard,body.dark .kpi,body.dark .stat,body.dark .mbox,body.dark .mhead,body.dark .mfoot,body.dark .shrow,body.dark .calc,body.dark .kd-box,body.dark .ksel-pop,body.dark .nav button,body.dark .tabs button,body.dark .acts button,body.dark .prices,body.dark .cres div,body.dark .xbtn,body.dark .empty,body.dark .soon,body.dark .cmt,body.dark #drawer{background:#133D30!important;border-color:#2B5546!important;color:var(--text)}
+body.dark .fld input,body.dark .fld select,body.dark .fld textarea,body.dark .toolbar input,body.dark .toolbar select,body.dark .ksel-btn{background:#0F3027!important;border-color:#2B5546!important;color:var(--text)!important}
+body.dark .btn.o{background:transparent!important;color:#E2C27D!important;border-color:#8C7340!important}
+body.dark .tipbox{background:#1A3A2F;border-color:#2B5546;color:var(--text)}
+body.dark h2,body.dark h3,body.dark .fld label,body.dark .no,body.dark .nm,body.dark .kpi b,body.dark .stat b,body.dark .prices b,body.dark .nav button{color:#E8D3A0!important}
+body.dark .bd{background:#1C4A3B!important;color:#DDEBE3!important}
+body.dark .sub,body.dark .pj,body.dark .mt{color:var(--muted)!important}
+body.dark .ksel-opt{border-color:#2B5546;color:var(--text)}body.dark .ksel-opt.on{background:#1E5644;color:#E8D3A0}
+body.dark .kpi .v{color:#EFE8D6!important}body.dark .kpi.gold .v{color:#E2C27D!important}body.dark .kpi{border-top-color:#4FA383!important}body.dark .alert{filter:saturate(.8)}
+
+body.dark #drawer{background:linear-gradient(180deg,#123A2E,#0E2A22)!important}
+body.dark .nav button{box-shadow:none}body.dark .nav button.on{background:linear-gradient(135deg,#1E6B53,#145A45)!important;color:#fff!important}
+body.dark .nav .ic{background:#0F3027;border-color:#4A6F5E}
+body.dark .dr-brand .wm{color:#E8D3A0}body.dark .dr-head{border-color:#2B5546}
+body.dark .tabs button.on{background:#1E6B53!important;color:#fff!important}
+body.dark .alert.red{background:#3B201C;color:#F2A59A;border-color:#8E3B30}
+body.dark .alert.amber{background:#2F2A1B;color:#E8C98A;border-color:#8C7340}
+body.dark .bd.g{background:#1C4A3B!important;color:#BFE3D0!important}body.dark .bd.gold{background:#3A3220!important;color:#E8C98A!important}
+body.dark .bd.red{background:#3B201C!important;color:#F2A59A!important}body.dark .bd.blue{background:#1D3350!important;color:#A9C8F0!important}
+body.dark .obox{background:#10352A;border-color:#2B5546}body.dark details.more{background:#123A2E;border-color:#2B5546}
+body.dark .tipbox.ok{background:#14402F}
+body.dark .modal{background:rgba(0,0,0,.55)}
+body.dark #kdlg{background:rgba(0,0,0,.6)}
+body.dark .kd-msg{color:var(--text)}
+body.dark .cmt small{color:var(--muted)}
+body.dark .btn.r{background:#3B201C;color:#F2A59A;border-color:#8E3B30}
+body.dark .cx{background:#3B201C;border-color:#8E3B30;color:#F2A59A}
+body.dark a{color:#E2C27D}
+body.dark .drow{border-color:#2B5546}
+body.dark ::placeholder{color:#7E978B}
+body.dark select option{background:#123A2E;color:#EFE8D6}
 /* ===== Modal ===== */
 .modal{position:fixed;inset:0;background:rgba(26,36,33,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .mbox{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px}
@@ -366,6 +400,15 @@ async function logout(){
 
 
 /* ---------- رسائل التأكيد بشكل البرنامج ---------- */
+/* ---------- الوضع الليلي ---------- */
+const THEME_KEY='keyora_theme';
+function applyTheme(){let t='';try{t=localStorage.getItem(THEME_KEY)||''}catch(e){}
+  const dark=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.body.classList.toggle('dark',dark);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0E2720':'#0D3B2E'}
+function toggleTheme(){const d=!document.body.classList.contains('dark');try{localStorage.setItem(THEME_KEY,d?'dark':'light')}catch(e){};applyTheme()}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
+document.addEventListener('DOMContentLoaded',applyTheme);setTimeout(applyTheme,0);
 function kDialog(msg,btns){return new Promise(res=>{
   let L=$('kdlg');if(L)L.remove();L=document.createElement('div');L.id='kdlg';
   L.innerHTML=`<div class="kd-box"><div class="kd-ic">${btns.length>1?'❓':'💬'}</div><div class="kd-msg">${esc(msg).replace(/\n/g,'<br>')}</div><div class="kd-btns">${btns.map((b,i)=>`<button class="btn ${b[1]}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;
@@ -408,7 +451,7 @@ function renderNav(){
     const c=s.cnt?s.cnt():null;
     const cur=current.startsWith('cl:')?'req':current.startsWith('co:')?(getCo(current.slice(3))||{}).type:current;
     return `<button class="${s.id===cur?'on':''}" onclick="go('${s.id}');closeDrawer()"><span class="ic">${s.icon}</span><span class="tx">${s.name}</span>${c!==null?`<span class="cnt">${c.toLocaleString('en-US')}</span>`:''}</button>`;
-  }).join('')+(session.role==='manager'?`<button class="${current==='team'?'on':''}" onclick="go('team');closeDrawer();loadTeam().then(()=>{if(current==='team')render()})"><span class="ic">👥</span><span class="tx">إدارة الفريق</span>${teamCache?`<span class="cnt">${(teamCache.members||[]).length}</span>`:''}</button>`:'')+`<button class="out" onclick="logout()"><span class="ic">🚪</span><span class="tx">تسجيل الخروج</span></button>`;
+  }).join('')+(session.role==='manager'?`<button class="${current==='team'?'on':''}" onclick="go('team');closeDrawer();loadTeam().then(()=>{if(current==='team')render()})"><span class="ic">👥</span><span class="tx">إدارة الفريق</span>${teamCache?`<span class="cnt">${(teamCache.members||[]).length}</span>`:''}</button>`:'')+`<button onclick="toggleTheme();renderNav()"><span class="ic">${document.body.classList.contains('dark')?'☀️':'🌙'}</span><span class="tx">${document.body.classList.contains('dark')?'الوضع الفاتح':'الوضع الليلي'}</span></button><button class="out" onclick="logout()"><span class="ic">🚪</span><span class="tx">تسجيل الخروج</span></button>`;
 }
 function openDrawer(){renderNav();$('ovl').classList.remove('hidden');$('drawer').classList.add('open')}
 function closeDrawer(){$('drawer').classList.remove('open');$('ovl').classList.add('hidden')}
@@ -1638,7 +1681,7 @@ function teamSelect(fn){
   if(session.role!=='manager'||!teamCache||!(teamCache.members||[]).length)return '';
   return `<div class="toolbar"><select onchange="teamFilter=this.value;${fn}">
     <option value="">👥 متابعة الفريق: الكل</option><option value="${session.code}" ${teamFilter===session.code?'selected':''}>أنا (${esc(session.name)})</option>
-    ${teamCache.members.map(m=>`<option value="${m.code}" ${teamFilter===m.code?'selected':''}>${esc(m.name)} — ${m.code}</option>`).join('')}</select></div>`;
+    ${teamCache.members.map(m=>`<option value="${m.code}" ${teamFilter===m.code?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`;
 }
 function teamView(){
   if(session.role!=='manager')return `<section class="sec"><h2>إدارة الفريق</h2><div class="sub">الخاصية دي للمدير بس</div></section>`;
@@ -2008,6 +2051,7 @@ function helpView(){
 </div>
     <h3 style="color:var(--g);margin:6px 0 8px">📲 خطوات التثبيت</h3>
     <img src="help7.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help7.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">
+    <img src="help8.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help8.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">
     ${notifyBox()}
     <div class="cards" style="margin-bottom:14px">
       <div class="ucard"><div class="no" style="direction:rtl">📱 Android (Chrome)</div><div class="cmt">افتحي البرنامج ← قائمة ⋮ فوق ← «Install app» أو «إضافة إلى الشاشة الرئيسية».</div></div>
