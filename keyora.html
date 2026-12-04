@@ -145,7 +145,7 @@ button{cursor:pointer}
 select.kc-hidden{display:none!important}
 .ksel-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--text);text-align:right;min-height:44px}
 .ksel-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ksel-btn:after{content:'⌄';color:var(--gold2);font-size:18px;line-height:1;margin-top:-6px}
+.ksel-btn:after{content:'';flex:none;width:8px;height:8px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg);margin-top:-4px}
 .ksel-pop{position:fixed;z-index:300;background:#fff;border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 12px 30px rgba(13,59,46,.22);max-height:50vh;overflow-y:auto;padding:6px}
 .ksel-opt{padding:11px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-bottom:1px solid #F1EEE4}
 .ksel-opt:last-child{border-bottom:none}
@@ -155,6 +155,11 @@ select.kc-hidden{display:none!important}
 .cx{position:absolute;left:6px;top:6px;width:22px;height:22px;border:1px solid #F0C9C4;background:#fff;color:var(--red);border-radius:50%;font-size:11px;line-height:1}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;padding:20px;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}#printArea .ph{display:flex;align-items:center;gap:12px;border-bottom:2px solid #C9A45C;padding-bottom:10px;margin-bottom:12px}#printArea img{width:56px;border-radius:12px}#printArea .wm{color:#0D3B2E;font-size:24px}#printArea .wm span{color:#B08A3E;font-size:14px}#printArea h2{color:#0D3B2E;font-size:18px;margin-bottom:8px}#printArea pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.9}}
+#kdlg{position:fixed;inset:0;z-index:500;background:rgba(13,59,46,.45);display:flex;align-items:center;justify-content:center;padding:20px;animation:kf .15s}
+@keyframes kf{from{opacity:0}}
+.kd-box{background:#fff;border-radius:22px;padding:20px 18px 16px;width:100%;max-width:380px;border-top:5px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
+.kd-ic{font-size:30px;margin-bottom:6px}.kd-msg{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:14px}
+.kd-btns{display:flex;gap:8px;flex-wrap:wrap}.kd-btns .btn{flex:1 1 120px}
 /* ===== Modal ===== */
 .modal{position:fixed;inset:0;background:rgba(26,36,33,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .mbox{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px}
@@ -348,20 +353,31 @@ async function doLogin(){
   }catch(e){err.textContent=errText(e)}
   btn.disabled=false;btn.textContent='دخول للنظام';
 }
-function logout(){
-  if(!confirm('تسجيل الخروج من البرنامج؟\nبياناتك هتفضل محفوظة ومش هتتمسح.'))return;
+async function logout(){
+  if(!await kAsk('تسجيل الخروج من البرنامج؟\nبياناتك هتفضل محفوظة ومش هتتمسح.'))return;
   localStorage.removeItem(SESSION_KEY);location.reload();
 }
 
+
+/* ---------- رسائل التأكيد بشكل البرنامج ---------- */
+function kDialog(msg,btns){return new Promise(res=>{
+  let L=$('kdlg');if(L)L.remove();L=document.createElement('div');L.id='kdlg';
+  L.innerHTML=`<div class="kd-box"><div class="kd-ic">${btns.length>1?'❓':'💬'}</div><div class="kd-msg">${esc(msg).replace(/\n/g,'<br>')}</div><div class="kd-btns">${btns.map((b,i)=>`<button class="btn ${b[1]}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;
+  L.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=btns[+b.dataset.i][2];L.remove();res(v)};
+  document.body.appendChild(L);
+})}
+function kAsk(msg,yes,no){const danger=/حذف|امسح|إيقاف/.test(msg);return kDialog(msg,[[no||'إلغاء','o',false],[yes||(danger?'نعم، احذف':'تمام'),danger?'r':'g',true]])}
+function kAlert(msg){return kDialog(msg,[['تمام','g',true]])}
 /* ---------- storage ---------- */
 function dbKey(){return 'keyora_data_v1_'+session.space+(session.code!==session.space?'_'+session.code:'')}
 function loadDB(){
   let d=null;try{d=JSON.parse(localStorage.getItem(dbKey())||'null')}catch(e){}
   db=Object.assign({units:[],reqs:[],companies:[],groups:[],communities:[],viewings:[],projects:[],scripts:[],batchSize:5,groupMsg:'',sheetTypes:{},settings:{commPct:2.5,salesPct:25,brokerPct:15}},d||{});
+  db.units.forEach(u=>{delete u.ownerName;delete u.ownerPhone});
 }
 function saveDB(){
   try{localStorage.setItem(dbKey(),JSON.stringify(db));schedulePush()}
-  catch(e){alert('⚠️ مساحة الحفظ على الجهاز امتلأت. احفظي نسخة Excel دلوقتي. (المشكلة دي هتتحل نهائياً في مرحلة السحابة)')}
+  catch(e){kAlert('⚠️ مساحة الحفظ على الجهاز امتلأت. احفظي نسخة Excel دلوقتي. (المشكلة دي هتتحل نهائياً في مرحلة السحابة)')}
 }
 const units = cat => db.units.filter(u=>u.cat===cat);
 
@@ -508,7 +524,7 @@ function unitCard(u){
   const p1=u.priceFinished||u.totalPrice||unitPrice(u);
   return `<div class="ucard">
     <div class="t"><div><div class="no">${esc(u.unitNo||'—')}</div><div class="pj">${esc([u.project,u.block!==u.project?u.block:'',u.floor].filter(Boolean).join(' • '))}</div></div>${statusBadge(u.status)}</div>
-    <div class="badges"><span class="bd g">${esc(u.sub||CAT_NAMES[u.cat])}</span>${u.area?`<span class="bd">📐 ${u.area} م²</span>`:''}${u.gardenArea?`<span class="bd">🌿 ${u.gardenArea} م²</span>`:''}${u.gardenPrice?`<span class="bd">🌿 جاردن ${fmt(u.gardenPrice)}</span>`:''}${u.formNo?`<span class="bd blue">استمارة ${esc(u.formNo)}</span>`:''}${cityOf(u)?`<span class="bd">📍 ${esc(cityOf(u))}</span>`:''}${tags}${unitMissing(u).length?`<span class="bd gold" title="${esc(unitMissing(u).join('، '))}">⚠️ ناقص ${unitMissing(u).length}</span>`:''}</div>
+    <div class="badges"><span class="bd g">${esc(u.sub||CAT_NAMES[u.cat])}</span>${u.area?`<span class="bd">📐 ${u.area} م²</span>`:''}${u.gardenArea?`<span class="bd">🌿 ${u.gardenArea} م²</span>`:''}${u.gardenPrice?`<span class="bd">🌿 حق انتفاع ${fmt(u.gardenPrice)}</span>`:''}${u.formNo?`<span class="bd blue">استمارة ${esc(u.formNo)}</span>`:''}${cityOf(u)?`<span class="bd">📍 ${esc(cityOf(u))}</span>`:''}${tags}${unitMissing(u).length?`<span class="bd gold" title="${esc(unitMissing(u).join('، '))}">⚠️ ناقص ${unitMissing(u).length}</span>`:''}</div>
     <div class="prices">
       <div><span>${u.priceFinished?'متشطب':'السعر'}</span><b>${fmt(p1)}</b></div>
       ${u.priceFurnished?`<div><span>بالفرش</span><b>${fmt(u.priceFurnished)}</b></div>`:''}
@@ -528,10 +544,10 @@ const getUnit=id=>db.units.find(u=>u.id===id);
 /* ---------- add / edit unit ---------- */
 const UNIT_FIELDS=[
   ['project','المشروع / الكمبوند'],['block','المبنى / البلوك'],['floor','الدور'],['unitNo','رقم الوحدة *'],
-  ['city','المدينة'],['unitType','نوع الوحدة (شقة، محل، عيادة...)'],['area','المساحة م²','n'],['gardenArea','مساحة الجاردن / التراس م²','n'],['gardenPrice','سعر الجاردن','n'],
-  ['ppm','سعر المتر','n'],['gppm','سعر متر الجاردن / التراس','n'],['priceFinished','السعر (متشطب)','n'],['priceFurnished','السعر بالفرش','n'],
+  ['city','المدينة'],['unitType','نوع الوحدة (شقة، محل، عيادة...)'],['area','المساحة م²','n'],['gardenArea','مساحة الجاردن / التراس م²','n'],['gppm','حق انتفاع الجاردن / التراس — سعر المتر','n'],['gardenPrice','حق الانتفاع الإجمالي (بيتحسب لوحده من سعر المتر)','n'],
+  ['ppm','سعر متر الوحدة','n'],['priceFinished','السعر (متشطب)','n'],['priceFurnished','السعر بالفرش','n'],
   ['totalPrice','الإجمالي الكلي','n'],['downPct','المقدم %','n'],['years','سنوات التقسيط','n'],['finishing','التشطيب'],
-  ['delivery','الاستلام'],['view','الاتجاه / الفيو / تفاصيل'],['formNo','رقم الاستمارة'],['ownerName','اسم المالك / Broker'],['ownerPhone','رقم الهاتف']
+  ['delivery','الاستلام'],['view','الاتجاه / الفيو / تفاصيل'],['formNo','رقم الاستمارة']
 ];
 function unitForm(id,cat){
   const u=id?getUnit(id):{cat:cat||current,sub:(SUBS[cat||current]||['سكني'])[0],status:'متاح'};
@@ -547,6 +563,8 @@ function unitForm(id,cat){
     </div>`,
     `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveUnit('${id||''}')">💾 حفظ</button>`);
   fillSubs(u.sub);
+  const gcalc=()=>{const a=num($('f_gardenArea').value),p=num($('f_gppm').value);if(a&&p)$('f_gardenPrice').value=Math.round(a*p)};
+  $('f_gppm').addEventListener('input',gcalc);$('f_gardenArea').addEventListener('input',gcalc);
 }
 function fillSubs(sel){const c=$('f_cat').value;$('f_sub').innerHTML=SUBS[c].map(s=>`<option ${s===sel?'selected':''}>${s}</option>`).join('')}
 function saveUnit(id){
@@ -559,8 +577,8 @@ function saveUnit(id){
   if(!id){db.units.unshift(o);checkNewMatches([o.id])}
   saveDB();closeModal();if(o.cat!==current)go(o.cat);else render();toast('تم الحفظ ✅');
 }
-function delUnit(id){
-  const u=getUnit(id);if(!confirm(`حذف الوحدة ${u.unitNo}؟\nالحذف نهائي.`))return;
+async function delUnit(id){
+  const u=getUnit(id);if(!await kAsk(`حذف الوحدة ${u.unitNo}؟\nالحذف نهائي.`))return;
   db.units=db.units.filter(x=>x.id!==id);saveDB();render();toast('تم الحذف');
 }
 function moveUnit(id){
@@ -575,10 +593,10 @@ function doMove(id,c,s){const u=getUnit(id);u.cat=c;u.sub=s;u.updatedAt=Date.now
 function unitDetails(id){
   const u=getUnit(id);
   const rows=[['القسم',CAT_NAMES[u.cat]+' / '+(u.sub||'')],['المشروع',u.project],['المبنى / البلوك',u.block],['الدور',u.floor],['نوع الوحدة',u.unitType],['المساحة',u.area&&u.area+' م²'],
-    ['الجاردن / التراس',u.gardenArea&&u.gardenArea+' م²'],['سعر الجاردن',u.gardenPrice&&fmt(u.gardenPrice)],['سعر المتر',u.ppm&&fmt(u.ppm)],['سعر متر الجاردن',u.gppm&&fmt(u.gppm)],
+    ['الجاردن / التراس',u.gardenArea&&u.gardenArea+' م²'],['حق انتفاع — سعر المتر',u.gppm&&fmt(u.gppm)],['حق الانتفاع الإجمالي',u.gardenPrice&&fmt(u.gardenPrice)],['سعر المتر',u.ppm&&fmt(u.ppm)],
     ['السعر متشطب',u.priceFinished&&fmt(u.priceFinished)],['السعر بالفرش',u.priceFurnished&&fmt(u.priceFurnished)],['الإجمالي الكلي',u.totalPrice&&fmt(u.totalPrice)],
     ['المقدم',u.downPct&&u.downPct+'%'],['سنوات التقسيط',u.years],['التشطيب',u.finishing],['الاستلام',u.delivery],['الفيو / تفاصيل',u.view],['رقم الاستمارة',u.formNo],
-    ['شارات',(u.tags||[]).join('، ')],['المالك / Broker',u.ownerName],['الهاتف',u.ownerPhone],['الحالة',u.status||'متاح'],['المصدر',u.source],['ملاحظات',u.notes]]
+    ['شارات',(u.tags||[]).join('، ')],['الحالة',u.status||'متاح'],['المصدر',u.source],['ملاحظات',u.notes]]
     .filter(r=>r[1]!==undefined&&r[1]!==null&&r[1]!=='');
   const priceOpts=[['متشطب',u.priceFinished],['بالفرش',u.priceFurnished],['الإجمالي',u.totalPrice],['محسوب',(!u.priceFinished&&!u.totalPrice)?unitPrice(u):0]].filter(p=>p[1]);
   openModal('🏠 الوحدة '+esc(u.unitNo),`
@@ -653,12 +671,12 @@ function loadXLSX(){
 async function onExcelPicked(e){
   const file=e.target.files[0];e.target.value='';if(!file)return;
   toast('جاري قراءة Sheet...');
-  try{await loadXLSX()}catch(_){alert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
+  try{await loadXLSX()}catch(_){kAlert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
   const buf=await file.arrayBuffer();
-  let wb;try{wb=XLSX.read(buf,{type:'array'})}catch(_){alert('الملف ده مش مقروء. اتأكدي إنه Excel أو CSV');return}
+  let wb;try{wb=XLSX.read(buf,{type:'array'})}catch(_){kAlert('الملف ده مش مقروء. اتأكدي إنه Excel أو CSV');return}
   const sheets=wb.SheetNames.map(n=>parseSheet(n,XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null,blankrows:true})));
   pendingImport={file:file.name,sheets:sheets.filter(s=>s.units.length)};
-  if(!pendingImport.sheets.length){alert('ملقتش وحدات في Sheet ده. ابعتي Sheet للدعم عشان نضيف شكله.');return}
+  if(!pendingImport.sheets.length){kAlert('ملقتش وحدات في Sheet ده. ابعتي Sheet للدعم عشان نضيف شكله.');return}
   reviewImport();
 }
 
@@ -686,8 +704,7 @@ function vKindOf(label){
   if(/(الدور|floor)/.test(n))return 'floor';
   if(/(النوع|type|النشاط)/.test(n))return 'unitType';
   if(/(ملاحظ|notes)/.test(n))return 'notes';
-  if(/(هاتف|تليفون|موبايل|phone)/.test(n))return 'ownerPhone';
-  if(/(المالك|البروكر|owner|broker)/.test(n))return 'ownerName';
+  if(/(هاتف|تليفون|موبايل|phone|المالك|البروكر|owner|broker|اسم العميل|العميل)/.test(n))return '_skip';
   if(/(المقدم|down)/.test(n))return 'downPct';
   if(/(سنوات|years)/.test(n))return 'years';
   if(/(الاستلام|delivery)/.test(n))return 'delivery';
@@ -780,7 +797,7 @@ function parseVertical(sheetName,rows,hi,kinds,out){
     const r=rows[i]||[];if(!r.some(v=>v!==null&&String(v).trim()!==''))continue;
     const u={project:sheetName,tags:[]};
     kinds.forEach((k,j)=>{
-      const v=r[j];if(!k||v===null||v==='')return;
+      const v=r[j];if(!k||k==='_skip'||v===null||v==='')return;
       const n=num(v);
       if(['area','garea','gprice','ppm','fin','furn','total','years'].includes(k)){if(n!==null)u[{garea:'gardenArea',gprice:'gardenPrice',fin:'priceFinished',furn:'priceFurnished',total:'totalPrice'}[k]||k]=n}
       else if(k==='garden'){if(n!==null)u[n<2000?'gardenArea':'gardenPrice']=n}
@@ -823,9 +840,8 @@ function reviewImport(){
     `<button class="btn o" onclick="closeModal();pendingImport=null">إلغاء</button><button class="btn g" onclick="commitImport()">✅ حفظ الوحدات</button>`);
 }
 function setAllTypes(){
-  const opts=TYPE_OPTS.slice(1).map((o,i)=>`${i+1}. ${o[1]}`).join('\n');
-  const a=prompt('اختاري رقم النوع:\n'+opts);const o=TYPE_OPTS[+a];if(!o)return;
-  pendingImport.sheets.forEach((s,i)=>{if(!s.type){s.type=o[0];const el=$('shr'+i);el.querySelector('select').value=o[0];el.classList.remove('need')}});
+  const P=$('kdlg')||null;kDialog('اختاري النوع لكل الـ Sheets اللي لسه من غير نوع',[...TYPE_OPTS.slice(1).map((o,i)=>[o[1],'o',i+1]),['إلغاء','o',0]]).then(a=>{const o=TYPE_OPTS[+a];if(!o||!a)return;
+  pendingImport.sheets.forEach((s,i)=>{if(!s.type){s.type=o[0];const el=$('shr'+i);el.querySelector('select').value=o[0];el.classList.remove('need')}});})
 }
 function commitImport(){
   const p=pendingImport;
@@ -845,7 +861,7 @@ function commitImport(){
     });
   });
   checkNewMatches(newIds);saveDB();closeModal();pendingImport=null;render();
-  alert(`تم ✅\nوحدات جديدة: ${added}`+(updated?`\nوحدات موجودة قبل كده واتغيرت أسعارها أو مساحتها: ${updated}`:'')+(dups?`\nوحدات متكررة في نفس الـ Sheet (اتسجلت مرة واحدة): ${dups}`:''));
+  kAlert(`تم ✅\nوحدات جديدة: ${added}`+(updated?`\nوحدات موجودة قبل كده واتغيرت أسعارها أو مساحتها: ${updated}`:'')+(dups?`\nوحدات متكررة في نفس الـ Sheet (اتسجلت مرة واحدة): ${dups}`:''));
 }
 
 
@@ -955,14 +971,14 @@ function reqForm(id){
     ${id?'':`<div class="fld full"><label>Comments</label><div id="q_cms"><div class="cmtline"><textarea class="q_cm" rows="2" placeholder="مثلاً: لم يرد — البرنامج هيفكرك بكره"></textarea></div></div><button class="btn o s" type="button" onclick="addCmtField()">➕ Comment كمان</button></div>`}
   </div>`,`<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveReq('${id||''}')">💾 حفظ</button>`);
 }
-function saveReq(id){
+async function saveReq(id){
   const r=id?getReq(id):{id:uid(),comments:[],createdAt:Date.now(),by:session.name};
   r.name=$('q_name').value.trim();r.phone=$('q_phone').value.trim();
   if(!r.name||!r.phone){toast('اكتب اسم العميل ورقمه');return}
   r.date=$('q_date').value;r.status=$('q_status').value;r.area=num($('q_area').value);r.project=$('q_proj').value.trim();
   r.location=$('q_loc').value.trim();r.budget=num($('q_budget').value);r.unitType=$('q_type').value.trim();r.cat=$('q_cat').value;r.nextFollow=$('q_next').value;r.sub=$('q_sub').value;r.payMode=$('q_pay').value;r.downAvail=num($('q_down').value);
   if(!id){
-    if(db.reqs.some(x=>samePhone(x.phone,r.phone))&&!confirm('الرقم ده متسجل قبل كده لعميل تاني. تضيفيه برضه؟'))return;
+    if(db.reqs.some(x=>samePhone(x.phone,r.phone))&&!await kAsk('الرقم ده متسجل قبل كده لعميل تاني. تضيفيه برضه؟'))return;
     db.reqs.unshift(r);[...document.querySelectorAll('.q_cm')].map(t=>t.value.trim()).filter(Boolean).reverse().forEach(c=>addComment(r,c));
   }
   saveDB();closeModal();render();toast('تم الحفظ ✅');
@@ -987,7 +1003,7 @@ function saveComment(id){
   if(t)addComment(r,t);
   saveDB();closeModal();render();
 }
-function delReq(id){const r=getReq(id);if(!confirm(`حذف العميل ${r.name}؟`))return false;db.reqs=db.reqs.filter(x=>x.id!==id);saveDB();render();return true}
+async function delReq(id){const r=getReq(id);if(!await kAsk(`حذف العميل ${r.name}؟`))return false;db.reqs=db.reqs.filter(x=>x.id!==id);saveDB();render();return true}
 
 /* ---------- سحب Sheet العملاء ---------- */
 function clientKind(h){
@@ -1013,8 +1029,8 @@ function excelDate(v){
 async function onClientsPicked(e){
   const file=e.target.files[0];e.target.value='';if(!file)return;
   toast('جاري قراءة Sheet العملاء...');
-  try{await loadXLSX()}catch(_){alert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
-  let wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:'array'})}catch(_){alert('الملف ده مش مقروء');return}
+  try{await loadXLSX()}catch(_){kAlert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
+  let wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:'array'})}catch(_){kAlert('الملف ده مش مقروء');return}
   const found=[];
   wb.SheetNames.forEach(sn=>{
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null,blankrows:false});
@@ -1031,7 +1047,7 @@ async function onClientsPicked(e){
       if(c.name||c.phone)found.push(c);
     }
   });
-  if(!found.length){alert('ملقتش عملاء في Sheet. اتأكدي إن فيه عمود «اسم العميل» أو «رقم التليفون» — أو استخدمي النموذج الجاهز.');return}
+  if(!found.length){kAlert('ملقتش عملاء في Sheet. اتأكدي إن فيه عمود «اسم العميل» أو «رقم التليفون» — أو استخدمي النموذج الجاهز.');return}
   let added=0,merged=0;
   found.forEach(c=>{
     const ex=c.phone&&db.reqs.find(x=>samePhone(x.phone,c.phone));
@@ -1050,7 +1066,7 @@ async function onClientsPicked(e){
     }
   });
   saveDB();render();
-  alert(`تم ✅\nعملاء جدد: ${added}\nعملاء اتحدثت بياناتهم (نفس الرقم): ${merged}`);
+  kAlert(`تم ✅\nعملاء جدد: ${added}\nعملاء اتحدثت بياناتهم (نفس الرقم): ${merged}`);
 }
 
 /* ---------- التقرير الذكي للعملاء ---------- */
@@ -1214,7 +1230,7 @@ function coView(type){
     <div class="toolbar"><select id="co_f" onchange="drawCos('${type}')"><option value="">كل الشركات</option><option value="late">⚠️ متأخرة في المتابعة</option><option value="soon">⏳ قربت تتأخر</option><option value="ok">✅ متابَعة</option></select></div>
     <input type="file" id="xlsCo" class="hidden" accept=".xlsx,.xls,.csv" onchange="onCoPicked(event,'${type}')">
     <div class="toolbar"><button class="btn g3" style="flex:1" onclick="$('xlsCo').click()">📤 سحب Excel</button><button class="btn o" style="flex:1" onclick="coTemplate('${type}')">📄 نموذج Sheet جاهز</button></div>
-    <div class="toolbar"><button class="btn g" style="flex:1" onclick="coForm('${type}')">+ إضافة شركة</button><button class="btn o" style="flex:1" onclick="coGeneralReport('${type}')">📊 التقرير الذكي</button></div>${type==='brokers'?`<button class="btn o" style="width:100%;margin-bottom:12px" onclick="brokersInvite()">📨 دعوة Team Leaders لـ Community</button>`:''}
+    <div class="toolbar"><button class="btn g" style="flex:1" onclick="coForm('${type}')">+ إضافة شركة</button><button class="btn o" style="flex:1" onclick="coGeneralReport('${type}')">📊 التقرير الذكي</button></div>${true?`<button class="btn o" style="width:100%;margin-bottom:12px" onclick="brokersInvite('${type}')">📨 دعوة \u2066${type==='brokers'?'Team Leaders':'الشركات'}\u2069 للـ \u2066Community\u2069</button>`:''}
     <div id="co_list"></div>`;
   }else if(t==='monthly'){
     const now=new Date();const opts=[0,1,2,3,4,5].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return `<option value="${d.getFullYear()}-${d.getMonth()}">${d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</option>`}).join('');
@@ -1298,7 +1314,7 @@ function saveCo(type,id){
   if(!id){db.companies=db.companies||[];db.companies.unshift(c);const f=$('cf_c').value.trim();if(f)c.comments.unshift({text:f,at:Date.now(),by:session.name})}
   saveDB();closeModal();render();toast('تم الحفظ ✅');
 }
-function delCo(id){const c=getCo(id);if(!confirm(`حذف شركة ${c.name}؟\nالحذف نهائي.`))return;db.companies=db.companies.filter(x=>x.id!==id);saveDB();goBack()}
+async function delCo(id){const c=getCo(id);if(!await kAsk(`حذف شركة ${c.name}؟\nالحذف نهائي.`))return;db.companies=db.companies.filter(x=>x.id!==id);saveDB();goBack()}
 function coComment(id){
   const c=getCo(id);
   openModal('📝 متابعة '+esc(c.name),`<div class="fld"><textarea id="cc_new" rows="4" placeholder="اكتبي اللي حصل في المتابعة…"></textarea></div>
@@ -1373,7 +1389,7 @@ function groupsView(){
     <h3 style="color:var(--g);margin:14px 0 6px">👥 Communities</h3>
     <div class="soon" style="font-size:13px;margin-bottom:10px">ابعتي الرسالة في Group الإعلانات (Announcements) بتاع Community مرة واحدة، فتوصل لكل الأعضاء. تقدري تضيفي أي عدد من Communities.</div>
     ${C.map(c=>`<div class="shrow" style="display:flex;align-items:center;gap:8px;padding:8px 10px"><div style="flex:1;min-width:0"><div class="nm" style="font-size:14px">${esc(c.name)}</div><div class="mt" style="margin:0">${c.lastSent?'آخر إرسال: '+fmtDT(c.lastSent):'لسه ما اتبعتش'}</div></div>
-      <button class="btn g3 s" onclick="sendCommunity('${c.id}')">📣 ابعت</button><button class="btn o s" onclick="inviteFlow('${c.id}')">📨 دعوة</button><button class="btn r s" onclick="delCommunity('${c.id}')">🗑️</button></div>`).join('')||'<p style="color:var(--muted);font-size:13px;margin-bottom:8px">لسه مفيش Communities.</p>'}
+      <button class="btn g3 s" onclick="sendCommunity('${c.id}')">📣 ابعت</button><button class="btn o s" onclick="inviteChoose('${c.id}')">📨 دعوة</button><button class="btn r s" onclick="delCommunity('${c.id}')">🗑️</button></div>`).join('')||'<p style="color:var(--muted);font-size:13px;margin-bottom:8px">لسه مفيش Communities.</p>'}
     <button class="btn g" style="width:100%;margin-bottom:6px" onclick="addCommunity()">+ إضافة Community</button>
     <details style="margin-bottom:14px;font-size:13px;color:var(--muted)"><summary style="cursor:pointer;color:var(--g);font-weight:600">إزاي أعمل Community؟</summary><div style="line-height:1.9;padding-top:6px">1. افتحي WhatsApp ← تبويب <b>Communities</b> ← <b>New community</b>.<br>2. اكتبي الاسم، زي «KEYORA Launches».<br>3. من إعدادات Community خلي الكتابة في Announcements <b>للأدمن بس</b>.<br>4. ادخلي على Announcements ← اسم Group ← <b>Invite via link</b> وانسخي اللينك.<br>5. ارجعي هنا واضغطي «+ إضافة Community» والزقي اللينك.</div></details>
 
@@ -1401,13 +1417,15 @@ function addCommunity(){
   `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveCommunity()">💾 حفظ</button>`);
 }
 function saveCommunity(){const name=$('cm_name').value.trim(),link=$('cm_link').value.trim();if(!name||!link){toast('اكتبي الاسم واللينك');return}db.communities=db.communities||[];db.communities.push({id:uid(),name,link});saveDB();closeModal();render()}
-function delCommunity(id){if(!confirm('حذف Community دي من البرنامج؟'))return;db.communities=db.communities.filter(c=>c.id!==id);saveDB();render()}
+async function delCommunity(id){if(!await kAsk('حذف Community دي من البرنامج؟'))return;db.communities=db.communities.filter(c=>c.id!==id);saveDB();render()}
 async function sendCommunity(id){
   const msg=($('g_msg')?.value||'').trim();if(!msg){toast('اكتبي الرسالة الأول');return}
   const c=db.communities.find(x=>x.id===id);await copyText(msg);c.lastSent=Date.now();saveDB();
   toast('✅ الرسالة اتنسخت — الزقيها في Announcements');openLink(c.link);setTimeout(render,500);
 }
-function brokersInvite(){
+let inviteType='brokers';const invPhone=b=>inviteType==='brokers'?b.leaderPhone:(b.adminPhone||b.ownerPhone);const invName=b=>inviteType==='brokers'?b.leaderName:'';
+function inviteChoose(id){openModal('📨 دعوة مين للـ Community؟',`<button class="btn o" style="width:100%;margin-bottom:8px" onclick="inviteType='owners';inviteFlow('${id}')">🏢 الشركات (Owners) — على رقم Admin</button><button class="btn o" style="width:100%" onclick="inviteType='brokers';inviteFlow('${id}')">🤝 الشركات (Brokers) — على رقم Team Leader</button>`,'')}
+function brokersInvite(t){inviteType=t||'brokers';
   const C=db.communities||[];
   if(!C.length){toast('ضيفي Community الأول من Owners ← 🚀 Launches');coTab.owners='groups';go('owners');return}
   if(C.length===1)return inviteFlow(C[0].id);
@@ -1417,21 +1435,21 @@ function brokersInvite(){
 let invite=null;
 function inviteFlow(id){
   const c=db.communities.find(x=>x.id===id);
-  const people=coList('brokers').filter(b=>b.leaderPhone&&!(b.invited||[]).includes(id));
-  if(!people.length){toast('كل Team Leaders في Brokers اتبعتلهم الدعوة (أو مفيش أرقام متسجلة)');return}
+  const people=coList(inviteType).filter(b=>invPhone(b)&&!(b.invited||[]).includes(id));
+  if(!people.length){toast(inviteType==='brokers'?'كل Team Leaders في Brokers اتبعتلهم الدعوة (أو مفيش أرقام متسجلة)':'كل الشركات في Owners اتبعتلهم الدعوة (أو مفيش أرقام متسجلة)');return}
   invite={cid:id,list:people.map(p=>p.id),i:0};showInvite();
 }
 function showInvite(){
   const c=db.communities.find(x=>x.id===invite.cid),b=getCo(invite.list[invite.i]);
   if(!b){closeModal();toast('✅ خلصتي الدعوات');render();return}
   openModal('📨 دعوة لـ Community',`<p style="margin-bottom:8px;color:var(--muted)">${invite.i+1} من ${invite.list.length}</p>
-    <div class="shrow"><div class="nm">${esc(b.leaderName||'Team Leader')} — ${esc(b.name)}</div><div class="mt" dir="ltr" style="text-align:right">${esc(b.leaderPhone)}</div></div>
+    <div class="shrow"><div class="nm">${esc(invName(b)||(inviteType==='brokers'?'Team Leader':'Admin'))} — ${esc(b.name)}</div><div class="mt" dir="ltr" style="text-align:right">${esc(invPhone(b))}</div></div>
     <p style="font-size:13px;color:var(--muted)">هيتفتح WhatsApp برسالة الدعوة جاهزة، ابعتيها وارجعي اضغطي «التالي».</p>`,
     `<button class="btn o" onclick="invite.i++;showInvite()">تخطي</button><button class="btn g3" onclick="sendInvite()">💬 ابعت وانتقلي للتالي</button>`);
 }
 function sendInvite(){
   const c=db.communities.find(x=>x.id===invite.cid),b=getCo(invite.list[invite.i]);
-  openWa(b.leaderPhone,`أهلاً${b.leaderName?' أ/ '+b.leaderName:''} 🌹\nعملنا Community «${c.name}» علشان كل Launches والعروض الجديدة توصلكم أول بأول في مكان واحد ومن غير زحمة Groups.\nاتفضل الانضمام من هنا 👇\n${c.link}\n${sig()}`);
+  openWa(invPhone(b),`أهلاً${invName(b)?' أ/ '+invName(b):''} 🌹\nعملنا Community «${c.name}» علشان كل Launches والعروض الجديدة توصلكم أول بأول في مكان واحد ومن غير زحمة Groups.\nاتفضل الانضمام من هنا 👇\n${c.link}\n${sig()}`);
   b.invited=[...(b.invited||[]),invite.cid];saveDB();invite.i++;setTimeout(showInvite,400);
 }
 function addGroups(){
@@ -1452,7 +1470,7 @@ async function sendNextGroup(){
   if(g.link){toast('✅ الرسالة اتنسخت — الزقيها في Group');openLink(g.link)}else toast('✅ اتنسخت — افتحي Group «'+(g.name||'')+'» والزقيها');
   setTimeout(render,500);
 }
-function resetGroups(){if(!confirm('تبدئي حملة جديدة؟ (علامات الإرسال هتتصفر)'))return;(db.groups||[]).forEach(g=>g.sent=false);saveDB();render()}
+async function resetGroups(){if(!await kAsk('تبدئي حملة جديدة؟ (علامات الإرسال هتتصفر)'))return;(db.groups||[]).forEach(g=>g.sent=false);saveDB();render()}
 
 /* ---------- صفحة العميل الكاملة ---------- */
 function clientDetail(id){
@@ -1463,7 +1481,7 @@ function clientDetail(id){
     <h2>${esc(r.name)}</h2><div class="sub">${isLate(r)?`<b style="color:var(--red)">⚠️ من ${daysSince(lastContact(r))} يوم من غير متابعة</b>`:'بيانات العميل والمتابعة'}</div>
     <div class="acts" style="margin-bottom:12px">
       <button onclick="openQuick('call','${esc(r.phone||'')}')">📞 اتصال</button><button class="wa" onclick="openWa('${esc(r.phone||'')}','')">💬 WhatsApp</button>
-      <button onclick="reqMatches('${r.id}')">⚡ ${m.length} وحدة مطابقة</button><button onclick="viewForm(null,{clientName:getReq('${r.id}').name,clientPhone:getReq('${r.id}').phone,unit:getReq('${r.id}').project||''})">📅 معاينة</button><button onclick="reqForm('${r.id}')">✏️ تعديل</button><button onclick="if(delReq('${r.id}'))goBack()">🗑️</button>
+      <button onclick="reqMatches('${r.id}')">⚡ ${m.length} وحدة مطابقة</button><button onclick="viewForm(null,{clientName:getReq('${r.id}').name,clientPhone:getReq('${r.id}').phone,unit:getReq('${r.id}').project||''})">📅 معاينة</button><button onclick="reqForm('${r.id}')">✏️ تعديل</button><button onclick="delReq('${r.id}').then(ok=>ok&&goBack())">🗑️</button>
     </div>
     ${missingBox(reqMissing(r),`reqForm('${r.id}')`)}
     ${objectionBox(r)}
@@ -1514,7 +1532,7 @@ async function ensureToken(){
 }
 function codeProblem(e){
   const m=String(e.message||'');
-  if(/code_stopped|no_session|invalid_code|code_used/.test(m)){alert('⚠️ '+errText(e)+'\nهيتم تسجيل الخروج. بياناتك على الجهاز مش هتتمسح.');localStorage.removeItem(SESSION_KEY);location.reload()}
+  if(/code_stopped|no_session|invalid_code|code_used/.test(m)){kAlert('⚠️ '+errText(e)+'\nهيتم تسجيل الخروج. بياناتك على الجهاز مش هتتمسح.').then(()=>{localStorage.removeItem(SESSION_KEY);location.reload()})}
 }
 function collectChanges(){
   const rows=[],seen=new Set();
@@ -1560,7 +1578,7 @@ async function syncNow(){
     if(!(await ensureToken()))throw new Error('no token');
     if(!sync.since&&!Object.keys(sync.hash).length&&!db._askedUpload&&(db.units.length||db.reqs.length||(db.companies||[]).length)){
       db._askedUpload=true;
-      const keep=confirm(`☁️ أول ربط بالسحابة\nعندك على الجهاز: ${db.units.length} وحدة، ${db.reqs.length} عميل، ${(db.companies||[]).length} شركة.\n\nدي بيانات حقيقية ترفعيها للسحابة؟\n• OK = ارفعها\n• Cancel = دي بيانات تجربة، امسحها`);
+      const keep=await kAsk(`☁️ أول ربط بالسحابة\nعندك على الجهاز: ${db.units.length} وحدة، ${db.reqs.length} عميل، ${(db.companies||[]).length} شركة.\n\nدي بيانات حقيقية ترفعيها للسحابة؟`,'☁️ ارفعها','🗑️ دي تجربة، امسحها');
       if(!keep){db.units=[];db.reqs=[];db.companies=[];db.groups=[];db.communities=[]}
       try{localStorage.setItem(dbKey(),JSON.stringify(db))}catch(e){}render();
     }
@@ -1612,7 +1630,7 @@ function sendMemberCode(code){
   openWa(m.phone||'',`أهلاً ${m.name} 🌹\nده كود دخولك على برنامج KEYORA CRM:\n🔑 ${code}\n\nادخل من اللينك ده 👇\n${location.origin+location.pathname}\nواكتب اسمك والكود ورقمك (${m.phone||''}).\n${sig()}`);
 }
 async function toggleMember(code,active){
-  if(!active&&!confirm('إيقاف الكود ده؟ العضو هيتقفل البرنامج عنده ومش هيشوف بيانات الفريق.'))return;
+  if(!active&&!await kAsk('إيقاف الكود ده؟ العضو هيتقفل البرنامج عنده ومش هيشوف بيانات الفريق.'))return;
   try{await rpc('kc_set_member',{p_token:session.token,p_code:code,p_active:active});await loadTeam();render();toast(active?'الكود اشتغل ✅':'الكود اتوقف ⛔')}catch(e){toast(errText(e))}
 }
 
@@ -1686,8 +1704,8 @@ async function sendFile(e){
 /* ---------- سحب Sheet Groups ---------- */
 async function onGroupsPicked(e){
   const file=e.target.files[0];e.target.value='';if(!file)return;
-  try{await loadXLSX()}catch(_){alert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
-  let wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:'array'})}catch(_){alert('الملف ده مش مقروء');return}
+  try{await loadXLSX()}catch(_){kAlert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
+  let wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:'array'})}catch(_){kAlert('الملف ده مش مقروء');return}
   db.groups=db.groups||[];db.communities=db.communities||[];let ng=0,nc=0;
   const addOne=(name,link,type)=>{name=String(name||'').trim();link=String(link||'').trim();if(!name&&!link)return;
     if(/community|كوميونتي|كومينتي|مجتمع/i.test(String(type||''))){if(!link||db.communities.some(c=>c.link===link))return;db.communities.push({id:uid(),name:name||'Community',link});nc++;return}
@@ -1701,7 +1719,7 @@ async function onGroupsPicked(e){
       else{const cells=r.map(String);const li=cells.findIndex(x=>/https?:\/\//.test(x));const link=li>=0?(cells[li].match(/https?:\/\/\S+/)||[''])[0]:'';const name=cells.filter((x,i)=>i!==li&&x.trim()).join(' — ');addOne(name,link,'')}
     });
   });
-  saveDB();render();alert(`تم ✅\nGroups جديدة: ${ng}\nCommunities جديدة: ${nc}`);
+  saveDB();render();kAlert(`تم ✅\nGroups جديدة: ${ng}\nCommunities جديدة: ${nc}`);
 }
 async function groupsTemplate(){
   try{await loadExcelJS()}catch(_){toast('محتاج إنترنت');return}
@@ -1744,8 +1762,8 @@ function coHeaderKind(type,h){
 }
 async function onCoPicked(e,type){
   const file=e.target.files[0];e.target.value='';if(!file)return;
-  try{await loadXLSX()}catch(_){alert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
-  let wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:'array'})}catch(_){alert('الملف ده مش مقروء');return}
+  try{await loadXLSX()}catch(_){kAlert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
+  let wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:'array'})}catch(_){kAlert('الملف ده مش مقروء');return}
   db.companies=db.companies||[];let add=0,upd=0;
   wb.SheetNames.forEach(sn=>{
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:false,defval:''});
@@ -1763,7 +1781,7 @@ async function onCoPicked(e,type){
       else{db.companies.push({id:uid(),type,interval:c.interval||7,createdAt:Date.now(),by:session.name,...c,comments:c.comments.slice().reverse().map(t=>({text:t,at:Date.now(),by:'من الشيت'}))});add++}
     });
   });
-  saveDB();render();alert(`تم ✅\nشركات جديدة: ${add}\nشركات اتحدثت: ${upd}`+(add+upd?'':'\n\nملقتش شركات — اتأكدي إن فيه عمود «اسم الشركة» أو استخدمي النموذج الجاهز.'));
+  saveDB();render();kAlert(`تم ✅\nشركات جديدة: ${add}\nشركات اتحدثت: ${upd}`+(add+upd?'':'\n\nملقتش شركات — اتأكدي إن فيه عمود «اسم الشركة» أو استخدمي النموذج الجاهز.'));
 }
 async function coTemplate(type){
   try{await loadExcelJS()}catch(_){toast('محتاج إنترنت');return}
@@ -1837,7 +1855,7 @@ function saveView(id){
   viewTab=v.date===today()?'today':v.date>today()?'next':'past';
   saveDB();closeModal();if(current!=='match'){matchTab='view';go('match')}else render();toast('اتسجلت المعاينة ✅');
 }
-function delView(id){if(!confirm('حذف المعاينة دي؟'))return;db.viewings=db.viewings.filter(v=>v.id!==id);saveDB();render()}
+async function delView(id){if(!await kAsk('حذف المعاينة دي؟'))return;db.viewings=db.viewings.filter(v=>v.id!==id);saveDB();render()}
 function gcalLink(v){const d=v.date.replace(/-/g,''),tm=(v.time||'12:00').replace(':','')+'00';const end=String((+tm.slice(0,2)+1)%24).padStart(2,'0')+tm.slice(2);
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('معاينة: '+(v.clientName||'')+(v.unit?' — '+v.unit:''))}&dates=${d}T${tm}/${d}T${end}&ctz=Africa/Cairo&details=${encodeURIComponent((v.clientPhone||'')+'\n'+(v.notes||''))}&location=${encodeURIComponent(v.location||'')}`}
 function viewRemind(id){const v=getView(id);openWa(v.clientPhone,`أهلاً ${v.clientName||''} 🌹\nبنفكر حضرتك بميعاد المعاينة:\n📅 ${new Date(v.date+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'2-digit'})}\n⏰ ${t12(v.time)}\n${v.unit?'🏠 '+v.unit+'\n':''}${v.location?'📍 '+v.location+'\n':''}\nفي انتظار حضرتك.\n${sig()} — ${session.phone}`)}
@@ -1929,13 +1947,13 @@ function projForm(id){
   `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveProj('${id||''}')">💾 حفظ</button>`);
 }
 function saveProj(id){const p=id?db.projects.find(x=>x.id===id):{id:uid(),by:session.name};PROJ_F.forEach(([k,,t])=>{const v=$('pf_'+k).value.trim();p[k]=t?num(v):v});if(!p.name){toast('اكتبي اسم المشروع');return}if(!id){db.projects=db.projects||[];db.projects.push(p)}saveDB();closeModal();render()}
-function delProj(id){if(!confirm('حذف المشروع؟'))return;db.projects=db.projects.filter(x=>x.id!==id);saveDB();render()}
+async function delProj(id){if(!await kAsk('حذف المشروع؟'))return;db.projects=db.projects.filter(x=>x.id!==id);saveDB();render()}
 function projText(id){const p=db.projects.find(x=>x.id===id);return [`🏗️ ${p.name}${p.developer?' — '+p.developer:''}`,p.location&&`📍 ${p.location}`,p.types&&`🏠 ${p.types}`,p.priceFrom&&`💰 الأسعار تبدأ من ${fmt(p.priceFrom)} ج.م`,p.downPct&&`💳 مقدم ${p.downPct}%${p.years?' وتقسيط على '+p.years+' سنين':''}`,p.delivery&&`🗝️ الاستلام: ${p.delivery}`,p.features&&`✨ ${p.features}`,p.link&&`📄 ${p.link}`,'',`📞 ${sig()} — ${session.phone}`].filter(x=>x!==undefined&&x!==null&&x!==false&&x!==0).join('\n')}
 function scriptForm(id){const s=id?db.scripts.find(x=>x.id===id):{};
   openModal(id?'✏️ تعديل Script':'+ Script جديد',`<div class="fld"><label>العنوان</label><input id="sc_t" value="${esc(s.t||'')}"></div><div class="fld"><label>النص بالعربي</label><textarea id="sc_ar" rows="5">${esc(s.ar||'')}</textarea></div><div class="fld"><label>English (اختياري)</label><textarea id="sc_en" rows="5" dir="ltr">${esc(s.en||'')}</textarea></div>`,
   `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveScript('${id||''}')">💾 حفظ</button>`)}
 function saveScript(id){const s=id?db.scripts.find(x=>x.id===id):{id:'u'+uid()};s.t=$('sc_t').value.trim();s.ar=$('sc_ar').value.trim();s.en=$('sc_en').value.trim();if(!s.t||!s.ar){toast('اكتبي العنوان والنص');return}if(!id){db.scripts=db.scripts||[];db.scripts.push(s)}saveDB();closeModal();render()}
-function delScript(id){if(!confirm('حذف الـ Script؟'))return;db.scripts=db.scripts.filter(x=>x.id!==id);saveDB();render()}
+async function delScript(id){if(!await kAsk('حذف الـ Script؟'))return;db.scripts=db.scripts.filter(x=>x.id!==id);saveDB();render()}
 
 /* ---------- الشروحات والتثبيت ---------- */
 function helpView(){
@@ -1943,17 +1961,19 @@ function helpView(){
   return `<section class="sec"><h2>📲 الشروحات والتثبيت</h2><div class="sub">ثبتي البرنامج كأيقونة على الموبايل أو الكمبيوتر</div>
     <button class="btn g" style="width:100%;margin-bottom:12px;padding:14px" onclick="installApp()">📲 تثبيت KEYORA CRM</button>
     <div class="alert red" style="cursor:default;margin:0 0 12px;display:block;line-height:1.8">⚠️ لو فتحتي البرنامج من الموبايل ولقيتيه صغير أو متلخبط زي شاشة الكمبيوتر: افتحي قائمة Chrome ⋮ و<b>شيلي علامة ✓ من قدام Desktop site</b>.
-      <div style="display:flex;justify-content:center;margin-top:8px">${installSvgs().tip}</div></div>
-    <h3 style="color:var(--g);margin:6px 0 8px">📱 التثبيت على الموبايل</h3>
-    <div style="display:flex;gap:6px;justify-content:space-between;overflow-x:auto;margin-bottom:12px">${installSvgs().mobile}</div>
-    <h3 style="color:var(--g);margin:6px 0 8px">💻 التثبيت على الكمبيوتر</h3>
-    <div style="display:flex;gap:6px;justify-content:space-around;overflow-x:auto;margin-bottom:12px">${installSvgs().desktop}</div>
+</div>
+    <h3 style="color:var(--g);margin:6px 0 8px">📲 خطوات التثبيت</h3>
     ${notifyBox()}
     <div class="cards" style="margin-bottom:14px">
       <div class="ucard"><div class="no" style="direction:rtl">📱 Android (Chrome)</div><div class="cmt">افتحي البرنامج ← قائمة ⋮ فوق ← «Install app» أو «إضافة إلى الشاشة الرئيسية».</div></div>
       <div class="ucard"><div class="no" style="direction:rtl">🍎 iPhone (Safari)</div><div class="cmt">افتحي البرنامج في Safari ← زرار المشاركة ⬆️ ← «Add to Home Screen».</div></div>
       <div class="ucard"><div class="no" style="direction:rtl">💻 كمبيوتر (Chrome / Edge)</div><div class="cmt">اضغطي على أيقونة التثبيت ⊕ في آخر شريط العنوان ← «Install».</div></div>
     </div>
+    <h3 style="color:var(--g);margin:6px 0 8px">📖 إزاي تستخدمي البرنامج — 📱 على الموبايل</h3>
+    <div class="sub" style="margin-bottom:8px">صور حقيقية من البرنامج — اضغطي على أي صورة تكبر</div>
+    ${[1,2,3,4].map(n=>`<img src="help${n}.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help${n}.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">`).join('')}
+    <h3 style="color:var(--g);margin:6px 0 8px">💻 على الكمبيوتر</h3>
+    ${[5,6].map(n=>`<img src="help${n}.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help${n}.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">`).join('')}
     <h3 style="color:var(--g);margin:6px 0 8px">✨ مزايا البرنامج</h3>
     ${sec.map(([i,t,d])=>`<div class="shrow"><div class="nm">${i} ${t}</div><div class="mt" style="margin:4px 0 0;line-height:1.7">${d}</div></div>`).join('')}</section>`;
 }
@@ -2118,16 +2138,7 @@ async function adShareGo(){await copyText(adShare.t);openLink(adShare.links[adSh
 /* ---------- رسومات شرح التثبيت (SVG خفيفة) ---------- */
 function phoneSvg(inner,cap){return `<div style="text-align:center"><svg viewBox="0 0 120 200" width="110"><rect x="4" y="4" width="112" height="192" rx="18" fill="#1A2421"/><rect x="10" y="16" width="100" height="168" rx="10" fill="#F7F6F0"/>${inner}</svg><div style="font-size:12px;font-weight:600;color:var(--g);margin-top:4px">${cap}</div></div>`}
 const APPBAR='<rect x="10" y="16" width="100" height="18" fill="#E9E6DA"/><rect x="16" y="20" width="62" height="10" rx="5" fill="#fff"/><rect x="18" y="40" width="84" height="34" rx="8" fill="#0D3B2E"/><rect x="24" y="46" width="14" height="14" rx="4" fill="#C9A45C"/><rect x="42" y="48" width="40" height="5" rx="2" fill="#E7CC9B"/><rect x="18" y="80" width="40" height="22" rx="6" fill="#fff" stroke="#E4DFD0"/><rect x="62" y="80" width="40" height="22" rx="6" fill="#fff" stroke="#E4DFD0"/>';
-function installSvgs(){
-  const s1=phoneSvg(APPBAR+'<circle cx="101" cy="25" r="7" fill="none" stroke="#C0392B" stroke-width="2"/><circle cx="101" cy="21.5" r="1.2" fill="#333"/><circle cx="101" cy="25" r="1.2" fill="#333"/><circle cx="101" cy="28.5" r="1.2" fill="#333"/>','1. اضغطي ⋮');
-  const s2=phoneSvg(APPBAR+'<rect x="44" y="30" width="62" height="78" rx="6" fill="#fff" stroke="#ccc"/><rect x="48" y="36" width="54" height="6" rx="2" fill="#ddd"/><rect x="48" y="48" width="54" height="6" rx="2" fill="#ddd"/><rect x="46" y="60" width="58" height="14" rx="3" fill="#FBF3E2" stroke="#C0392B" stroke-width="1.5"/><text x="75" y="70" font-size="6" text-anchor="middle" fill="#0D3B2E" font-weight="700">Install app</text><rect x="48" y="80" width="54" height="6" rx="2" fill="#ddd"/>','2. Install app / إضافة');
-  const s3=phoneSvg('<rect x="10" y="16" width="100" height="168" rx="10" fill="#6E9C8E"/><rect x="45" y="70" width="30" height="30" rx="8" fill="#0D3B2E" stroke="#C9A45C" stroke-width="2"/><rect x="53" y="77" width="6" height="16" fill="#C9A45C"/><rect x="61" y="81" width="6" height="12" fill="#E7CC9B"/><text x="60" y="112" font-size="7" text-anchor="middle" fill="#fff" font-weight="700">KEYORA</text><rect x="20" y="30" width="18" height="18" rx="5" fill="#ffffff55"/><rect x="82" y="30" width="18" height="18" rx="5" fill="#ffffff55"/>','3. الأيقونة على الشاشة');
-  const lap=(inner,cap)=>`<div style="text-align:center"><svg viewBox="0 0 200 130" width="170"><rect x="20" y="8" width="160" height="100" rx="8" fill="#1A2421"/><rect x="26" y="14" width="148" height="88" rx="4" fill="#F7F6F0"/><rect x="26" y="14" width="148" height="12" fill="#E9E6DA"/><rect x="34" y="17" width="100" height="6" rx="3" fill="#fff"/>${inner}<path d="M6 112h188l-10 10H16z" fill="#8C9995"/></svg><div style="font-size:12px;font-weight:600;color:var(--g);margin-top:4px">${cap}</div></div>`;
-  const d1=lap('<rect x="34" y="32" width="132" height="30" rx="6" fill="#0D3B2E"/><rect x="40" y="38" width="16" height="16" rx="4" fill="#C9A45C"/><circle cx="148" cy="20" r="6" fill="none" stroke="#C0392B" stroke-width="2"/><text x="148" y="23" font-size="8" text-anchor="middle" fill="#0D3B2E">⊕</text>','1. أيقونة التثبيت ⊕');
-  const d2=lap('<rect x="60" y="36" width="80" height="44" rx="6" fill="#fff" stroke="#ccc"/><text x="100" y="52" font-size="7" text-anchor="middle" fill="#1A2421">Install KEYORA CRM?</text><rect x="106" y="62" width="28" height="12" rx="4" fill="#0D3B2E" stroke="#C0392B"/><text x="120" y="70" font-size="6" text-anchor="middle" fill="#fff">Install</text>','2. اضغطي Install');
-  const tip=phoneSvg('<rect x="10" y="16" width="100" height="18" fill="#E9E6DA"/><rect x="30" y="34" width="76" height="90" rx="6" fill="#fff" stroke="#ccc"/><rect x="34" y="42" width="68" height="6" rx="2" fill="#ddd"/><rect x="34" y="54" width="68" height="6" rx="2" fill="#ddd"/><rect x="32" y="66" width="72" height="16" rx="3" fill="#FBF3E2" stroke="#C0392B" stroke-width="1.5"/><text x="40" y="77" font-size="6.5" fill="#1A2421" font-weight="700">Desktop site</text><rect x="90" y="69" width="10" height="10" rx="2" fill="#fff" stroke="#C0392B"/><line x1="91" y1="70" x2="99" y2="78" stroke="#C0392B" stroke-width="1.5"/><rect x="34" y="90" width="68" height="6" rx="2" fill="#ddd"/>','شيلي علامة ✓ من Desktop site');
-  return {mobile:s1+s2+s3,desktop:d1+d2,tip};
-}
+
 /* =========================================================
    الدفعة 6 — إصلاحات التجربة
    ========================================================= */
@@ -2140,6 +2151,25 @@ function enhanceSelects(root){
     sel.classList.add('kc-hidden');sel.after(b);b.onclick=e=>{e.stopPropagation();openKsel(sel,b)};syncKsel(sel,b);
   });
 }
+const normAr=t=>String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+function enhanceLists(root){
+  (root||document).querySelectorAll('input[list]').forEach(inp=>{
+    inp.dataset.list=inp.getAttribute('list');inp.removeAttribute('list');inp.setAttribute('autocomplete','off');
+    const show=()=>openSuggest(inp);inp.addEventListener('focus',show);inp.addEventListener('input',show);
+  });
+}
+function openSuggest(inp){
+  closeKsel();const dl=$(inp.dataset.list);if(!dl)return;
+  const q=normAr(inp.value);let opts=[...dl.options].map(o=>o.value).filter(Boolean);
+  if(q)opts=opts.filter(v=>normAr(v).includes(q)&&normAr(v)!==q);
+  opts=opts.slice(0,40);if(!opts.length)return;
+  const p=document.createElement('div');p.id='kselPop';p.className='ksel-pop';
+  p.innerHTML=opts.map(v=>`<div class="ksel-opt">${esc(v)}</div>`).join('');document.body.appendChild(p);
+  const r=inp.getBoundingClientRect(),h=Math.min(p.scrollHeight,window.innerHeight*0.4),below=window.innerHeight-r.bottom;
+  p.style.width=r.width+'px';p.style.left=r.left+'px';p.style.top=(below>h+10||below>r.top?r.bottom+4:r.top-h-4)+'px';
+  p.addEventListener('mousedown',e=>e.preventDefault());
+  p.onclick=e=>{const d=e.target.closest('.ksel-opt');if(!d)return;inp.value=d.textContent;closeKsel();inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));closeKsel()};
+}
 function syncKsel(sel,b){b=b||sel.nextElementSibling;if(!b||!b.classList||!b.classList.contains('ksel-btn'))return;const o=sel.options[sel.selectedIndex];const t=o?o.text:'';if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<span>${esc(t)}</span>`}}
 function closeKsel(){const p=$('kselPop');if(p)p.remove()}
 function openKsel(sel,b){
@@ -2151,14 +2181,14 @@ function openKsel(sel,b){
   p.onclick=e=>{const d=e.target.closest('.ksel-opt');if(!d)return;sel.selectedIndex=+d.dataset.i;syncKsel(sel,b);closeKsel();sel.dispatchEvent(new Event('change',{bubbles:true}))};
   const on=p.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
 }
-document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#kselPop'))closeKsel()});
-window.addEventListener('resize',closeKsel);document.addEventListener('scroll',e=>{if(!(e.target.id==='kselPop'))closeKsel()},true);
-setInterval(()=>{document.querySelectorAll('select[data-k]').forEach(s=>syncKsel(s));enhanceSelects()},400);
+document.addEventListener('click',e=>{if(!e.target.closest||(!e.target.closest('#kselPop')&&!(e.target.dataset&&e.target.dataset.list)))closeKsel()});
+window.addEventListener('resize',closeKsel);document.addEventListener('scroll',e=>{if(!(e.target.id==='kselPop')&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.list))closeKsel()},true);
+setInterval(()=>{document.querySelectorAll('select[data-k]').forEach(s=>syncKsel(s));enhanceSelects();enhanceLists()},400);
 
 /* ---------- حذف الـ Comments ---------- */
 function cmtHtml(kind,id,c,i){return `<div class="cmt"><button class="cx" title="حذف" onclick="delCmt('${kind}','${id}',${i})">✕</button><small>${fmtDT(c.at)} — ${esc(c.by||'')}</small>${esc(c.text)}</div>`}
-function delCmt(kind,id,i){
-  if(!confirm('حذف الـ Comment ده؟'))return;
+async function delCmt(kind,id,i){
+  if(!await kAsk('حذف الـ Comment ده؟'))return;
   const o=kind==='req'?getReq(id):getCo(id);if(!o||!o.comments)return;o.comments.splice(i,1);saveDB();
   if($('modalRoot').innerHTML){closeModal();kind==='req'?reqComments(id):coComment(id)}else render();toast('اتمسح');
 }
@@ -2214,7 +2244,7 @@ async function exportExcel(){
     rows.forEach((r,ri)=>{const row=ws.getRow(ri+2);row.height=20;used.forEach((c,i)=>{const x=row.getCell(i+1);let v=c[1](r);x.value=v===undefined?null:v;xBorder(x);x.alignment={horizontal:'center',vertical:'middle',wrapText:!!c[3]};if(typeof v==='number')x.numFmt='#,##0';if(ri%2)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFDF7'}}})});
     ws.autoFilter={from:{row:1,column:1},to:{row:1,column:used.length}};
   };
-  const UC=[['المشروع',u=>u.project,16],['المدينة',u=>cityOf(u),16],['المبنى',u=>u.block!==u.project?u.block:'',12],['الدور',u=>u.floor,10],['رقم الوحدة',u=>u.unitNo,14],['النشاط',u=>u.sub,10],['النوع',u=>u.unitType,12],['المساحة م²',u=>u.area,11],['الجاردن م²',u=>u.gardenArea,11],['سعر الجاردن',u=>u.gardenPrice,13],['سعر المتر',u=>u.ppm,12],['متشطب',u=>u.priceFinished,14],['بالفرش',u=>u.priceFurnished,14],['الإجمالي',u=>u.totalPrice||unitPrice(u)||null,14],['المقدم %',u=>u.downPct,10],['سنين',u=>u.years,8],['الاستمارة',u=>u.formNo,12],['شارات',u=>(u.tags||[]).join('، '),22,1],['الحالة',u=>u.status,10],['ملاحظات',u=>u.notes,24,1]];
+  const UC=[['المشروع',u=>u.project,16],['المدينة',u=>cityOf(u),16],['المبنى',u=>u.block!==u.project?u.block:'',12],['الدور',u=>u.floor,10],['رقم الوحدة',u=>u.unitNo,14],['النشاط',u=>u.sub,10],['النوع',u=>u.unitType,12],['المساحة م²',u=>u.area,11],['الجاردن م²',u=>u.gardenArea,11],['حق انتفاع م²',u=>u.gppm,12],['حق الانتفاع',u=>u.gardenPrice,13],['سعر المتر',u=>u.ppm,12],['متشطب',u=>u.priceFinished,14],['بالفرش',u=>u.priceFurnished,14],['الإجمالي',u=>u.totalPrice||unitPrice(u)||null,14],['المقدم %',u=>u.downPct,10],['سنين',u=>u.years,8],['الاستمارة',u=>u.formNo,12],['شارات',u=>(u.tags||[]).join('، '),22,1],['الحالة',u=>u.status,10],['ملاحظات',u=>u.notes,24,1]];
   Object.keys(CAT_NAMES).forEach(c=>sheet(CAT_NAMES[c].replace('/','-'),UC,units(c)));
   sheet('العملاء',[['التاريخ',r=>r.date,12],['الحالة',r=>r.status,13],['اسم العميل',r=>r.name,18],['رقم التليفون',r=>r.phone,15],['القسم',r=>CAT_NAMES[r.cat],14],['النوع',r=>r.unitType,12],['المشروع',r=>r.project,16],['المنطقة',r=>r.location,14],['الميزانية',r=>r.budget,14],['المساحة',r=>r.area,10],['كاش/تقسيط',r=>r.payMode,11],['المقدم المتاح',r=>r.downAvail,14],['المتابعة القادمة',r=>r.nextFollow,14],['آخر Comment',r=>(r.comments||[])[0]?.text,30,1],['كل الـ Comments',r=>(r.comments||[]).map(c=>fmtD(c.at)+': '+c.text).join('\n'),45,1]],db.reqs);
   ['owners','brokers'].forEach(t=>sheet(t==='owners'?'Owners':'Brokers',[...CO_FIELDS[t].map(([k,l,ty])=>[l.replace(' *',''),c=>c[k],/عنوان|Link|Location/.test(l)?24:15]),['التذكير',c=>c.interval,9],['آخر متابعة',c=>fmtD(coLast(c)),12],['كل المتابعات',c=>(c.comments||[]).map(x=>fmtD(x.at)+': '+x.text).join('\n'),45,1]],coList(t)));
@@ -2256,7 +2286,7 @@ async function startCall(){
 /* ---------- modal ---------- */
 function openModal(title,body,foot){
   $('modalRoot').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="mbox"><div class="mhead"><h3>${title}</h3><button class="xbtn" onclick="closeModal()">✕</button></div>${body}${foot?`<div class="mfoot">${foot}</div>`:''}</div></div>`;
-  enhanceSelects($('modalRoot'));
+  enhanceSelects($('modalRoot'));enhanceLists($('modalRoot'));
 }
 function closeModal(){closeKsel();$('modalRoot').innerHTML=''}
 
