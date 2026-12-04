@@ -160,6 +160,8 @@ select.kc-hidden{display:none!important}
 .kd-box{background:#fff;border-radius:22px;padding:20px 18px 16px;width:100%;max-width:380px;border-top:5px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
 .kd-ic{font-size:30px;margin-bottom:6px}.kd-msg{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:14px}
 .kd-btns{display:flex;gap:8px;flex-wrap:wrap}.kd-btns .btn{flex:1 1 120px}
+.tipbox{background:#FFFBF2;border:1.5px solid #E8D9B5;border-right:4px solid var(--gold);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.9;color:var(--text)}
+.tipbox.ok{border-right-color:var(--g2,#1F6B52);background:#F1F8F4;border-color:#CFE5D8}
 /* ===== Modal ===== */
 .modal{position:fixed;inset:0;background:rgba(26,36,33,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .mbox{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px}
@@ -514,7 +516,8 @@ function drawUnits(){
   const list=filteredUnits(), box=$('u_list');
   if(!units(current).length){box.innerHTML=`<div class="empty">لسه مفيش وحدات في القسم ده.<br>اسحبي Sheet Excel أو أضيفي وحدة يدوي.</div>`;return}
   if(!list.length){box.innerHTML=`<div class="empty">مفيش نتائج للبحث ده.</div>`;return}
-  box.innerHTML=`<div class="pj" style="color:var(--muted);font-size:13px;margin-bottom:8px">عدد النتائج: ${list.length.toLocaleString('en-US')}</div>
+  const mct=$('u_city')?.value||'',mpj=$('u_pj')?.value||'',mq=[mpj,mct].filter(Boolean).join(' ');
+  box.innerHTML=`${mq?`<button class="btn o" style="width:100%;margin-bottom:10px" onclick="showMap(${esc(JSON.stringify(mq+' مصر'))},${esc(JSON.stringify(mct))})">🗺️ الخريطة ودليل ${esc(mpj||mct)}</button>`:''}<div class="pj" style="color:var(--muted);font-size:13px;margin-bottom:8px">عدد النتائج: ${list.length.toLocaleString('en-US')}</div>
   <div class="cards">${list.slice(0,shown).map(unitCard).join('')}</div>
   ${list.length>shown?`<button class="btn o more" onclick="shown+=50;drawUnits()">عرض المزيد (${(list.length-shown).toLocaleString('en-US')} متبقي)</button>`:''}`;
 }
@@ -524,7 +527,7 @@ function unitCard(u){
   const p1=u.priceFinished||u.totalPrice||unitPrice(u);
   return `<div class="ucard">
     <div class="t"><div><div class="no">${esc(u.unitNo||'—')}</div><div class="pj">${esc([u.project,u.block!==u.project?u.block:'',u.floor].filter(Boolean).join(' • '))}</div></div>${statusBadge(u.status)}</div>
-    <div class="badges"><span class="bd g">${esc(u.sub||CAT_NAMES[u.cat])}</span>${u.area?`<span class="bd">📐 ${u.area} م²</span>`:''}${u.gardenArea?`<span class="bd">🌿 ${u.gardenArea} م²</span>`:''}${u.gardenPrice?`<span class="bd">🌿 حق انتفاع ${fmt(u.gardenPrice)}</span>`:''}${u.formNo?`<span class="bd blue">استمارة ${esc(u.formNo)}</span>`:''}${cityOf(u)?`<span class="bd">📍 ${esc(cityOf(u))}</span>`:''}${tags}${unitMissing(u).length?`<span class="bd gold" title="${esc(unitMissing(u).join('، '))}">⚠️ ناقص ${unitMissing(u).length}</span>`:''}</div>
+    <div class="badges"><span class="bd g">${esc(u.sub||CAT_NAMES[u.cat])}</span>${u.area?`<span class="bd">📐 ${u.area} م²</span>`:''}${u.gardenArea?`<span class="bd">🌿 ${u.gardenArea} م² حق انتفاع</span>`:''}${u.gardenPrice?`<span class="bd">🌿 حق انتفاع ${fmt(u.gardenPrice)}</span>`:''}${u.formNo?`<span class="bd blue">استمارة ${esc(u.formNo)}</span>`:''}${cityOf(u)?`<span class="bd">📍 ${esc(cityOf(u))}</span>`:''}${tags}${unitMissing(u).length?`<span class="bd gold" title="${esc(unitMissing(u).join('، '))}">⚠️ ناقص ${unitMissing(u).length}</span>`:''}</div>
     <div class="prices">
       <div><span>${u.priceFinished?'متشطب':'السعر'}</span><b>${fmt(p1)}</b></div>
       ${u.priceFurnished?`<div><span>بالفرش</span><b>${fmt(u.priceFurnished)}</b></div>`:''}
@@ -544,7 +547,7 @@ const getUnit=id=>db.units.find(u=>u.id===id);
 /* ---------- add / edit unit ---------- */
 const UNIT_FIELDS=[
   ['project','المشروع / الكمبوند'],['block','المبنى / البلوك'],['floor','الدور'],['unitNo','رقم الوحدة *'],
-  ['city','المدينة'],['unitType','نوع الوحدة (شقة، محل، عيادة...)'],['area','المساحة م²','n'],['gardenArea','مساحة الجاردن / التراس م²','n'],['gppm','حق انتفاع الجاردن / التراس — سعر المتر','n'],['gardenPrice','حق الانتفاع الإجمالي (بيتحسب لوحده من سعر المتر)','n'],
+  ['city','المدينة'],['unitType','نوع الوحدة (شقة، محل، عيادة...)'],['area','المساحة م²','n'],['gardenArea','مساحة الجاردن / التراس م²','n'],['gppm','سعر متر حق الانتفاع','n'],['gardenPrice','إجمالي حق الانتفاع (بيتحسب لوحده)','n'],
   ['ppm','سعر متر الوحدة','n'],['priceFinished','السعر (متشطب)','n'],['priceFurnished','السعر بالفرش','n'],
   ['totalPrice','الإجمالي الكلي','n'],['downPct','المقدم %','n'],['years','سنوات التقسيط','n'],['finishing','التشطيب'],
   ['delivery','الاستلام'],['view','الاتجاه / الفيو / تفاصيل'],['formNo','رقم الاستمارة']
@@ -563,6 +566,10 @@ function unitForm(id,cat){
     </div>`,
     `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveUnit('${id||''}')">💾 حفظ</button>`);
   fillSubs(u.sub);
+  const gm=document.createElement('div');gm.className='fld';gm.innerHTML=`<label>الجاردن / التراس</label><select id="f_gardenMode"><option value="">حق انتفاع (من غير سعر)</option><option value="price" ${(u.gppm||u.gardenPrice)?'selected':''}>حق انتفاع بسعر للمتر</option></select>`;
+  $('f_gardenArea').closest('.fld').after(gm);
+  const gshow=()=>{const on=$('f_gardenMode').value==='price';['f_gppm','f_gardenPrice'].forEach(k=>$(k).closest('.fld').style.display=on?'':'none')};
+  $('f_gardenMode').addEventListener('change',gshow);gshow();
   const gcalc=()=>{const a=num($('f_gardenArea').value),p=num($('f_gppm').value);if(a&&p)$('f_gardenPrice').value=Math.round(a*p)};
   $('f_gppm').addEventListener('input',gcalc);$('f_gardenArea').addEventListener('input',gcalc);
 }
@@ -574,6 +581,7 @@ function saveUnit(id){
   o.cat=$('f_cat').value;o.sub=$('f_sub').value;o.status=$('f_status').value;
   o.tags=$('f_tags').value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
   o.notes=$('f_notes').value.trim();o.updatedAt=Date.now();
+  if($('f_gardenMode')&&$('f_gardenMode').value!=='price'){o.gppm=null;o.gardenPrice=null}
   if(!id){db.units.unshift(o);checkNewMatches([o.id])}
   saveDB();closeModal();if(o.cat!==current)go(o.cat);else render();toast('تم الحفظ ✅');
 }
@@ -1883,10 +1891,15 @@ function adsView(){
       <div class="fld"><label>الميزانية من</label><input id="bc_min" inputmode="decimal" oninput="bcCount()" placeholder="اختياري"></div>
     </div>
     <div class="shrow" style="text-align:center"><b id="bc_n" style="font-size:20px;color:var(--g)">0</b><div class="mt" style="margin:0">عميل هيوصلهم الرسالة</div></div>
-    <div class="fld"><label>الرسالة — اكتبي {الاسم} عشان يتحط اسم كل عميل</label><textarea id="bc_msg" rows="7">${esc(db.bcMsg||'أهلاً {الاسم} 🌹\n')}</textarea></div>
+    <div class="fld"><label>نص الرسالة اللي هتتبعت لكل العملاء</label>
+      <button type="button" class="btn o s" style="margin-bottom:6px" onclick="bcInsName()">➕ حطي اسم العميل هنا</button>
+      <textarea id="bc_msg" rows="4" oninput="bcPrev()" placeholder="مثلاً: نزل عندنا مشروع جديد في التجمع بمقدم 5%...">${esc(db.bcMsg||'أهلاً {الاسم} 🌹\n')}</textarea>
+      <div class="mt" id="bc_prev" style="margin-top:6px;font-size:12.5px"></div></div>
     <div class="toolbar"><button class="btn o" style="flex:1" onclick="bcCopyNums()">📋 نسخ الأرقام</button><button class="btn g3" style="flex:1" onclick="bcStart()">📨 ابدأي الإرسال</button></div>
     <div class="soon" style="font-size:13px">💡 «ابدأي الإرسال» بيفتح WhatsApp لكل عميل برسالة فيها اسمه، وأنتي تدوسي إرسال وترجعي للتالي. و«نسخ الأرقام» لو عايزة تعملي Broadcast List من WhatsApp نفسه.</div></section>`;
 }
+function bcInsName(){const t=$('bc_msg'),p=t.selectionStart??t.value.length;t.value=t.value.slice(0,p)+'{الاسم}'+t.value.slice(p);t.focus();bcPrev()}
+function bcPrev(){const t=$('bc_msg'),e=$('bc_prev');if(!t||!e)return;const n=(db.reqs.find(r=>r.name)||{}).name||'محمد';e.innerHTML='👀 هتوصل للعميل كده: '+esc(t.value.replace(/\{الاسم\}/g,n).split('\n')[0].slice(0,70))+(t.value.includes('{الاسم}')?'':' <span style="color:var(--red)">(من غير اسم العميل)</span>')}
 function adSearch(){
   const q=norm($('ad_q')?.value||'');const L=db.units.filter(u=>u.status!=='مباع'&&(!q||norm([u.unitNo,u.project,u.block,u.area].join(' ')).includes(q))).slice(0,100);
   $('ad_unit').innerHTML=L.length?L.map(u=>`<option value="${u.id}">${esc(u.unitNo)} — ${esc(u.project||'')} ${u.area?'• '+u.area+'م²':''} • ${fmt(unitPrice(u))}</option>`).join(''):'<option value="">مفيش وحدات</option>';adGen();
@@ -1903,7 +1916,7 @@ function bcList(){
   const c=$('bc_cat').value,pj=$('bc_proj').value,st=$('bc_st').value,mn=num($('bc_min').value);
   return db.reqs.filter(r=>r.phone&&(!c||r.cat===c)&&(!pj||r.project===pj)&&(st?r.status===st:!CLOSED_REQ.includes(r.status))&&(!mn||(r.budget||0)>=mn));
 }
-function bcCount(){const el=$('bc_n');if(el)el.textContent=bcList().length}
+function bcCount(){setTimeout(bcPrev,0);const el=$('bc_n');if(el)el.textContent=bcList().length}
 async function bcCopyNums(){const L=bcList();if(!L.length){toast('مفيش عملاء');return}await copyText(L.map(r=>r.phone).join('\n'));toast(`اتنسخ ${L.length} رقم ✅`)}
 let bc=null;
 function bcStart(){const msg=$('bc_msg').value.trim();if(!msg){toast('اكتبي الرسالة');return}db.bcMsg=msg;saveDB();const L=bcList();if(!L.length){toast('مفيش عملاء بالفلتر ده');return}bc={msg,list:L.map(r=>r.id),i:0};bcShow()}
@@ -1957,12 +1970,13 @@ async function delScript(id){if(!await kAsk('حذف الـ Script؟'))return;db.
 
 /* ---------- الشروحات والتثبيت ---------- */
 function helpView(){
-  const sec=[['🏠','الوحدات السكنية / التجاري / الإيجار / Resale','اسحبي Sheet الشركة (أفقي أو رأسي)، البرنامج بيفرز الوحدات لوحده. كل وحدة فيها السعرين وحاسبة السداد وزرار إرسال.'],['👥','العملاء','كل عميل ليه Comments مفتوحة. اكتبي «لم يرد» أو «كلمني بكره» والبرنامج يفكرك. وعداد بيوريكي اتابعتي كام عميل النهارده.'],['⚡','المطابقة والمعاينات','بمجرد ما تسجلي طلب العميل، البرنامج يطلعلك الوحدات المطابقة والقريبة، ويبلغك أول ما تنزل وحدة جديدة تناسبه. وجدول معاينات AM/PM.'],['💡','ردود مقنعة','لو كتبتي في Comment «مش مهتم» أو «البادجيت قليل» أو «هفكر»، البرنامج يجهزلك رد مقنع ووحدات بديلة.'],['🏖️','المصايف والساحلي','الساحل والبحر الأحمر وسيناء — بالمدينة والخريطة ودليل كل منطقة.'],['🏢','Owners و Brokers','بيانات الشركات + سجل متابعة + تذكير كل 7/15/30 يوم + تقرير ذكي وشهري جاهز للطباعة.'],['🚀','Launch','رسالة واحدة توصل للكل عن طريق Communities، و Groups بالدفعات.'],['📣','الإعلانات و Broadcast','إعلان جاهز لأي وحدة، ورسالة باسم كل عميل لكل العملاء المناسبين.'],['📘','المشاريع و Scripts','معلومات المشاريع جاهزة، وردود جاهزة للمكالمات والاعتراضات بالعربي و English.'],['☁️','Online / Offline','كل حاجة بتتحفظ أونلاين لوحدها، ولو النت فصل البرنامج بيكمل عادي ويرفع أول ما يرجع.']];
+  const sec=[['🏠','الوحدات السكنية / التجاري / الإيجار / Resale','اسحبي Sheet الشركة (أفقي أو رأسي)، البرنامج بيفرز الوحدات لوحده. كل وحدة فيها السعرين وحاسبة السداد وزرار إرسال.'],['👥','العملاء','كل عميل ليه Comments مفتوحة. اكتبي «لم يرد» أو «كلمني بكره» والبرنامج يفكرك. وعداد بيوريكي اتابعتي كام عميل النهارده.'],['⚡','المطابقة والمعاينات','بمجرد ما تسجلي طلب العميل، البرنامج يطلعلك الوحدات المطابقة والقريبة، ويبلغك أول ما تنزل وحدة جديدة تناسبه. وجدول معاينات AM/PM.'],['💡','ردود مقنعة','لو كتبتي في Comment «مش مهتم» أو «البادجيت قليل» أو «هفكر»، البرنامج يجهزلك رد مقنع ووحدات بديلة.'],['🏖️','المصايف والساحلي','الساحل والبحر الأحمر وسيناء — بالمدينة ودليل كل منطقة. الخريطة: اختاري مدينة أو مشروع من الفلاتر ← 🗺️ الخريطة، أو من «📋 تفاصيل وحاسبة» في أي وحدة.'],['🏢','Owners و Brokers','بيانات الشركات + سجل متابعة + تذكير كل 7/15/30 يوم + تقرير ذكي وشهري جاهز للطباعة.'],['🚀','Launch','رسالة واحدة توصل للكل عن طريق Communities، و Groups بالدفعات.'],['📣','الإعلانات و Broadcast','إعلان جاهز لأي وحدة، ورسالة باسم كل عميل لكل العملاء المناسبين.'],['📘','المشاريع و Scripts','معلومات المشاريع جاهزة، وردود جاهزة للمكالمات والاعتراضات بالعربي و English.'],['☁️','Online / Offline','كل حاجة بتتحفظ أونلاين لوحدها، ولو النت فصل البرنامج بيكمل عادي ويرفع أول ما يرجع.']];
   return `<section class="sec"><h2>📲 الشروحات والتثبيت</h2><div class="sub">ثبتي البرنامج كأيقونة على الموبايل أو الكمبيوتر</div>
     <button class="btn g" style="width:100%;margin-bottom:12px;padding:14px" onclick="installApp()">📲 تثبيت KEYORA CRM</button>
-    <div class="alert red" style="cursor:default;margin:0 0 12px;display:block;line-height:1.8">⚠️ لو فتحتي البرنامج من الموبايل ولقيتيه صغير أو متلخبط زي شاشة الكمبيوتر: افتحي قائمة Chrome ⋮ و<b>شيلي علامة ✓ من قدام Desktop site</b>.
+    <div class="tipbox">💡 لو البرنامج ظاهر صغير زي شاشة الكمبيوتر: من قائمة المتصفح ⋮ شيلي علامة ✓ من قدام <b>Desktop site</b>.
 </div>
     <h3 style="color:var(--g);margin:6px 0 8px">📲 خطوات التثبيت</h3>
+    <img src="help7.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help7.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">
     ${notifyBox()}
     <div class="cards" style="margin-bottom:14px">
       <div class="ucard"><div class="no" style="direction:rtl">📱 Android (Chrome)</div><div class="cmt">افتحي البرنامج ← قائمة ⋮ فوق ← «Install app» أو «إضافة إلى الشاشة الرئيسية».</div></div>
@@ -2203,8 +2217,8 @@ function sigBox(){return `<div class="shrow" style="margin-bottom:12px"><div cla
 /* ---------- الإشعارات ---------- */
 function notifyBox(){
   if(!('Notification' in window))return `<div class="soon" style="margin-bottom:10px;font-size:13px">الجهاز أو المتصفح ده مش بيدعم الإشعارات — التنبيهات هتظهر جوه البرنامج.</div>`;
-  if(Notification.permission==='granted')return `<div class="bd g" style="display:block;padding:8px 12px;border-radius:12px;margin-bottom:10px">✅ إشعارات الموبايل شغالة</div>`;
-  if(Notification.permission==='denied')return `<div class="alert red" style="cursor:default;display:block;line-height:1.8;margin:0 0 10px">🔕 الإشعارات مقفولة للبرنامج من المتصفح. عشان تفتحيها: اضغطي على علامة 🔒 أو 🔕 جنب اللينك فوق ← <b>Permissions / الأذونات</b> ← <b>Notifications</b> ← <b>Allow</b>، وبعدين اعملي Refresh.</div>`;
+  if(Notification.permission==='granted')return `<div class="tipbox ok">✅ إشعارات الموبايل شغالة على المتصفح ده</div>`;
+  if(Notification.permission==='denied')return `<div class="tipbox">🔕 الإشعارات مقفولة على المتصفح ده.<br><b>Chrome:</b> قائمة ⋮ ← <b>Site controls</b> ← <b>Notifications</b> ← Allow<br><b>Samsung Internet:</b> علامة 🔒 جنب اللينك ← <b>Notifications</b> ← Allow<br>وبعدين اعملي Refresh. (كل متصفح ليه إذن لوحده)</div>`;
   return `<button class="btn o" style="width:100%;margin-bottom:10px" onclick="enableNotify()">🔔 فعّلي إشعارات الموبايل</button>`;
 }
 
