@@ -162,6 +162,10 @@ select.kc-hidden{display:none!important}
 .kd-btns{display:flex;gap:8px;flex-wrap:wrap}.kd-btns .btn{flex:1 1 120px}
 .tipbox{background:#FFFBF2;border:1.5px solid #E8D9B5;border-right:4px solid var(--gold);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.9;color:var(--text)}
 .tipbox.ok{border-right-color:var(--g2,#1F6B52);background:#F1F8F4;border-color:#CFE5D8}
+.g2{grid-template-columns:1fr 1fr!important}
+.obox{background:#F3F8F4;border:1.5px dashed #BFD8C8;border-radius:16px;padding:10px 10px 0;margin-bottom:12px}
+details.more{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px;background:var(--card)}
+details.more summary{cursor:pointer;color:var(--gold2);font-weight:700;list-style:none}details.more[open] summary{margin-bottom:10px}
 /* ===== Modal ===== */
 .modal{position:fixed;inset:0;background:rgba(26,36,33,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .mbox{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px}
@@ -527,7 +531,7 @@ function unitCard(u){
   const p1=u.priceFinished||u.totalPrice||unitPrice(u);
   return `<div class="ucard">
     <div class="t"><div><div class="no">${esc(u.unitNo||'—')}</div><div class="pj">${esc([u.project,u.block!==u.project?u.block:'',u.floor].filter(Boolean).join(' • '))}</div></div>${statusBadge(u.status)}</div>
-    <div class="badges"><span class="bd g">${esc(u.sub||CAT_NAMES[u.cat])}</span>${u.area?`<span class="bd">📐 ${u.area} م²</span>`:''}${u.gardenArea?`<span class="bd">🌿 ${u.gardenArea} م² حق انتفاع</span>`:''}${u.gardenPrice?`<span class="bd">🌿 حق انتفاع ${fmt(u.gardenPrice)}</span>`:''}${u.formNo?`<span class="bd blue">استمارة ${esc(u.formNo)}</span>`:''}${cityOf(u)?`<span class="bd">📍 ${esc(cityOf(u))}</span>`:''}${tags}${unitMissing(u).length?`<span class="bd gold" title="${esc(unitMissing(u).join('، '))}">⚠️ ناقص ${unitMissing(u).length}</span>`:''}</div>
+    <div class="badges"><span class="bd g">${esc(u.sub||CAT_NAMES[u.cat])}</span>${u.area?`<span class="bd">📐 ${u.area} م²</span>`:''}${u.gardenArea?`<span class="bd">🌿 ${esc(u.outdoorType||'جاردن')} ${u.gardenArea} م²${u.gardenOwn&&u.gardenOwn!=='تمليك'?' • '+esc(u.gardenOwn):''}</span>`:''}${u.gardenPrice?`<span class="bd">🌿 ${fmt(u.gardenPrice)}</span>`:''}${u.formNo?`<span class="bd blue">استمارة ${esc(u.formNo)}</span>`:''}${cityOf(u)?`<span class="bd">📍 ${esc(cityOf(u))}</span>`:''}${tags}${unitMissing(u).length?`<span class="bd gold" title="${esc(unitMissing(u).join('، '))}">⚠️ ناقص ${unitMissing(u).length}</span>`:''}</div>
     <div class="prices">
       <div><span>${u.priceFinished?'متشطب':'السعر'}</span><b>${fmt(p1)}</b></div>
       ${u.priceFurnished?`<div><span>بالفرش</span><b>${fmt(u.priceFurnished)}</b></div>`:''}
@@ -554,22 +558,48 @@ const UNIT_FIELDS=[
 ];
 function unitForm(id,cat){
   const u=id?getUnit(id):{cat:cat||current,sub:(SUBS[cat||current]||['سكني'])[0],status:'متاح'};
-  const c=u.cat;
+  const c=u.cat,F=Object.fromEntries(UNIT_FIELDS.map(x=>[x[0],x]));
+  const inp=(k,lab,extra='')=>{const [,l,t]=F[k];return `<div class="fld ${extra}"><label>${lab||l}</label><input id="f_${k}" ${t?'inputmode="decimal"':''} ${k==='city'?'list="cityList"':''} value="${esc(u[k]??'')}"></div>`};
+  const ot=u.outdoorType||(u.gardenArea?'جاردن':''),own=u.gardenOwn||((u.gppm||u.gardenPrice)?'تمليك':'حق انتفاع');
+  const more=['block','unitType','ppm','priceFurnished','totalPrice','finishing','delivery','view','formNo'];
+  const filled=more.some(k=>u[k])||(u.tags||[]).length;
   openModal(id?'✏️ تعديل الوحدة':'➕ إضافة وحدة',`
-    <div class="fgrid">
+    <div class="fgrid g2">
       <div class="fld"><label>القسم</label><select id="f_cat" onchange="fillSubs()">${Object.keys(CAT_NAMES).map(k=>`<option value="${k}" ${k===c?'selected':''}>${CAT_NAMES[k]}</option>`).join('')}</select></div>
-      <div class="fld"><label>النشاط</label><select id="f_sub"></select></div>
-      ${UNIT_FIELDS.map(([k,l,t])=>`<div class="fld"><label>${l}</label><input id="f_${k}" ${t?'inputmode="decimal"':''} ${k==='city'?'list="cityList"':''} value="${esc(u[k]??'')}"></div>`).join('')}
+      <div class="fld"><label>النوع</label><select id="f_sub"></select></div>
+      ${inp('project','المشروع')}${inp('unitNo')}
+      ${inp('city')}${inp('floor')}
+      ${inp('area')}
       <div class="fld"><label>الحالة</label><select id="f_status">${UNIT_STATUS.map(s=>`<option ${s===(u.status||'متاح')?'selected':''}>${s}</option>`).join('')}</select></div>
-      <div class="fld"><label>شارات (افصلي بفاصلة)</label><input id="f_tags" value="${esc((u.tags||[]).join('، '))}"></div>
-      <div class="fld full"><label>ملاحظات</label><textarea id="f_notes" rows="2">${esc(u.notes||'')}</textarea></div>
-    </div>`,
+      ${inp('priceFinished','السعر')}${inp('downPct')}
+      ${inp('years')}
+    </div>
+    <div class="obox">
+      <div class="fgrid g2">
+        <div class="fld"><label>🌿 جاردن / تراس / روف</label><select id="f_outdoorType"><option value="">مفيش</option>${['جاردن','تراس','روف','روف + جاردن'].map(o=>`<option ${o===ot?'selected':''}>${o}</option>`).join('')}</select></div>
+        <div class="fld oo">${inp('gardenArea','المساحة م²').replace(/^<div class="fld ">|<\/div>$/g,'')}</div>
+        <div class="fld oo"><label>الملكية</label><select id="f_gardenOwn">${['حق انتفاع','تمليك','جزء تمليك وجزء انتفاع'].map(o=>`<option ${o===own?'selected':''}>${o}</option>`).join('')}</select></div>
+        <div class="fld oo op">${inp('gppm','سعر المتر').replace(/^<div class="fld ">|<\/div>$/g,'')}</div>
+        <div class="fld oo op full">${inp('gardenPrice','الإجمالي (بيتحسب لوحده)').replace(/^<div class="fld ">|<\/div>$/g,'')}</div>
+      </div>
+    </div>
+    <details class="more" ${filled?'open':''}><summary>➕ تفاصيل أكتر (اختياري)</summary>
+      <div class="fgrid g2">
+        ${inp('block')}${inp('formNo')}
+        ${inp('ppm')}${inp('priceFurnished')}
+        ${inp('totalPrice')}${inp('finishing')}
+        ${inp('delivery')}${inp('unitType','وصف النوع')}
+        ${inp('view','الفيو / تفاصيل','full')}
+        <div class="fld full"><label>شارات (افصلي بفاصلة)</label><input id="f_tags" value="${esc((u.tags||[]).join('، '))}"></div>
+      </div>
+    </details>
+    <div class="fld"><label>ملاحظات</label><textarea id="f_notes" rows="2">${esc(u.notes||'')}</textarea></div>`,
     `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveUnit('${id||''}')">💾 حفظ</button>`);
   fillSubs(u.sub);
-  const gm=document.createElement('div');gm.className='fld';gm.innerHTML=`<label>الجاردن / التراس</label><select id="f_gardenMode"><option value="">حق انتفاع (من غير سعر)</option><option value="price" ${(u.gppm||u.gardenPrice)?'selected':''}>حق انتفاع بسعر للمتر</option></select>`;
-  $('f_gardenArea').closest('.fld').after(gm);
-  const gshow=()=>{const on=$('f_gardenMode').value==='price';['f_gppm','f_gardenPrice'].forEach(k=>$(k).closest('.fld').style.display=on?'':'none')};
-  $('f_gardenMode').addEventListener('change',gshow);gshow();
+  const oshow=()=>{const has=!!$('f_outdoorType').value,pr=$('f_gardenOwn').value!=='حق انتفاع';
+    document.querySelectorAll('.obox .oo').forEach(e=>e.style.display=has?'':'none');
+    document.querySelectorAll('.obox .op').forEach(e=>e.style.display=has&&pr?'':'none')};
+  $('f_outdoorType').addEventListener('change',oshow);$('f_gardenOwn').addEventListener('change',oshow);oshow();
   const gcalc=()=>{const a=num($('f_gardenArea').value),p=num($('f_gppm').value);if(a&&p)$('f_gardenPrice').value=Math.round(a*p)};
   $('f_gppm').addEventListener('input',gcalc);$('f_gardenArea').addEventListener('input',gcalc);
 }
@@ -581,7 +611,8 @@ function saveUnit(id){
   o.cat=$('f_cat').value;o.sub=$('f_sub').value;o.status=$('f_status').value;
   o.tags=$('f_tags').value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
   o.notes=$('f_notes').value.trim();o.updatedAt=Date.now();
-  if($('f_gardenMode')&&$('f_gardenMode').value!=='price'){o.gppm=null;o.gardenPrice=null}
+  o.outdoorType=$('f_outdoorType').value;o.gardenOwn=o.outdoorType?$('f_gardenOwn').value:'';
+  if(!o.outdoorType){o.gardenArea=null;o.gppm=null;o.gardenPrice=null}else if(o.gardenOwn==='حق انتفاع'){o.gppm=null;o.gardenPrice=null}
   if(!id){db.units.unshift(o);checkNewMatches([o.id])}
   saveDB();closeModal();if(o.cat!==current)go(o.cat);else render();toast('تم الحفظ ✅');
 }
@@ -601,7 +632,7 @@ function doMove(id,c,s){const u=getUnit(id);u.cat=c;u.sub=s;u.updatedAt=Date.now
 function unitDetails(id){
   const u=getUnit(id);
   const rows=[['القسم',CAT_NAMES[u.cat]+' / '+(u.sub||'')],['المشروع',u.project],['المبنى / البلوك',u.block],['الدور',u.floor],['نوع الوحدة',u.unitType],['المساحة',u.area&&u.area+' م²'],
-    ['الجاردن / التراس',u.gardenArea&&u.gardenArea+' م²'],['حق انتفاع — سعر المتر',u.gppm&&fmt(u.gppm)],['حق الانتفاع الإجمالي',u.gardenPrice&&fmt(u.gardenPrice)],['سعر المتر',u.ppm&&fmt(u.ppm)],
+    [u.outdoorType||'الجاردن / التراس',u.gardenArea&&u.gardenArea+' م²'+(u.gardenOwn?' — '+u.gardenOwn:'')],['سعر متر '+(u.outdoorType||'الجاردن'),u.gppm&&fmt(u.gppm)],['إجمالي '+(u.outdoorType||'الجاردن'),u.gardenPrice&&fmt(u.gardenPrice)],['سعر المتر',u.ppm&&fmt(u.ppm)],
     ['السعر متشطب',u.priceFinished&&fmt(u.priceFinished)],['السعر بالفرش',u.priceFurnished&&fmt(u.priceFurnished)],['الإجمالي الكلي',u.totalPrice&&fmt(u.totalPrice)],
     ['المقدم',u.downPct&&u.downPct+'%'],['سنوات التقسيط',u.years],['التشطيب',u.finishing],['الاستلام',u.delivery],['الفيو / تفاصيل',u.view],['رقم الاستمارة',u.formNo],
     ['شارات',(u.tags||[]).join('، ')],['الحالة',u.status||'متاح'],['المصدر',u.source],['ملاحظات',u.notes]]
@@ -774,8 +805,8 @@ function parseSheet(sheetName,rows){
       const n=num(v);
       switch(kk){
         case 'area':if(n!==null)u.area=n;break;
-        case 'garden':if(n!==null)u._g=n;else pushNote(u,v);break;
-        case 'garea':if(n!==null)u.gardenArea=n;break;
+        case 'garden':if(n!==null){u._g=n;u.outdoorType=u.outdoorType||(/روف|roof/.test(norm(a))?'روف':/تراس|terrace/.test(norm(a))?'تراس':'جاردن')}else pushNote(u,v);break;
+        case 'garea':if(n!==null){u.gardenArea=n;u.outdoorType=u.outdoorType||(/روف|roof/.test(norm(a))?'روف':/تراس|terrace/.test(norm(a))?'تراس':'جاردن')}break;
         case 'gprice':if(n!==null)u.gardenPrice=n;break;
         case 'ppm':if(n!==null){if(lastQty==='garden')u.gppm=n;else u.ppm=n}break;
         case 'fin':if(n!==null)u.priceFinished=n;else pushNote(u,v);break;
@@ -808,7 +839,7 @@ function parseVertical(sheetName,rows,hi,kinds,out){
       const v=r[j];if(!k||k==='_skip'||v===null||v==='')return;
       const n=num(v);
       if(['area','garea','gprice','ppm','fin','furn','total','years'].includes(k)){if(n!==null)u[{garea:'gardenArea',gprice:'gardenPrice',fin:'priceFinished',furn:'priceFurnished',total:'totalPrice'}[k]||k]=n}
-      else if(k==='garden'){if(n!==null)u[n<2000?'gardenArea':'gardenPrice']=n}
+      else if(k==='garden'){if(n!==null){u[n<2000?'gardenArea':'gardenPrice']=n;const h=norm(rows[hi][j]||'');u.outdoorType=u.outdoorType||(/روف|roof/.test(h)?'روف':/تراس|terrace/.test(h)?'تراس':'جاردن')}}
       else if(k==='downPct'){const m=String(v).match(/[\d.]+/);if(m)u.downPct=+m[0]}
       else if(k==='form'){if(n!==null)u.formNo=String(Math.round(n));else u.tags.push(String(v).trim())}
       else if(k==='unit')u.unitNo=String(v).trim();
@@ -2258,7 +2289,7 @@ async function exportExcel(){
     rows.forEach((r,ri)=>{const row=ws.getRow(ri+2);row.height=20;used.forEach((c,i)=>{const x=row.getCell(i+1);let v=c[1](r);x.value=v===undefined?null:v;xBorder(x);x.alignment={horizontal:'center',vertical:'middle',wrapText:!!c[3]};if(typeof v==='number')x.numFmt='#,##0';if(ri%2)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFDF7'}}})});
     ws.autoFilter={from:{row:1,column:1},to:{row:1,column:used.length}};
   };
-  const UC=[['المشروع',u=>u.project,16],['المدينة',u=>cityOf(u),16],['المبنى',u=>u.block!==u.project?u.block:'',12],['الدور',u=>u.floor,10],['رقم الوحدة',u=>u.unitNo,14],['النشاط',u=>u.sub,10],['النوع',u=>u.unitType,12],['المساحة م²',u=>u.area,11],['الجاردن م²',u=>u.gardenArea,11],['حق انتفاع م²',u=>u.gppm,12],['حق الانتفاع',u=>u.gardenPrice,13],['سعر المتر',u=>u.ppm,12],['متشطب',u=>u.priceFinished,14],['بالفرش',u=>u.priceFurnished,14],['الإجمالي',u=>u.totalPrice||unitPrice(u)||null,14],['المقدم %',u=>u.downPct,10],['سنين',u=>u.years,8],['الاستمارة',u=>u.formNo,12],['شارات',u=>(u.tags||[]).join('، '),22,1],['الحالة',u=>u.status,10],['ملاحظات',u=>u.notes,24,1]];
+  const UC=[['المشروع',u=>u.project,16],['المدينة',u=>cityOf(u),16],['المبنى',u=>u.block!==u.project?u.block:'',12],['الدور',u=>u.floor,10],['رقم الوحدة',u=>u.unitNo,14],['النشاط',u=>u.sub,10],['النوع',u=>u.unitType,12],['المساحة م²',u=>u.area,11],['مساحة الجاردن/الروف',u=>u.gardenArea,12],['جاردن/روف',u=>u.outdoorType,11],['الملكية',u=>u.gardenOwn,14],['سعر متر الجاردن/الروف',u=>u.gppm,13],['إجمالي الجاردن/الروف',u=>u.gardenPrice,14],['سعر المتر',u=>u.ppm,12],['متشطب',u=>u.priceFinished,14],['بالفرش',u=>u.priceFurnished,14],['الإجمالي',u=>u.totalPrice||unitPrice(u)||null,14],['المقدم %',u=>u.downPct,10],['سنين',u=>u.years,8],['الاستمارة',u=>u.formNo,12],['شارات',u=>(u.tags||[]).join('، '),22,1],['الحالة',u=>u.status,10],['ملاحظات',u=>u.notes,24,1]];
   Object.keys(CAT_NAMES).forEach(c=>sheet(CAT_NAMES[c].replace('/','-'),UC,units(c)));
   sheet('العملاء',[['التاريخ',r=>r.date,12],['الحالة',r=>r.status,13],['اسم العميل',r=>r.name,18],['رقم التليفون',r=>r.phone,15],['القسم',r=>CAT_NAMES[r.cat],14],['النوع',r=>r.unitType,12],['المشروع',r=>r.project,16],['المنطقة',r=>r.location,14],['الميزانية',r=>r.budget,14],['المساحة',r=>r.area,10],['كاش/تقسيط',r=>r.payMode,11],['المقدم المتاح',r=>r.downAvail,14],['المتابعة القادمة',r=>r.nextFollow,14],['آخر Comment',r=>(r.comments||[])[0]?.text,30,1],['كل الـ Comments',r=>(r.comments||[]).map(c=>fmtD(c.at)+': '+c.text).join('\n'),45,1]],db.reqs);
   ['owners','brokers'].forEach(t=>sheet(t==='owners'?'Owners':'Brokers',[...CO_FIELDS[t].map(([k,l,ty])=>[l.replace(' *',''),c=>c[k],/عنوان|Link|Location/.test(l)?24:15]),['التذكير',c=>c.interval,9],['آخر متابعة',c=>fmtD(coLast(c)),12],['كل المتابعات',c=>(c.comments||[]).map(x=>fmtD(x.at)+': '+x.text).join('\n'),45,1]],coList(t)));
