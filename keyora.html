@@ -117,11 +117,11 @@ button{cursor:pointer}
 .dr-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--gold);margin-bottom:12px}
 .dr-brand{display:flex;align-items:center;gap:10px}
 .dr-brand img{width:46px;height:46px;border-radius:13px;border:1.5px solid var(--gold)}
-.dr-brand b{display:block;color:var(--g);font-size:16px;letter-spacing:.5px;direction:ltr;text-align:right}
-.dr-brand span{color:var(--gold2);font-weight:700;font-size:12.5px;direction:ltr;display:block;text-align:right}
+.dr-brand b{display:block;color:var(--g);font-size:16px;letter-spacing:.5px;direction:ltr;text-align:start}
+.dr-brand span{color:var(--gold2);font-weight:700;font-size:12.5px;direction:ltr;display:block;text-align:start}
 .xbtn{width:36px;height:36px;border:1px solid var(--gold);background:#fff;border-radius:11px;font-size:16px;color:var(--gold2)}
 .nav{overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:20px}
-.nav button{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(201,164,92,.55);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px;color:var(--text);text-align:right;box-shadow:0 1px 3px rgba(201,164,92,.12)}
+.nav button{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(201,164,92,.55);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px;color:var(--text);text-align:start;box-shadow:0 1px 3px rgba(201,164,92,.12)}
 .nav .ic{width:30px;height:30px;border-radius:9px;background:var(--amberbg);border:1px solid rgba(201,164,92,.5);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
 .nav .tx{flex:1}
 .nav button.on{background:linear-gradient(135deg,#0F4232,#0A2F24);color:#fff;border-color:var(--gold)}
@@ -144,7 +144,7 @@ button{cursor:pointer}
 .tabs button.on{background:var(--g);color:#fff;border-color:var(--gold)}
 .tap{cursor:pointer}
 select.kc-hidden{display:none!important}
-.ksel-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--text);text-align:right;min-height:44px}
+.ksel-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--text);text-align:start;min-height:44px}
 .ksel-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ksel-btn:after{content:'';flex:none;width:8px;height:8px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg);margin-top:-4px}
 .ksel-pop{position:fixed;z-index:300;background:#fff;border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 12px 30px rgba(13,59,46,.22);max-height:50vh;overflow-y:auto;padding:6px}
@@ -200,6 +200,8 @@ body.dark a{color:#E2C27D}
 body.dark .drow{border-color:#2B5546}
 body.dark ::placeholder{color:#7E978B}
 body.dark select option{background:#123A2E;color:#EFE8D6}
+html[dir=ltr] .backbtn{left:auto;right:14px}
+html[dir=ltr] .no,html[dir=ltr] .pj,html[dir=ltr] .cmt,html[dir=ltr] .soon,html[dir=ltr] .drow span,html[dir=ltr] .nm,html[dir=ltr] .mt{unicode-bidi:plaintext}
 /* ===== Modal ===== */
 .modal{position:fixed;inset:0;background:rgba(26,36,33,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .mbox{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px}
@@ -269,7 +271,7 @@ body.dark select option{background:#123A2E;color:#EFE8D6}
       <div class="hdr-top">
         <div class="hdr-btns">
           <button class="mini" onclick="openDrawer()">☰ الأقسام</button>
-          <button class="mini eng" onclick="toast('الواجهة الإنجليزية هتتضاف في المرحلة الأخيرة')">🌐 ENG</button>
+          <button class="mini eng" onclick="toggleLang()" id="langBtn">🌐 ENG</button>
         </div>
         <div class="brand">
           <img src="data:image/jpeg;base64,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" alt="">
@@ -326,7 +328,7 @@ const SECTIONS = [
   {id:'rent',   name:'الإيجار',              icon:'🔑', cnt:()=>units('rent').length},
   {id:'coast',  name:'المصايف والساحلي',     icon:'🏖️', cnt:()=>units('coast').length},
   {id:'resale', name:'Resale & Launch',        icon:'♻️', cnt:()=>units('resale').length},
-  {id:'req',    name:'العملاء',         icon:'👥', cnt:()=>db.reqs.length},
+  {id:'req',    name:'العملاء',         icon:'👥', cnt:()=>R().length},
   {id:'comm',   name:'العمولات',     icon:'💰'},
   {id:'match',  name:'المطابقة والمعاينات', icon:'⚡'},
   {id:'owners', name:'Owners',          icon:'🏢', cnt:()=>coList('owners').length},
@@ -369,7 +371,7 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);return tru
 
 /* ---------- codes / login ---------- */
 function codeInfo(code){
-  const c=String(code||'').trim().toUpperCase().replace(/\s/g,'');
+  const c=String(code||'').normalize('NFKC').toUpperCase().replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D_]/g,'-').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^A-Z0-9-]/g,'');
   let m=c.match(/^(MGR|SLS)-[A-Z0-9]{4}(-[A-Z0-9]{4})?$/);
   if(m)return {code:c,role:m[1]==='MGR'?'manager':'solo',space:c};
   if(/^TM-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c))return {code:c,role:'member',space:''};
@@ -399,6 +401,36 @@ async function logout(){
 }
 
 
+
+/* ---------- اللغة: English ---------- */
+const LANG=(()=>{try{return localStorage.getItem('keyora_lang')||'ar'}catch(e){return 'ar'}})();
+const I18N={"(اسم الشركة)": "(Company Name)", "(اسمك)": "(Your Name)", "(من غير اسم العميل)": "(without client name)", "+ Script جديد": "+ New Script", "+ إضافة Community": "+ Add Community", "+ إضافة Groups": "+ Add Groups", "+ إضافة Script": "+ Add Script", "+ إضافة شركة": "+ Add Company", "+ إضافة عضو للفريق": "+ Add Team Member", "+ إضافة عميل": "+ Add Client", "+ إضافة مشروع": "+ Add Project", "+ إضافة معاينة": "+ Add Viewing", "+ إضافة وحدة": "+ Add Unit", "+ إضافة يدوي": "+ Add Manually", "+ عضو جديد في الفريق": "+ New Team Member", "+ مشروع جديد": "+ New Project", "- {}{} — آخر متابعة: {}": "- {}{} — Last follow-up: {}", "- {}{}: {} متابعة — آخرها {}": "- {}{}: {} follow-ups — last {}", "- {} ({}) — من {} يوم": "- {} ({}) — {} days ago", "- {}: {} عميل": "- {}: {} clients", "/ م": "/ m", "/م": "/m", "1. افتح WhatsApp ← تبويب": "1. Open WhatsApp ← tab", "2. اكتب الاسم، زي «KEYORA Launches».": "2. Type the name, e.g. «KEYORA Launches».", "3. من إعدادات Community خلي الكتابة في Announcements": "3. In Community settings, make posting in Announcements", "4. ادخل على Announcements ← اسم Group ←": "4. Open Announcements ← Group name ←", "5. ارجع هنا واضغط «+ إضافة Community» والزق اللينك.": "5. Come back here, tap «+ Add Community» and paste the link.", "6 أكتوبر": "6th of October", "Activation Code / كود التفعيل": "Activation Code", "Chat العام والخاص هيتضاف في مرحلة السحابة (المرحلة 3)": "Team & private Chat will be added in the cloud phase", "Chat عام للفريق كله، أو رسالة خاصة لأي حد": "Team Chat for everyone, or a private message to anyone", "Chat متاح للفرق (أكواد المديرين وفرقهم)": "Chat is available for teams (manager codes and their teams)", "English (اختياري)": "English (optional)", "Link (WhatsApp أو Website)": "Link (WhatsApp or Website)", "Location (رابط الموقع)": "Location (map link)", "Name / الاسم": "Name", "Owners و Brokers": "Owners & Brokers", "Phone / رقم الهاتف": "Phone", "\\n\\nملقتش شركات — اتأكد إن فيه عمود «اسم الشركة» أو استخدم النموذج الجاهز.": "\\n\\nNo companies found — make sure there's a «Company Name» column, or use the ready template.", "\\nهيتم تسجيل الخروج. بياناتك على الجهاز مش هتتمسح.": "\\nYou'll be logged out. Your data on this device won't be deleted.", "\\nوحدات متكررة في نفس الـ Sheet (اتسجلت مرة واحدة): {}": "\\nDuplicate units in the same Sheet (saved once): {}", "\\nوحدات موجودة قبل كده واتغيرت أسعارها أو مساحتها: {}": "\\nExisting units whose price or area changed: {}", "{الاسم}": "{name}", "» والزقها": "» and paste it", "، والبيانات بتنزل لوحدها.": ", and the data downloads automatically.", "آخر 3 شهور": "Last 3 months", "آخر Comment": "Last Comment", "آخر أسبوع": "Last week", "آخر شهر": "Last month", "آخر متابعة": "Last follow-up", "آخر متابعة: {}": "Last follow-up: {}", "آخر مزامنة ناجحة": "Last successful sync", "أ/ {}": "Mr./Ms. {}", "أرقى مناطق الساحل حاليًا، مشاريع جديدة وطلب استثماري عالي.": "The most upscale North Coast area right now — new projects and high investment demand.", "أشهر مدن البحر الأحمر: سياحة طول السنة، إيجار سياحي قوي بالدولار.": "The most famous Red Sea city: tourism all year, strong holiday rentals in USD.", "أشهر مصيف في مصر: قرى سياحية على البحر من العلمين لمطروح. استثمار صيفي وإيجار موسمي قوي.": "Egypt's most famous summer destination: resort villages from El Alamein to Matrouh. Summer investment and strong seasonal rental.", "أضف فريقك، وكل واحد بياخد كود خاص بيه، وتابع شغلهم من هنا": "Add your team — each member gets a private code — and follow their work here", "أقرب مصيف للقاهرة (حوالي ساعة ونص)، تنفع للويك إند طول السنة.": "The closest beach getaway to Cairo (about 1.5 hours), great for weekends all year.", "أنواع الوحدات": "Unit types", "أي نشاط": "Any activity", "إجمالي": "Total", "إجمالي الجاردن/الروف": "Garden/Roof total", "إجمالي الشركات": "Total companies", "إجمالي العمولة": "Total commission", "إجمالي حق الانتفاع (بيتحسب لوحده)": "Usufruct total (auto-calculated)", "إجمالي قيمة الوحدات المتاحة + العمولات المتوقعة وتقسيمها": "Total value of available units + expected commissions and their split", "إدارة الفريق": "Team Management", "إدارة الوحدات والعملاء والمتابعة الفورية": "Manage units, clients and instant follow-up", "إداري": "Administrative", "إرسال": "Send", "إزاي أعمل Community؟": "How do I create a Community?", "إضافة وإنشاء كود": "Add & create code", "إعلان احترافي جاهز لأي وحدة في ثانية": "A professional ad for any unit in a second", "إعلان جاهز لأي وحدة، ورسالة باسم كل عميل لكل العملاء المناسبين.": "A ready ad for any unit, and a personalized message to all matching clients.", "إغلاق": "Close", "إلغاء": "Cancel", "إيجار": "Rent", "إيجار تجاري / إداري": "Commercial / Office rent", "إيجار سكني": "Residential rent", "إيقاف الكود ده؟ العضو هيتقفل البرنامج عنده ومش هيشوف بيانات الفريق.": "Stop this code? The member will be locked out and won't see the team's data.", "ابعت الرسالة في Group الإعلانات (Announcements) بتاع Community مرة واحدة، فتوصل لكل الأعضاء. تقدر تضيف أي عدد من Communities.": "Send the message once in the Community's Announcements group, and it reaches all members. You can add any number of Communities.", "ابعتله الكود على WhatsApp بضغطة.": "Send them the code on WhatsApp with one tap.", "اتأجلت": "Postponed", "اتابعت الشهر ده": "Followed up this month", "اتابعوا النهارده": "Followed up today", "اتبع الخطوات اللي تحت حسب جهازك 👇": "Follow the steps below for your device 👇", "اتبعت ✅": "Sent ✅", "اتبعتلهم": "Sent to", "اتسجلت المتابعة ✅": "Follow-up saved ✅", "اتسجلت المعاينة ✅": "Viewing saved ✅", "اتصال": "Call", "اتضاف {} Group": "{} Group(s) added", "اتضاف لفريقك، واتعمله كود دخول خاص بيه ومقفول على رقمه.": "was added to your team and got a private login code locked to their phone number.", "اتعملت": "Done", "اتلغت": "Cancelled", "اتمسح": "Deleted", "اتنسخ {} رقم ✅": "{} numbers copied ✅", "اتنسخ ✅": "Copied ✅", "اتنقلت إلى": "Moved to", "اختار Community": "Choose a Community", "اختار النوع لكل الـ Sheets اللي لسه من غير نوع": "Choose one type for all Sheets that don't have a type yet", "اختار وحدة الأول": "Choose a unit first", "اختياري": "Optional", "اسحب Sheet Excel أو أضف وحدة يدوي.": "Import an Excel Sheet or add a unit manually.", "اسحب Sheet Excel أو اضغط «+ إضافة عميل».": "Import an Excel Sheet or tap «+ Add Client».", "اسحب Sheet الشركة (أفقي أو رأسي)، البرنامج بيفرز الوحدات لوحده. كل وحدة فيها السعرين وحاسبة السداد وزرار إرسال.": "Import the company Sheet (horizontal or vertical) and the app sorts the units for you. Each unit has both prices, a payment calculator and a send button.", "اسم Community": "Community name", "اسم Group": "Group name", "اسم Team Leader": "Team Leader name", "اسم الشركة *": "Company name *", "اسم الشركة المالكة *": "Owner company name *", "اسم العميل": "Client name", "اسم العميل *": "Client name *", "اسم المشروع": "Project name", "اسم المشروع *": "Project name *", "اسم المشروع / المبنى (اكتبه هنا)": "Project / building name (write it here)", "اسم شركتك": "Your company name", "اسمك": "Your name", "اضغط «+ إضافة شركة».": "Tap «+ Add Company».", "اضغط على أيقونة التثبيت ⊕ في آخر شريط العنوان ← «Install».": "Click the install icon ⊕ at the end of the address bar ← «Install».", "افتح البرنامج في Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».": "Open the app in Chrome ← menu ⋮ ← «Add to Home screen».", "افتح البرنامج في Safari ← زرار المشاركة ⬆️ ← «Add to Home Screen».": "Open the app in Safari ← Share button ⬆️ ← «Add to Home Screen».", "افتح البرنامج ← قائمة ⋮ فوق ← «Install app» أو «إضافة إلى الشاشة الرئيسية».": "Open the app ← menu ⋮ at the top ← «Install app» or «Add to Home screen».", "اكتب اسم الشركة": "Enter the company name", "اكتب اسم العميل ورقمه": "Enter the client's name and number", "اكتب اسم المشروع": "Enter the project name", "اكتب الاسم": "Enter the name", "اكتب الاسم واللينك": "Enter the name and the link", "اكتب الاسم ورقم صحيح": "Enter the name and a valid number", "اكتب الرسالة": "Write the message", "اكتب الرسالة الأول": "Write the message first", "اكتب العنوان والنص": "Enter the title and the text", "اكتب اللي حصل في المتابعة…": "Write what happened in the follow-up…", "اكتب اللي حصل في المتابعة… (مبيعات، مشاكل، طلبات، حلول)": "Write what happened in the follow-up… (sales, problems, requests, solutions)", "اكتب اللي حصل… («لم يرد» أو «كلمني بكره» = تذكير تلقائي)": "Write what happened… («no answer» or «call me tomorrow» = automatic reminder)", "اكتب اللي حصل… (لو كتبت «لم يرد» أو «كلمني بكره» البرنامج هيعمل تذكير لوحده)": "Write what happened… (if you write «no answer» or «call me tomorrow» the app sets a reminder)", "اكتب المتابعة الأول": "Write the follow-up first", "اكتب رسالة...": "Type a message...", "اكتب رقم الوحدة": "Enter the unit number", "اكتب رقم صحيح": "Enter a valid number", "اكتب رقم هاتف صحيح": "Enter a valid phone number", "الأسبوعي": "Weekly", "الأسعار": "Prices", "الإجمالي": "Total", "الإجمالي الكلي": "Grand total", "الإسكندرية": "Alexandria", "الإشعارات مقفولة من إعدادات المتصفح": "Notifications are blocked in the browser settings", "الإعلان (تقدر تعدل فيه)": "The ad (you can edit it)", "الإعلان اتحط في Launch ✅": "The ad was added to Launch ✅", "الإعلان هيتنسخ واللينك هيتفتح — الزق وانشر وارجع للتالي.": "The ad will be copied and the link opened — paste, post and come back for the next one.", "الإعلانات و Broadcast": "Ads & Broadcast", "الإيجار": "Rent", "الاتجاه / الفيو / تفاصيل": "Orientation / View / Details", "الاستلام": "Delivery", "الاستمارة": "Form No.", "الاسم": "Name", "الاسم واسم الشركة دول بيتحطوا في الـ Scripts والرسائل بدل (اسمك) و(اسم الشركة)": "Your name and company name replace (Your Name) and (Company Name) in Scripts and messages", "الباقي بعد المقدم": "Remaining after down payment", "البرنامج بيراقب الوحدات الجديدة ويقولك مين من عملائك تناسبه": "The app watches new units and tells you which of your clients they fit", "البيانات متزامنة مع السحابة": "Data is synced with the cloud", "البيانات محفوظة على الجهاز وهتترفع أول ما النت يرجع": "Data is saved on the device and will upload as soon as the internet is back", "التاريخ": "Date", "التجاري والإداري": "Commercial & Administrative", "التجمع الخامس": "Fifth Settlement", "التدريب": "Training", "التذكير": "Reminder", "التذكير (7/15/30)": "Reminder (7/15/30)", "التذكير بالمتابعة": "Follow-up reminder", "التشطيب": "Finishing", "التقرير (تقدر تعدل فيه براحتك قبل الإرسال)": "The report (you can freely edit it before sending)", "التقرير الذكي": "Smart Report", "التقرير الشهري": "Monthly Report", "التقرير الشهري (تقدر تعدل فيه قبل الإرسال)": "Monthly report (you can edit it before sending)", "التنبيهات": "Notifications", "الجاردن": "Garden", "الجاردن / التراس": "Garden / Terrace", "الجلالة": "Galala", "الجهاز أو المتصفح ده مش بيدعم الإشعارات — التنبيهات هتظهر جوه البرنامج.": "This device or browser doesn't support notifications — alerts will appear inside the app.", "الجهاز ده مش بيدعم الإشعارات": "This device doesn't support notifications", "الجونة": "El Gouna", "الحالة": "Status", "الخاصية دي للمدير بس": "This feature is for managers only", "الدور": "Floor", "الرحاب": "Al Rehab", "الرقم": "Number", "الرقم ده متسجل قبل كده لعميل تاني. تضيفه برضه؟": "This number is already registered to another client. Add anyway?", "الساحل الشمالي": "North Coast", "الساحل والبحر الأحمر وسيناء — بالمدينة ودليل كل منطقة. الخريطة: اختار مدينة أو مشروع من الفلاتر ← 🗺️ الخريطة، أو من «📋 تفاصيل وحاسبة» في أي وحدة.": "Coast, Red Sea and Sinai — by city, with a guide for each area. Map: choose a city or project from the filters ← 🗺️ Map, or from «📋 Details & Calculator» on any unit.", "السعر": "Price", "السعر (متشطب)": "Price (finished)", "السعر إلى": "Price to", "السعر بالفرش": "Furnished price", "السعر متشطب": "Finished price", "السعر من": "Price from", "الشركة": "Company", "الشركة دي اتمسحت.": "This company was deleted.", "الشروحات والتثبيت": "Guides & Installation", "الشهر": "Month", "الشهري": "Monthly", "الشيخ زايد": "Sheikh Zayed", "الصفقات المغلقة": "Closed deals", "العاصمة الإدارية الجديدة": "New Administrative Capital", "العلمين الجديدة": "New Alamein", "العملاء": "Clients", "العملاء اللي عندك وحدات مناسبة ليهم (السكني مع السكني والتجاري مع التجاري)": "Clients you have matching units for (residential with residential, commercial with commercial)", "العملاء على الجهاز": "Clients on this device", "العمولات": "Commissions", "العميل": "Client", "العميل ده اتمسح.": "This client was deleted.", "العميل ما بيردش": "Client doesn't answer", "العميل مش مهتم": "Client not interested", "العنوان": "Address", "العين السخنة": "Ain Sokhna", "الغردقة": "Hurghada", "الفترة": "Period", "الفريق وصل للحد الأقصى (99)": "The team reached the maximum (99)", "الفيو / تفاصيل": "View / Details", "القسط ال{}": "{} installment", "القسم": "Section", "القسم ده بيتبني": "This section is under construction", "الكل": "All", "الكود": "Code", "الكود اتوقف ⛔": "Code stopped ⛔", "الكود اشتغل ✅": "Code activated ✅", "الكود ده اتوقف — كلم الإدارة": "This code was stopped — contact the admin", "الكود ده متسجل برقم تليفون تاني": "This code is registered to another phone number", "المبنى": "Building", "المبنى / البلوك": "Building / Block", "المتابعة القادمة": "Next follow-up", "المدير": "Manager", "المدينة": "City", "المرحلة 2:": "Phase 2:", "المرحلة 4:": "Phase 4:", "المساحة": "Area", "المساحة م²": "Area m²", "المستقبل سيتي": "Mostakbal City", "المشاريع و Scripts": "Projects & Scripts", "المشروع": "Project", "المشروع / الكمبوند": "Project / Compound", "المشروع / المنطقة": "Project / Area", "المصايف والساحلي": "Summer & Coastal", "المصدر": "Source", "المطابقة والمعاينات": "Matching & Viewings", "المطور": "Developer", "المعاينات": "Viewings", "المقدم": "Down payment", "المقدم %": "Down payment %", "المقدم ({}%)": "Down payment ({}%)", "المقدم / القسط": "Down payment / Installment", "المقدم المتاح": "Available down payment", "المقدم المتاح معاه (لو تقسيط)": "Available down payment (if installments)", "المكان": "Place", "الملف أكبر من 10 ميجا": "The file is larger than 10 MB", "الملف ده مش مقروء": "This file can't be read", "الملف ده مش مقروء. اتأكد إنه Excel أو CSV": "This file can't be read. Make sure it's Excel or CSV", "الملف ما اترفعش — جرب تاني": "The file wasn't uploaded — try again", "الملف:": "File:", "الملكية": "Ownership", "المميزات": "Features", "المنطقة": "Area", "المنطقة / Location": "Area / Location", "الميزانية": "Budget", "الميزانية / السعر": "Budget / Price", "الميزانية من": "Budget from", "النشاط": "Activity", "النص بالعربي": "Arabic text", "النموذج نزل ✅": "Template downloaded ✅", "النهارده": "Today", "النوع": "Type", "الواجهة الإنجليزية هتتضاف في المرحلة الأخيرة": "The English interface will be added in the final phase", "الوحدات السكنية": "Residential Units", "الوحدات السكنية / التجاري / الإيجار / Resale": "Residential / Commercial / Rent / Resale units", "الوحدات المتاحة تجاري": "Available commercial units", "الوحدات المتاحة سكني": "Available residential units", "الوحدات على الجهاز": "Units on this device", "الوحدة": "Unit", "الوحدة {} — حالياً في:": "Unit {} — currently in:", "الوحدة / المشروع": "Unit / Project", "الوقت": "Time", "اليومي": "Daily", "امتداد شرق القاهرة الجديدة بين التجمع والعاصمة، كمبوندات جديدة بأنظمة سداد طويلة.": "East Cairo extension between the Fifth Settlement and the Capital — new compounds with long payment plans.", "بالفرش": "Furnished", "بحث برقم الوحدة أو المشروع أو المساحة...": "Search by unit number, project or area...", "بعدين": "Later", "بمجرد ما تسجل طلب العميل، البرنامج يطلعلك الوحدات المطابقة والقريبة، ويبلغك أول ما تنزل وحدة جديدة تناسبه. وجدول معاينات AM/PM.": "Once you register a client's request, the app shows matching and close units, and alerts you as soon as a new unit fits them. Plus an AM/PM viewings schedule.", "بورسعيد": "Port Said", "بوستر التثبيت على الموبايل والكمبيوتر وشرح الأقسام.": "Installation poster for mobile and computer, plus a guide to each section.", "بيانات الشركات + المتابعة والتذكير + التقرير الذكي": "Company data + follow-up & reminders + smart report", "بيانات الشركات + سجل متابعة + تذكير كل 7/15/30 يوم + تقرير ذكي وشهري جاهز للطباعة.": "Company data + follow-up log + reminder every 7/15/30 days + smart and monthly reports ready to print.", "بيانات الشركة (الاسم، رقم Team Leader، المشروع، الوحدات المتاحة سكني وتجاري، اللينك) + سجل تعليقات + تذكير 7 / 15 / 30 يوم + البنر الأحمر + WhatsApp متابعة جاهز + التقرير الذكي والتقرير الشهري.": "Company data (name, Team Leader number, project, available residential & commercial units, link) + comment log + 7/15/30-day reminder + red banner + ready WhatsApp follow-up + smart and monthly reports.", "بيانات الشركة (الاسم، رقم صاحب الشركة، Admin، عدد Sales، العنوان واللوكيشن، عدد الوحدات المباعة، اللينك) + سجل تعليقات مفتوح + تذكير 7 / 15 / 30 يوم + التقرير الذكي (تعديل، نسخ، WhatsApp، طباعة PDF) + تبويب التقرير الشهري + أداة إرسال Launches للGroups.": "Company data (name, owner number, Admin, number of Sales, address & location, units sold, link) + open comment log + 7/15/30-day reminder + smart report (edit, copy, WhatsApp, PDF print) + monthly report tab + tool to send Launches to Groups.", "بيع": "Sale", "تاون هاوس": "Townhouse", "تبدأ حملة جديدة؟ (علامات الإرسال هتتصفر)": "Start a new campaign? (sent marks will be reset)", "تبويب. راجع نوع كل تبويب — البرنامج هيفتكر اختيارك المرة الجاية.": "tab(s). Check each tab's type — the app will remember your choice next time.", "تجاري": "Commercial", "تجاري / مولات": "Commercial / Malls", "تجاري وإداري": "Commercial & Administrative", "تجاهل التبويب ده": "Ignore this tab", "تخطي": "Skip", "تدريب": "Training", "تراس": "Terrace", "تسجيل الخروج": "Log out", "تسجيل الخروج من البرنامج؟\\nبياناتك هتفضل محفوظة ومش هتتمسح.": "Log out of the app?\\nYour data stays saved and won't be deleted.", "تشطيب": "Finishing", "تطبيق نوع واحد على كل التبويبات اللي مش محددة": "Apply one type to all unassigned tabs", "تعليق النهارده": "Commented today", "تغييرات لسه ما اترفعتش": "Changes not uploaded yet", "تفاوض": "Negotiation", "تقدر تعدل في التقرير قبل الإرسال": "You can edit the report before sending", "تقدر تعدل فيه قبل الإرسال": "You can edit it before sending", "تقرير": "Report", "تقرير العملاء": "Clients report", "تقسيط": "Installments", "تم البيع": "Sold", "تم الحذف": "Deleted", "تم الحفظ ✅": "Saved ✅", "تم ✅\\nGroups جديدة: {}\\nCommunities جديدة: {}": "Done ✅\\nNew Groups: {}\\nNew Communities: {}", "تم ✅\\nشركات جديدة: {}\\nشركات اتحدثت: {}": "Done ✅\\nNew companies: {}\\nUpdated companies: {}", "تم ✅\\nعملاء جدد: {}\\nعملاء اتحدثت بياناتهم (نفس الرقم): {}": "Done ✅\\nNew clients: {}\\nClients updated (same number): {}", "تم ✅\\nوحدات جديدة: {}": "Done ✅\\nNew units: {}", "تمام": "OK", "تمليك": "Ownership", "توين هاوس": "Twin house", "ثبت البرنامج كأيقونة على الموبايل أو الكمبيوتر": "Install the app as an icon on your phone or computer", "جاردن": "Garden", "جاردن/روف": "Garden/Roof", "جاري التأكد من الكود...": "Checking the code...", "جاري التواصل": "In contact", "جاري المزامنة...": "Syncing...", "جاري تجهيز الملف...": "Preparing the file...", "جاري رفع الملف...": "Uploading the file...", "جاري قراءة Sheet العملاء...": "Reading the clients Sheet...", "جاري قراءة Sheet...": "Reading the Sheet...", "جدول المعاينات بنظام AM / PM": "Viewings schedule in AM / PM", "جديد": "New", "جنوب البحر الأحمر: شواطئ بكر وغطس، مشاريع سياحية.": "Southern Red Sea: untouched beaches and diving, tourist projects.", "حدد التاريخ والوقت": "Choose the date and time", "حذف": "Delete", "حذف Community دي من البرنامج؟": "Remove this Community from the app?", "حذف العميل {}؟": "Delete client {}?", "حذف الـ Comment ده؟": "Delete this Comment?", "حذف الـ Script؟": "Delete the Script?", "حذف المشروع؟": "Delete the project?", "حذف المعاينة دي؟": "Delete this viewing?", "حذف الوحدة {}؟\\nالحذف نهائي.": "Delete unit {}?\\nThis can't be undone.", "حذف شركة {}؟\\nالحذف نهائي.": "Delete company {}?\\nThis can't be undone.", "حصل خطأ:": "An error occurred:", "حق انتفاع": "Usufruct (right of use)", "خليج سياحي جنوب الغردقة، شواطئ ومنتجعات عائلية.": "A tourist bay south of Hurghada — beaches and family resorts.", "خليج هادي جنوب الغردقة، منتجعات فاخرة.": "A quiet bay south of Hurghada — luxury resorts.", "دخول للنظام": "Log in", "دفعة سنوية إضافية (اختياري)": "Extra annual payment (optional)", "دليل المشاريع وScripts بالعربي والإنجليزي.": "Projects guide and Scripts in Arabic and English.", "دهب": "Dahab", "دوّر على الوحدة (رقم الوحدة أو المشروع)": "Search for the unit (unit number or project)", "رأس الحكمة": "Ras El Hekma", "رأس سدر": "Ras Sudr", "رابط Group": "Group link", "ربع سنوي": "Quarterly", "ردود جاهزة للمكالمات والاعتراضات — عربي و English": "Ready replies for calls and objections — Arabic & English", "ردود مقنعة": "Persuasive replies", "رسالة Launch / Offer": "Launch / Offer message", "رسالة واحدة باسم كل عميل — تبعتها لكل العملاء المناسبين واحد ورا التاني": "One message with each client's name — send it to all matching clients one after another", "رسالة واحدة توصل للكل عن طريق Communities، و Groups بالدفعات.": "One message reaches everyone through Communities, and Groups in batches.", "رقم Admin": "Admin number", "رقم Team Leader": "Team Leader number", "رقم الاستمارة": "Form number", "رقم التليفون": "Phone number", "رقم التليفون (هيدخل بيه)": "Phone number (used to log in)", "رقم التليفون *": "Phone number *", "رقم العميل": "Client number", "رقم الهاتف": "Phone number", "رقم الوحدة": "Unit number", "رقم الوحدة *": "Unit number *", "رقم صاحب الشركة": "Owner's number", "روف": "Roof", "ساحلي / مصايف": "Coastal / Summer", "سعر": "Price", "سعر المتر": "Price per m²", "سعر الوحدة الإجمالي": "Total unit price", "سعر متر": "Price per m²", "سعر متر الجاردن/الروف": "Garden/Roof price per m²", "سعر متر الوحدة": "Unit price per m²", "سعر متر حق الانتفاع": "Usufruct price per m²", "سكني": "Residential", "سنوات التقسيط": "Installment years", "سنوي": "Annual", "سنين": "Years", "سنين التقسيط": "Installment years", "سهل حشيش": "Sahl Hasheesh", "سوما باي": "Soma Bay", "سيبها فاضية لحساب كل الوحدات": "Leave empty to calculate all units", "سيدي عبد الرحمن": "Sidi Abdel Rahman", "شارات": "Tags", "شارات (افصل بفاصلة)": "Tags (separate with commas)", "شاليه": "Chalet", "شبه جزيرة فاخرة على البحر الأحمر، مارينا وجولف.": "A luxury peninsula on the Red Sea — marina and golf.", "شرم الشيخ": "Sharm El Sheikh", "شقة": "Apartment", "شقة، محل، عيادة...": "Apartment, shop, clinic...", "شكل أفقي": "Horizontal layout", "شكل الإعلان": "Ad layout", "شكل رأسي": "Vertical layout", "شهري": "Monthly", "صافي الشركة": "Company net", "صور حقيقية من البرنامج — اضغط على أي صورة تكبر": "Real screenshots from the app — tap any image to enlarge", "ضيف Community الأول من Owners ← 🚀 Launches": "Add a Community first from Owners ← 🚀 Launches", "ضيف لينكات النشر": "Add the posting links", "طبي": "Medical", "طريقة الاستخدام": "How to use", "طلب": "Request", "طلبات العملاء والبحث عن عقار + المتابعة والتذكير": "Client requests and property search + follow-up & reminders", "عدد Sales": "Number of Sales", "عدد الأقساط": "Number of installments", "عدد السنين": "Number of years", "عدد النتائج: {}": "Results: {}", "عدد الوحدات المباعة": "Units sold", "عرض ←": "View →", "عروس البحر المتوسط، سكن ومصيف طول السنة.": "The bride of the Mediterranean — living and summer all year.", "علامة 🔒 جنب اللينك ←": "The 🔒 icon next to the link ←", "عملاء": "Clients", "عمولات متوقعة": "Expected commissions", "عمولة": "Commission", "عميل": "Client", "عميل هيوصلهم الرسالة": "clients will receive the message", "عنوان الشركة": "Company address", "غرب القاهرة: أسعار متنوعة، جامعات ومناطق صناعية، طلب عالي على الإيجار.": "West Cairo: varied prices, universities and industrial zones, high rental demand.", "غرب القاهرة: هادية وراقية، قريبة من المحور ومول العرب، مناسبة للسكن العائلي.": "West Cairo: quiet and upscale, near the axis and Mall of Arabia, great for family living.", "غير مهتم": "Not interested", "فاضل": "Remaining", "فتح في Google Maps": "Open in Google Maps", "فتح 🔗": "Open 🔗", "فترة التقرير": "Report period", "فيلا": "Villa", "فيه تبويبات لسه محتاجة تحديد نوعها (اللي باللون الأحمر)": "Some tabs still need a type (the ones in red)", "قائمة ⋮ ←": "Menu ⋮ ←", "قربت تتأخر": "Almost overdue", "قلب القاهرة الجديدة: كمبوندات راقية، الجامعة الأمريكية، شارع التسعين، قريب من الدائري والعاصمة الإدارية. طلب عالي وإعادة بيع قوية.": "Heart of New Cairo: upscale compounds, the American University, 90th Street, near the Ring Road and the Capital. High demand and strong resale.", "قيمة صفقة معينة (اختياري)": "Specific deal value (optional)", "كاش / تقسيط": "Cash / Installments", "كاش ولا تقسيط": "Cash or installments", "كاش/تقسيط": "Cash/Installments", "كل Group في سطر: اسمه زي ما هو في WhatsApp، والرابط لو موجود (اختياري)": "One Group per line: its name as in WhatsApp, and the link if available (optional)", "كل Team Leaders في Brokers اتبعتلهم الدعوة (أو مفيش أرقام متسجلة)": "All Team Leaders in Brokers have been invited (or no numbers saved)", "كل الحالات": "All statuses", "كل الحالات ما عدا المقفولة": "All statuses except closed", "كل الشركات": "All companies", "كل الشركات في Owners اتبعتلهم الدعوة (أو مفيش أرقام متسجلة)": "All companies in Owners have been invited (or no numbers saved)", "كل العملاء": "All clients", "كل الـ Comments": "All Comments", "كل المتابعات": "All follow-ups", "كل المدن": "All cities", "كل المشاريع": "All projects", "كل حاجة بتتحفظ أونلاين لوحدها، ولو النت فصل البرنامج بيكمل عادي ويرفع أول ما يرجع.": "Everything is saved online automatically; if the internet drops, the app keeps working and uploads once it's back.", "كل عميل ليه Comments مفتوحة. اكتب «لم يرد» أو «كلمني بكره» والبرنامج يفكرك. وعداد بيوريك اتابعت كام عميل النهارده.": "Every client has open Comments. Write «no answer» or «call me tomorrow» and the app reminds you. A counter shows how many clients you followed up today.", "كل ما تكمّل البيانات، البرنامج يطابق ويساعدك أكتر": "The more data you complete, the better the app matches and helps", "كل معلومات المشاريع في مكان واحد — جاهزة تتبعت للعميل": "All project info in one place — ready to send to the client", "كود SLS فردي — مفيش فريق تتكلم معاه.": "Individual SLS code — no team to chat with.", "كود التفعيل غير صحيح": "Invalid activation code", "كود التفعيل غير صحيح أو متوقف": "Invalid or stopped activation code", "لسه": "Not yet", "لسه مفيش شركات.": "No companies yet.", "لسه مفيش عملاء.": "No clients yet.", "لسه مفيش وحدات في القسم ده.": "No units in this section yet.", "لقيت": "Found", "للأدمن بس": "admins only", "للتثبيت دلوقتي على أندرويد:": "To install now on Android:", "لو كتبت في Comment «مش مهتم» أو «البادجيت قليل» أو «هفكر»، البرنامج يجهزلك رد مقنع ووحدات بديلة.": "If you write «not interested», «budget is low» or «I'll think» in a Comment, the app prepares a persuasive reply and alternative units.", "لينك Group الإعلانات (Invite link)": "Announcements group link (Invite link)", "لينكات النشر (Groups / صفحات / Communities) — كل لينك في سطر، وممكن تكتب اسمه قبله": "Posting links (Groups / pages / Communities) — one link per line, you can write its name before it", "م²": "m²", "مؤكدة": "Confirmed", "ما يعادل شهرياً": "Monthly equivalent", "مباع": "Sold", "متأخرة": "Overdue", "متأخرين": "Overdue", "متأخرين +{} أيام": "Overdue +{} days", "متابعة شركات Brokers ومبيعاتها + التذكير + التقرير الذكي": "Follow up Broker companies and their sales + reminders + smart report", "متابعة مستحقة": "Follow-up due", "متاح": "Available", "متاح للبيع": "Available for sale", "متر": "m", "متشطب": "Finished", "متشطب بالفرش": "Finished & furnished", "مثلاً: BS15 أو 95": "e.g. BS15 or 95", "مثلاً: نزل عندنا مشروع جديد في التجمع بمقدم 5%...": "e.g. We have a new project in the Settlement with 5% down...", "محتاج إنترنت": "Internet needed", "محتاج إنترنت أول مرة بس عشان يتأكد من الكود": "Internet needed the first time only, to verify the code", "محتاج إنترنت أول مرة عشان يقرا ملفات Excel": "Internet needed the first time to read Excel files", "محتاج إنترنت لرفع الملفات": "Internet needed to upload files", "محجوز": "Reserved", "محسوب": "Calculated", "مدينة جبلية على البحر الأحمر جنب السخنة، جامعة ومنتجعات جديدة.": "A mountain city on the Red Sea next to Sokhna — a university and new resorts.", "مدينة ساحلية بشواطئ مشهورة (عجيبة، الغرام)، أسعار أقل من الساحل الشمالي.": "A coastal city with famous beaches (Agiba, El Gharam), cheaper than the North Coast.", "مدينة ساحلية تجارية، مصيف وتسوق.": "A commercial coastal city — summer and shopping.", "مدينة ساحلية متكاملة شغالة طول السنة، أبراج على البحر وخدمات كاملة.": "A complete coastal city active all year — seafront towers and full services.", "مدينة سياحية راقية جنب الغردقة، بحيرات وخدمات عالمية.": "An upscale tourist city near Hurghada — lagoons and world-class services.", "مدينة سياحية عالمية في سيناء، غطس وفنادق، إيجار سياحي قوي.": "A world-famous tourist city in Sinai — diving and hotels, strong holiday rental.", "مدينة متكاملة من طلعت مصطفى: خدمات كاملة، مساحات خضرا، أمان ونظام إدارة واحد. مناسبة للعائلات.": "A complete city by Talaat Moustafa: full services, green spaces, security and one management system. Great for families.", "مدينة مكتملة الخدمات في القاهرة الجديدة، إيجار وإعادة بيع نشطين.": "A fully serviced city in New Cairo, active rental and resale.", "مدينة هادية في سيناء، سياحة غطس وطبيعة.": "A quiet city in Sinai — diving and nature tourism.", "مدينتي": "Madinaty", "مرسى علم": "Marsa Alam", "مرسى مطروح": "Marsa Matrouh", "مساحة الجاردن / التراس م²": "Garden / Terrace area m²", "مساحة الجاردن/الروف": "Garden/Roof area", "مستني الأسعار تنزل": "Waiting for prices to drop", "مش قادر يوصل للسيرفر — اتأكد من النت": "Can't reach the server — check your internet", "مشاكل/عوائق": "Problems/Obstacles", "مصايف / ساحلي": "Summer / Coastal", "مصيف قريب في سيناء، أسعار مناسبة.": "A nearby getaway in Sinai, affordable prices.", "معاينة": "Viewing", "معلومات المشاريع جاهزة، وردود جاهزة للمكالمات والاعتراضات بالعربي و English.": "Project info ready, plus replies for calls and objections in Arabic and English.", "مفيش": "None", "مفيش اتصال بالسيرفر (النت أو السيرفر)": "No connection to the server (internet or server)", "مفيش بيانات تتحفظ لسه": "No data to save yet", "مفيش رسايل لسه": "No messages yet", "مفيش عملاء": "No clients", "مفيش عملاء بالفلتر ده": "No clients with this filter", "مفيش نتائج للبحث ده.": "No results for this search.", "مفيش نتائج.": "No results.", "مفيش وحدات": "No units", "مقدم": "Down payment", "مقر الحكومة الجديد والحي المالي والبرج الأيقوني. أسعار دخول أقل من التجمع وأنظمة سداد طويلة، ومستقبل استثماري قوي.": "The new government seat, the financial district and the Iconic Tower. Lower entry prices than the Settlement, long payment plans and a strong investment future.", "مكادي": "Makadi", "مكان المقابلة / Location": "Meeting place / Location", "ملاحظات": "Notes", "ملقتش عملاء في Sheet. اتأكد إن فيه عمود «اسم العميل» أو «رقم التليفون» — أو استخدم النموذج الجاهز.": "No clients found in the Sheet. Make sure there's a «Client name» or «Phone number» column — or use the ready template.", "ملقتش وحدات في Sheet ده. ابعت Sheet للدعم عشان نضيف شكله.": "No units found in this Sheet. Send the Sheet to support so we add its format.", "مليون": "million", "من الشيت": "From the Sheet", "منطقة مميزة في الساحل بشواطئ هادية ومشاريع فاخرة.": "A special area on the coast with calm beaches and luxury projects.", "مولد إعلانات احترافي لأي وحدة + حملات Broadcast. (دلوقتي تقدر تبعت أي وحدة من زرار 💬 إرسال على الكارت.)": "Professional ad generator for any unit + Broadcast campaigns. (For now you can send any unit with the 💬 Send button on its card.)", "ميعاد الاستلام": "Delivery date", "ميعاد المتابعة القادمة": "Next follow-up date", "نسبة Broker / الشريك %": "Broker / partner %", "نسبة Sales من العمولة %": "Sales share of commission %", "نسبة العمولة %": "Commission %", "نص الرسالة اللي هتتبعت لكل العملاء": "The message text that will be sent to all clients", "نصف سنوي": "Semi-annual", "نصيب Broker / الشريك": "Broker / partner share", "نصيب Sales": "Sales share", "نظام إدارة العقارات والعملاء والشركات": "Real estate, clients & companies management system", "نظام الأقساط": "Installment plan", "نظام السداد": "Payment plan", "نعم، احذف": "Yes, delete", "نوع الوحدة": "Unit type", "نوع الوحدة (شقة، محل، عيادة...)": "Unit type (apartment, shop, clinic...)", "هستشير الأسرة": "I'll consult my family", "هفكر": "I'll think about it", "هيتفتح WhatsApp برسالة الدعوة جاهزة، ابعتها وارجع اضغط «التالي».": "WhatsApp will open with the invitation ready — send it, come back and tap «Next».", "وانسخ اللينك.": "and copy the link.", "وبعدين اعمل Refresh. (كل متصفح ليه إذن لوحده)": "Then tap Refresh. (Each browser has its own permission)", "وحدات": "Units", "وحدة في": "units in", "يا فندم": "Sir/Madam", "— بيفتح شاشة الاتصال": "— opens the dialer", "• {} شركة عدّى عليها ميعاد التذكير دلوقتي.": "• {} companies are past their reminder date now.", "• {} شركة مفيش ليها مبيعات متسجلة — محتاجين نعرف السبب ونشوف حلول (تدريب، عروض، دعم Sales).": "• {} companies have no recorded sales — we need to know why and find solutions (training, offers, Sales support).", "• {} عميل محتاجين اتصال سريع قبل ما يبردوا — ابدأ بالأقدم.": "• {} clients need a quick call before they go cold — start with the oldest.", "• آخر متابعة: {}": "• Last follow-up: {}", "• أعلى مبيعات: {} ({} وحدة).": "• Top sales: {} ({} units).", "• أكبر مخزون متاح: {} ({} وحدة).": "• Largest available stock: {} ({} units).", "• أكتر شركة اتابعت: {} ({} متابعة).": "• Most followed-up company: {} ({} follow-ups).", "• أكتر طلب على {} — ركز على وحداته في الإعلانات.": "• Most requested: {} — focus on its units in ads.", "• إجمالي الشركات: {}": "• Total companies: {}", "• إجمالي العملاء: {}": "• Total clients: {}", "• إجمالي المتابعات: {}": "• Total follow-ups: {}", "• إجمالي الوحدات المباعة: {}": "• Total units sold: {}", "• اسم الشركة لازم يتكتب، والباقي اختياري.": "• Company name is required; the rest is optional.", "• الأولوية الشهر الجاي: {}{} — ما اتابعوش الشهر ده.": "• Next month's priority: {}{} — not followed up this month.", "• التذكير: كل {} يوم": "• Reminder: every {} days", "• الحالة: اختار من القايمة اللي بتنزل.": "• Status: choose from the dropdown list.", "• الرابط اختياري (من Group ← Invite via link).": "• The link is optional (from Group ← Invite via link).", "• الشركة متأخرة في المتابعة {} يوم عن الميعاد — يُفضل التواصل النهارده.": "• The company is {} days overdue for follow-up — contact them today.", "• العنوان: {}": "• Address: {}", "• المتابعة الجاية خلال {} يوم.": "• Next follow-up within {} days.", "• المشروع: {}": "• Project: {}", "• النوع: «Group» أو «Community» — Community بتتحط في مكانها لوحدها.": "• Type: «Group» or «Community» — Communities go to their own place automatically.", "• الوحدات المباعة: {}": "• Units sold: {}", "• الوحدات المتاحة تجاري: {}": "• Available commercial units: {}", "• الوحدات المتاحة سكني: {}": "• Available residential units: {}", "• الوحدات المتاحة: {} سكني — {} تجاري": "• Available units: {} residential — {} commercial", "• تقدر تزود أعمدة Comment براحتك (Comment 5، Comment 6 …) — البرنامج هيقراهم كلهم.": "• You can add more Comment columns (Comment 5, Comment 6 …) — the app reads them all.", "• تقدر تزود أعمدة Comment براحتك.": "• You can add more Comment columns.", "• رقم Admin: {}": "• Admin number: {}", "• رقم صاحب الشركة: {}": "• Owner's number: {}", "• شركات اتابعت: {}": "• Companies followed up: {}", "• شركات ما اتابعتش: {}": "• Companies not followed up: {}", "• صفقات تم البيع: {}": "• Closed deals: {}", "• عدد Sales: {}": "• Number of Sales: {}", "• عدد المتابعات الشهر ده: {}": "• Follow-ups this month: {}", "• عملاء اتابعوا: {} ({} متابعة)": "• Clients followed up: {} ({} follow-ups)", "• عملاء جدد في الفترة: {}": "• New clients in the period: {}", "• كل Group في صف: اسمه زي ما هو في WhatsApp.": "• One Group per row: its name as in WhatsApp.", "• كل شركة في صف لوحده.": "• One company per row.", "• كل عميل في صف لوحده.": "• One client per row.", "• لو الشركة موجودة قبل كده بنفس الاسم والمشروع، بياناتها بتتحدث من غير تكرار.": "• If the company already exists with the same name and project, its data is updated without duplicates.", "• لو رقم العميل موجود قبل كده، البرنامج هيحدّث بياناته ويضيف Comments الجديدة بس.": "• If the client's number already exists, the app updates their data and adds only the new Comments.", "• ما تغيريش أسماء الأعمدة اللي في أول صف.": "• Don't change the column names in the first row.", "• ما فيش ولا متابعة الشهر ده.": "• No follow-ups this month.", "• مبروك {} صفقة 🎉": "• Congrats on {} deal(s) 🎉", "• معدل المبيعات: {} وحدة لكل Sales.": "• Sales rate: {} units per Sales.", "• مفيش بيانات كفاية لملاحظات الشهر ده.": "• Not enough data for this month's notes.", "• مفيش حد لعدد الصفوف.": "• No limit on the number of rows.", "• مفيش مبيعات متسجلة — محتاجين نعرف السبب.": "• No recorded sales — we need to know why.", "• مواضيع اتكررت في المتابعات: {}.": "• Recurring topics in follow-ups: {}.", "• نسبة التغطية: اتابعت {} من {} شركة ({}%).": "• Coverage: followed up {} of {} companies ({}%).", "• نسبة المتابعة في الفترة: {}% من العملاء.": "• Follow-up rate in the period: {}% of clients.", "… و{} كمان": "… and {} more", "ℹ️ «تحويل»: الوحدة بنظام تحويل/نقل ملكية، اتأكد من الرسوم.": "ℹ️ «Transfer»: the unit is sold by ownership transfer — check the fees.", "→ رجوع": "← Back", "↔️ نقل الوحدة لقسم تاني": "↔️ Move the unit to another section", "≈ قريبة من طلبه ({})": "≈ Close to their request ({})", "⏱️ كل {} يوم": "⏱️ Every {} days", "⏳ قربت تتأخر": "⏳ Almost overdue", "☁️ أول ربط بالسحابة\\nعندك على الجهاز: {} وحدة، {} عميل، {} شركة.\\n\\nدي بيانات حقيقية ترفعها للسحابة؟": "☁️ First cloud connection\\nOn this device you have: {} units, {} clients, {} companies.\\n\\nIs this real data to upload to the cloud?", "☁️ ارفعها": "☁️ Upload it", "☁️ حالة المزامنة": "☁️ Sync status", "☰ الأقسام": "☰ Sections", "⚠️ {} شركة Brokers محتاجة متابعة": "⚠️ {} Broker companies need follow-up", "⚠️ {} شركة Owners محتاجة متابعة": "⚠️ {} Owner companies need follow-up", "⚠️ {} عميل بقالهم أكتر من {} أيام من غير متابعة": "⚠️ {} clients with no follow-up for more than {} days", "⚠️ +{} أيام من غير متابعة": "⚠️ +{} days without follow-up", "⚠️ «تعاقد فقط»: الوحدة للتعاقد مباشرة، اسأل عن الشروط.": "⚠️ «Contract only»: the unit is for direct contract — ask about the terms.", "⚠️ «ممنوع التقسيم»: لازم الدفع كاش أو بنظام محدد من المطور.": "⚠️ «No installments»: payment must be cash or a developer-specific plan.", "⚠️ المزامنة ما نجحتش": "⚠️ Sync failed", "⚠️ حدد النوع": "⚠️ Choose the type", "⚠️ شركات محتاجة متابعة:": "⚠️ Companies that need follow-up:", "⚠️ عملاء محتاجين متابعة (+{} أيام): {}": "⚠️ Clients needing follow-up (+{} days): {}", "⚠️ متأخرة في المتابعة": "⚠️ Overdue for follow-up", "⚠️ مساحة الحفظ على الجهاز امتلأت. احفظ نسخة Excel دلوقتي. (المشكلة دي هتتحل نهائياً في مرحلة السحابة)": "⚠️ Device storage is full. Save an Excel copy now.", "⚠️ ناقص: {}": "⚠️ Missing: {}", "⚡ {} وحدة مطابقة": "⚡ {} matching units", "⚡ المطابقة والمعاينات": "⚡ Matching & Viewings", "⚡ رسالة قصيرة": "⚡ Short message", "⚡ وحدات لـ": "⚡ Units for", "✅ إشعارات الموبايل شغالة على المتصفح ده": "✅ Mobile notifications are on for this browser", "✅ اتابعوا النهارده": "✅ Followed up today", "✅ اتزامن": "✅ Synced", "✅ اتضاف للفريق": "✅ Added to the team", "✅ اتنسخت — افتح Group «": "✅ Copied — open Group «", "✅ الإشعارات اشتغلت": "✅ Notifications enabled", "✅ الرسالة اتنسخت — الزقها في Announcements": "✅ Message copied — paste it in Announcements", "✅ الرسالة اتنسخت — الزقها في Group": "✅ Message copied — paste it in the Group", "✅ الرقم اتنسخ:": "✅ Number copied:", "✅ الشركات اللي اتابعت:": "✅ Companies followed up:", "✅ تمام — الدفعة اللي بعدها جاهزة": "✅ OK — the next batch is ready", "✅ حفظ الوحدات": "✅ Save units", "✅ خلصت الدعوات": "✅ Invitations done", "✅ خلصت الـ Broadcast": "✅ Broadcast done", "✅ خلصت النشر على كل اللينكات": "✅ Posted on all links", "✅ قفل البيعة": "✅ Close the deal", "✅ متابَعة": "✅ Followed up", "✅ مطابقة ({})": "✅ Match ({})", "✍️ التوقيع في الرسائل": "✍️ Signature in messages", "✏️ تعديل": "✏️ Edit", "✏️ تعديل Script": "✏️ Edit Script", "✏️ تعديل الشركة": "✏️ Edit company", "✏️ تعديل المشروع": "✏️ Edit project", "✏️ تعديل المعاينة": "✏️ Edit viewing", "✏️ تعديل الوحدة": "✏️ Edit unit", "✏️ تعديل بيانات العميل": "✏️ Edit client data", "✨ مزايا البرنامج": "✨ App features", "➕ إضافة": "➕ Add", "➕ إضافة Comment": "➕ Add Comment", "➕ إضافة متابعة": "➕ Add follow-up", "➕ إضافة وحدة": "➕ Add Unit", "➕ تفاصيل أكتر (اختياري)": "➕ More details (optional)", "➕ حط اسم العميل هنا": "➕ Insert client name here", "➕ شركة جديدة —": "➕ New company —", "➕ عميل جديد": "➕ New client", "⬅️ التفاصيل": "⬅️ Details", "🌿 جاردن / تراس / روف": "🌿 Garden / Terrace / Roof", "🌿 جاردن / تراس: {} م²": "🌿 Garden / Terrace: {} m²", "🏖️ المصايف والساحلي": "🏖️ Summer & Coastal", "🏗️ أكتر المشاريع المطلوبة:": "🏗️ Most requested projects:", "🏠 النوع: {} | المساحة: {} م²": "🏠 Type: {} | Area: {} m²", "🏠 الوحدات السكنية": "🏠 Residential Units", "🏠 الوحدة": "🏠 Unit", "🏢 الشركات": "🏢 Companies", "🏢 الشركات (Owners) — على رقم Admin": "🏢 Companies (Owners) — to the Admin number", "🏢 تقرير شركة: {}": "🏢 Company report: {}", "🏬 التجاري والإداري": "🏬 Commercial & Administrative", "👀 هتوصل للعميل كده:": "👀 The client will receive:", "👤 إعداد: {} — {}": "👤 Prepared by: {} — {}", "👤 بياناتي أنا": "👤 My data", "👥 Chat الفريق (عام)": "👥 Team Chat (general)", "👥 إدارة الفريق": "👥 Team Management", "👥 العملاء": "👥 Clients", "👥 الفريق كله": "👥 Whole team", "💡 «ابدأ الإرسال» بيفتح WhatsApp لكل عميل برسالة فيها اسمه، وتدوس إرسال وترجع للتالي. و«نسخ الأرقام» لو عايز تعمل Broadcast List من WhatsApp نفسه.": "💡 «Start sending» opens WhatsApp for each client with a message including their name; tap send and come back for the next. «Copy numbers» is for making a Broadcast List in WhatsApp itself.", "💡 رد مقترح ({}):": "💡 Suggested reply ({}):", "💡 عشان تشوف نفس البيانات على أي جهاز أو متصفح: ادخل بنفس": "💡 To see the same data on any device or browser: log in with the same", "💡 كل وحدة في عمود. لو عندك أكتر من مبنى، انسخ البلوك ده كله تحت بعض وغير اسم المبنى.": "💡 One unit per column. If you have more than one building, copy this whole block below and change the building name.", "💡 لو البرنامج ظاهر صغير زي شاشة الكمبيوتر: من قائمة المتصفح ⋮ شيل علامة ✓ من قدام": "💡 If the app looks tiny like a computer screen: in the browser menu ⋮ untick", "💡 ملاحظات ذكية (البرنامج كتبها من بياناتك):": "💡 Smart notes (written by the app from your data):", "💡 ملاحظات ذكية:": "💡 Smart notes:", "💬 WhatsApp سريع": "💬 Quick WhatsApp", "💬 إرسال": "💬 Send", "💬 ابعت نظام السداد للعميل": "💬 Send the payment plan to the client", "💬 ابعت وانتقل للتالي": "💬 Send and go to the next", "💬 ابعتله كود الدخول": "💬 Send them the login code", "💬 ابعته": "💬 Send it", "💬 ابعتها": "💬 Send it", "💬 تذكير": "💬 Reminder", "💬 رسالة WhatsApp للعميل": "💬 WhatsApp message to the client", "💬 فتح WhatsApp": "💬 Open WhatsApp", "💰 اعتراض: السعر غالي": "💰 Objection: the price is high", "💰 الأسعار تبدأ من {} ج.م": "💰 Prices start from {} EGP", "💰 السعر: {} ج.م": "💰 Price: {} EGP", "💰 العمولات": "💰 Commissions", "💳 المقدم {}% = {} ج.م{}.": "💳 Down payment {}% = {} EGP{}.", "💳 مقدم {}%{}": "💳 {}% down{}", "💻 على الكمبيوتر": "💻 On the computer", "💻 كمبيوتر (Chrome / Edge)": "💻 Computer (Chrome / Edge)", "💾 حفظ": "💾 Save", "📄 التقرير الذكي": "📄 Smart Report", "📄 التقرير الذكي —": "📄 Smart Report —", "📄 تقرير": "📄 Report", "📄 نموذج Sheet جاهز": "📄 Ready Sheet template", "📅 التقرير الشهري": "📅 Monthly Report", "📅 التقرير الشهري — {}": "📅 Monthly Report — {}", "📅 عندك {} معاينة النهارده": "📅 You have {} viewing(s) today", "📅 معاينة": "📅 Viewing", "📅 معاينة {} {}{}": "📅 Viewing {} {}{}", "📅 معاينة جديدة": "📅 New viewing", "📅 من {} إلى {}": "📅 From {} to {}", "📊 التقرير {} لمتابعة العملاء": "📊 {} clients follow-up report", "📊 التقرير الذكي": "📊 Smart Report", "📊 التقرير الذكي للعملاء": "📊 Smart clients report", "📊 التقرير الذكي —": "📊 Smart Report —", "📋 انسخ وافتح ⏭": "📋 Copy & open ⏭", "📋 تفاصيل وحاسبة": "📋 Details & Calculator", "📋 نسخ": "📋 Copy", "📋 نسخ الأرقام": "📋 Copy numbers", "📌 العملاء حسب الحالة:": "📌 Clients by status:", "📌 حالة المتابعة:": "📌 Follow-up status:", "📌 طريقة ملء Sheet Groups": "📌 How to fill the Groups Sheet", "📌 طريقة ملء Sheet الشركات": "📌 How to fill the Companies Sheet", "📌 طريقة ملء Sheet العملاء": "📌 How to fill the Clients Sheet", "📖 إزاي تستخدم البرنامج — 📱 على الموبايل": "📖 How to use the app — 📱 On mobile", "📖 شرح الوحدة:": "📖 Unit explained:", "📘 المشاريع و Scripts": "📘 Projects & Scripts", "📘 بوست Facebook / Instagram": "📘 Facebook / Instagram post", "📝 آخر المتابعات:": "📝 Latest follow-ups:", "📝 بياناتهم ناقصة": "📝 Missing data", "📝 سجل المتابعة ({})": "📝 Follow-up log ({})", "📝 متابعة": "📝 Follow-up", "📝 ملاحظاتك / التوصيات:": "📝 Your notes / recommendations:", "📝 ملاحظاتك:": "📝 Your notes:", "📞 أول مكالمة مع عميل جديد": "📞 First call with a new client", "📞 اتصال": "📞 Call", "📞 الاتصال السريع": "📞 Quick call", "📞 بدء المكالمة": "📞 Start the call", "📣 الإعلانات و Broadcast": "📣 Ads & Broadcast", "📤 سحب Excel": "📤 Import Excel", "📤 مراجعة Sheet قبل الحفظ": "📤 Review the Sheet before saving", "📨 ابدأ الإرسال": "📨 Start sending", "📨 دعوة لـ Community": "📨 Invite to Community", "📨 دعوة مين للـ Community؟": "📨 Invite whom to the Community?", "📲 الشروحات والتثبيت": "📲 Guides & Installation", "📲 تثبيت KEYORA CRM": "📲 Install KEYORA CRM", "📲 خطوات التثبيت": "📲 Installation steps", "📵 العميل ما بيردش": "📵 Client doesn't answer", "🔁 متابعة بعد المعاينة": "🔁 Follow-up after viewing", "🔄 حملة جديدة": "🔄 New campaign", "🔄 مزامنة الآن": "🔄 Sync now", "🔎 بحث باسم الشركة أو المشروع أو الرقم...": "🔎 Search by company name, project or number...", "🔎 بحث باسم العميل أو رقمه أو المشروع...": "🔎 Search by client name, number or project...", "🔑 الإيجار": "🔑 Rent", "🔔 {} تنبيه جديد: وحدات مناسبة لعملائك": "🔔 {} new alert(s): units matching your clients", "🔔 {} عميل عندهم وحدات جديدة مناسبة": "🔔 {} clients have new matching units", "🔔 التنبيهات": "🔔 Notifications", "🔔 عندك {} عميل لازم تتابعه النهارده": "🔔 You have {} client(s) to follow up today", "🔔 فعّل إشعارات الموبايل": "🔔 Enable mobile notifications", "🔔 متابعة مستحقة": "🔔 Follow-up due", "🔔 هفكرك تتابع العميل ده بكره": "🔔 I'll remind you to follow up with this client tomorrow", "🔕 الإشعارات مقفولة على المتصفح ده.": "🔕 Notifications are blocked on this browser.", "🔢 رقم الوحدة: {}{}{}": "🔢 Unit number: {}{}{}", "🖨️ طباعة / PDF": "🖨️ Print / PDF", "🗑️ دي تجربة، امسحها": "🗑️ It's a test, delete it", "🗓️ شهر: {}": "🗓️ Month: {}", "🗓️ من {} إلى {}": "🗓️ From {} to {}", "🗝️ الاستلام: {}": "🗝️ Delivery: {}", "🚀 ابعته Launch للـ Groups والـ Communities": "🚀 Send it as a Launch to Groups and Communities", "🚀 انشر على اللينكات ({})": "🚀 Post on the links ({})", "🚀 نشر الإعلان": "🚀 Publish the ad", "🛋️ بالفرش: {} ج.م": "🛋️ Furnished: {} EGP", "🤔 اعتراض: هفكر وأرد عليك": "🤔 Objection: I'll think and get back to you", "🤝 الشركات (Brokers) — على رقم Team Leader": "🤝 Companies (Brokers) — to the Team Leader number", "🧮 حاسبة السداد": "🧮 Payment calculator", "{} ج.م": "{} EGP", "🎨 «متشطب» يعني الوحدة جاهزة بالتشطيب (أرضيات، حمامات، مطبخ) ومحتاجة فرش بس.": "🎨 «Finished» means the unit is ready with finishing (floors, bathrooms, kitchen) and only needs furniture.", "🎨 التشطيب: {}": "🎨 Finishing: {}", "🌿 ليها جاردن/تراس{}{} — ميزة قوية للعائلات وبتزود قيمة الوحدة.": "🌿 It has a garden/terrace{}{} — a strong plus for families that raises the unit's value.", "📄 رقم الاستمارة {}: ده رقم تسجيل الوحدة عند المطور، بيتطلب وقت الحجز.": "📄 Form number {}: the unit's registration number with the developer, required at booking.", "🛋️ «بالفرش» يعني جاهزة للسكن أو الإيجار على طول — الفرق {} ج.م.": "🛋️ «Furnished» means ready to live in or rent right away — the difference is {} EGP.", "ملقتش شركات — اتأكد إن فيه عمود «اسم الشركة» أو استخدم النموذج الجاهز.": "No companies found — make sure there's a «Company Name» column, or use the ready template.", "هيتم تسجيل الخروج. بياناتك على الجهاز مش هتتمسح.": "You'll be logged out. Your data on this device won't be deleted.", "وحدات متكررة في نفس الـ Sheet (اتسجلت مرة واحدة): {}": "Duplicate units in the same Sheet (saved once): {}", "وحدات موجودة قبل كده واتغيرت أسعارها أو مساحتها: {}": "Existing units whose price or area changed: {}", "تسجيل الخروج من البرنامج؟": "Log out of the app?", "بياناتك هتفضل محفوظة ومش هتتمسح.": "Your data stays saved and won't be deleted.", "تم ✅": "Done ✅", "Groups جديدة: {}": "New Groups: {}", "Communities جديدة: {}": "New Communities: {}", "شركات جديدة: {}": "New companies: {}", "شركات اتحدثت: {}": "Updated companies: {}", "عملاء جدد: {}": "New clients: {}", "عملاء اتحدثت بياناتهم (نفس الرقم): {}": "Clients updated (same number): {}", "وحدات جديدة: {}": "New units: {}", "حذف الوحدة {}؟": "Delete unit {}?", "الحذف نهائي.": "This can't be undone.", "حذف شركة {}؟": "Delete company {}?", "☁️ أول ربط بالسحابة": "☁️ First cloud connection", "عندك على الجهاز: {} وحدة، {} عميل، {} شركة.": "On this device you have: {} units, {} clients, {} companies.", "دي بيانات حقيقية ترفعها للسحابة؟": "Is this real data to upload to the cloud?", "الوضع الليلي": "Dark mode", "الوضع الفاتح": "Light mode", "↩ بياناتي": "↩ My data", "👀 عرض شغل الفريق كله": "👀 Showing the whole team's work", "👀 عرض شغل {}": "👀 Showing {}'s work", "👀 شغل {}": "👀 {}'s work", "👀 شغله": "👀 Their work", "⛔ إيقاف الكود": "⛔ Stop code", "✅ تشغيل الكود": "✅ Activate code", "{} (أنا)": "{} (me)", "شغال": "Active", "متوقف": "Stopped", "{} مليون": "{} million", "آخر متابعة: {} (من {} يوم)": "Last follow-up: {} ({} days ago)", "آخر متابعة: لسه ما اتابعتش": "Last follow-up: not yet", "لسه ما اتابعتش": "Not followed up yet", "آخر خطأ: {}": "Last error: {}", "أو افتح Groups واحد واحد ⏭": "Or open Groups one by one ⏭", "أول متابعة (اختياري)": "First follow-up (optional)", "إجمالي قيمة الوحدات ({})": "Total units value ({})", "الإجمالي (بيتحسب لوحده)": "Total (auto-calculated)", "الإجمالي: {}": "Total: {}", "الدفعة: {}": "Batch: {}", "بيانات العميل والمتابعة": "Client data & follow-up", "جزء تمليك وجزء انتفاع": "Part ownership, part usufruct", "القسط الشهري": "Monthly installment", "القسط الربع سنوي": "Quarterly installment", "القسط النصف سنوي": "Semi-annual installment", "القسط السنوي": "Annual installment", "ربع سنوي installment": "Quarterly installment", "نصف سنوي installment": "Semi-annual installment", "سنوي installment": "Annual installment", "شهري installment": "Monthly installment", "روف + جاردن": "Roof + Garden", "سكني • حتى {}": "Residential • up to {}", "تجاري • حتى {}": "Commercial • up to {}", "ساحلي / مصايف • حتى {}": "Coastal • up to {}", "إيجار • حتى {}": "Rent • up to {}", "سكني / {}": "Residential / {}", "تجاري / {}": "Commercial / {}", "كاش": "Cash", "كل {} يوم": "Every {} days", "لسه ما اتبعتش": "Not sent yet", "لسه مفيش مشاريع. ضيف المشاريع اللي بتشتغل عليها عشان تبقى معلوماتها جاهزة.": "No projects yet. Add the projects you work on so their info is ready.", "متابَعة": "Followed up", "متشطب: {}": "Finished: {}", "بالفرش: {}": "Furnished: {}", "مفيش تنبيهات لسه.": "No notifications yet.", "وصف النوع": "Type description", "ونفس": "and the same", "١) اضغط «انسخ الرسالة» ← ٢) في WhatsApp اعمل Forward واختار Groups دي بالاسم ← ٣) ارجع اضغط «تم الإرسال»": "1) Tap «Copy message» ← 2) In WhatsApp, Forward and pick these Groups by name ← 3) Come back and tap «Sent»", "⏭ الدفعة الجاية ({}):": "⏭ Next batch ({}):", "⚠️ بقالك {} يوم ما تابعتش العميل ده": "⚠️ {} days without following up this client", "⚡ {} وحدة": "⚡ {} units", "⚡ المطابقة": "⚡ Matching", "✅ تم الإرسال": "✅ Sent", "➕ Comment كمان": "➕ Another Comment", "➕ شركة جديدة — {}": "➕ New company — {}", "🏗️ المشاريع": "🏗️ Projects", "🏠 الوحدات السكنية / التجاري / الإيجار / Resale": "🏠 Residential / Commercial / Rent / Resale units", "🏠 الوحدة {}": "🏠 Unit {}", "🏢 Owners و Brokers": "🏢 Owners & Brokers", "👀 هتوصل للعميل كده: {}": "👀 The client will receive: {}", "💡 ردود مقنعة": "💡 Persuasive replies", "💡 فيه رد مقترح جاهز — افتح العميل": "💡 A suggested reply is ready — open the client", "💬 ابعتله الكود": "💬 Send them the code", "📅 المعاينات AM/PM": "📅 Viewings AM/PM", "📋 انسخ الرسالة": "📋 Copy message", "📐 {} م²": "📐 {} m²", "{} م²": "{} m²", "📣 ابعت": "📣 Send", "📣 الإعلانات": "📣 Ads", "📨 دعوة": "📨 Invite", "📨 دعوة ⁦Team Leaders⁩ للـ ⁦Community⁩": "📨 Invite Team Leaders to the Community", "📨 دعوة ⁦الشركات⁩ للـ ⁦Community⁩": "📨 Invite companies to the Community", "🔔 ميعاد المتابعة {}": "🔔 Follow-up date {}", "🗺️ الخريطة ودليل المنطقة": "🗺️ Map & area guide", "🗺️ الخريطة ودليل {}": "🗺️ Map & guide: {}", "🟡 فيه مشكلة في الاتصال": "🟡 Connection problem", "🟢 Online — متزامن": "🟢 Online — synced", "🟡 Offline": "🟡 Offline", "{}% مقدم": "{}% down", "حق انتفاع (من غير سعر)": "Usufruct (no price)", "حق انتفاع بسعر للمتر": "Usufruct with price per m²", "مثلاً: لم يرد — البرنامج هيفكرك بكره": "e.g. no answer — the app will remind you tomorrow", "جروب التجمع https://chat.whatsapp.com/...\nhttps://facebook.com/groups/...": "Settlement group https://chat.whatsapp.com/...\nhttps://facebook.com/groups/..."};
+const TR_EX=new Map(),TR_RX=[],HAS_AR=/[\u0600-\u06FF]/,TR_SKIP='script,style,textarea,.cmt,[data-nt]';
+if(LANG==='en'){
+  document.documentElement.lang='en';document.documentElement.dir='ltr';
+  for(const [k,v] of Object.entries(I18N)){const K=k.replace(/\\n/g,'\n'),V=v.replace(/\\n/g,'\n');
+    if(K.includes('{}')){const p=K.split('{}').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));TR_RX.push([new RegExp('^'+p.join('([\\s\\S]*?)')+'$'),V,K.replace(/\{\}/g,'').length])}else TR_EX.set(K.trim(),V)}
+  TR_RX.sort((a,b)=>b[2]-a[2]);
+}
+function trCap(c){if(!HAS_AR.test(c))return c;const w=trS(c);if(w!==null)return w;if(c.includes('، '))return c.split('، ').map(x=>trS(x)??x).join(', ');return c}
+function trS(t){const k=t.trim();if(!k||!HAS_AR.test(k))return null;let v=TR_EX.get(k);
+  if(v===undefined){for(const [rx,e] of TR_RX){const m=k.match(rx);if(m){let i=1;v=e.replace(/\{\}/g,()=>trCap(m[i++]??''));break}}}
+  return v===undefined?null:t.replace(k,v)}
+function trText(n){const p=n.parentElement;if(!p||p.closest(TR_SKIP))return;const r=trS(n.nodeValue);if(r!==null&&r!==n.nodeValue)n.nodeValue=r}
+function trEl(el){if(el.tagName!=='TEXTAREA'&&el.closest(TR_SKIP))return;
+  if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.textContent);
+  for(const a of ['placeholder','title']){const v=el.getAttribute(a);if(v){const r=trS(v);if(r!==null)el.setAttribute(a,r)}}}
+function trTree(root){if(LANG!=='en'||!root)return;
+  if(root.nodeType===3)return trText(root);if(root.nodeType!==1)return;
+  trEl(root);root.querySelectorAll('*').forEach(trEl);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode())L.push(n);L.forEach(trText)}
+if(LANG==='en'){
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trText(m.target);else m.addedNodes.forEach(trTree)}})
+    .observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  document.addEventListener('DOMContentLoaded',()=>trTree(document.body));
+}
+document.addEventListener('DOMContentLoaded',()=>{const b=$('langBtn');if(b&&LANG==='en')b.textContent='🌐 عربي'});
+function toggleLang(){try{localStorage.setItem('keyora_lang',LANG==='en'?'ar':'en')}catch(e){}location.reload()}
 /* ---------- رسائل التأكيد بشكل البرنامج ---------- */
 /* ---------- الوضع الليلي ---------- */
 const THEME_KEY='keyora_theme';
@@ -426,9 +458,9 @@ function loadDB(){
 }
 function saveDB(){
   try{localStorage.setItem(dbKey(),JSON.stringify(db));schedulePush()}
-  catch(e){kAlert('⚠️ مساحة الحفظ على الجهاز امتلأت. احفظي نسخة Excel دلوقتي. (المشكلة دي هتتحل نهائياً في مرحلة السحابة)')}
+  catch(e){kAlert('⚠️ مساحة الحفظ على الجهاز امتلأت. احفظ نسخة Excel دلوقتي. (المشكلة دي هتتحل نهائياً في مرحلة السحابة)')}
 }
-const units = cat => db.units.filter(u=>u.cat===cat);
+const units = cat => U().filter(u=>u.cat===cat);
 
 /* ---------- app start ---------- */
 function startApp(){
@@ -457,7 +489,8 @@ function openDrawer(){renderNav();$('ovl').classList.remove('hidden');$('drawer'
 function closeDrawer(){$('drawer').classList.remove('open');$('ovl').classList.add('hidden')}
 
 let navStack=[];
-function go(id,push=true){
+function go(id,push=true,keepTeam){
+  if(!keepTeam&&!String(id).startsWith('cl:'))teamFilter='';
   if(push&&id!==current){navStack.push(current);try{history.pushState({k:navStack.length},'')}catch(e){}}
   current=id;shown=50;render();window.scrollTo({top:0});
 }
@@ -465,6 +498,7 @@ function goBack(){if(navStack.length)history.back();else{current='res';render()}
 window.addEventListener('popstate',()=>{
   if($('modalRoot').innerHTML){closeModal();try{history.pushState({k:1},'')}catch(e){}return}
   if($('drawer').classList.contains('open')){closeDrawer();try{history.pushState({k:1},'')}catch(e){}return}
+  if(!String(current).startsWith('cl:'))teamFilter='';
   current=navStack.pop()||'res';shown=50;render();window.scrollTo({top:0});
 });
 function render(){closeKsel();
@@ -502,21 +536,21 @@ function unitPrice(u){
   return u.priceFurnished||0;
 }
 function renderKPIs(){
-  const forSale=db.units.filter(u=>(u.cat==='res'||u.cat==='com')&&u.status!=='مباع');
+  const forSale=U().filter(u=>(u.cat==='res'||u.cat==='com')&&u.status!=='مباع');
   $('k_sale').textContent=forSale.length.toLocaleString('en-US');
   $('k_resale').textContent=units('resale').length;
-  $('k_req').textContent=db.reqs.length;
+  $('k_req').textContent=R().length;
   const pct=db.settings.commPct||0;
-  const total=db.units.filter(u=>u.cat!=='rent'&&u.status!=='مباع').reduce((s,u)=>s+unitPrice(u),0);
+  const total=U().filter(u=>u.cat!=='rent'&&u.status!=='مباع').reduce((s,u)=>s+unitPrice(u),0);
   const cv=total*pct/100;$('k_comm').textContent=cv>=1e6?(cv/1e6).toFixed(1)+' مليون':fmt(cv);
 }
-function dueReqs(){const t=today();return db.reqs.filter(r=>r.nextFollow&&r.nextFollow<=t&&!['تم البيع','غير مهتم'].includes(r.status))}
+function dueReqs(){const t=today();return R().filter(r=>r.nextFollow&&r.nextFollow<=t&&!['تم البيع','غير مهتم'].includes(r.status))}
 function goReq(f){go('req');setTimeout(()=>{if($('r_st')){$('r_st').value=f;drawReqs()}},50)}
 function goCo(t){coTab[t]='list';go(t);setTimeout(()=>{if($('co_f')){$('co_f').value='late';drawCos(t)}},50)}
 function renderAlerts(){
-  const due=dueReqs(),late=db.reqs.filter(isLate).length;
+  const due=dueReqs(),late=R().filter(isLate).length;
   const lo=coList('owners').filter(c=>coState(c)==='late').length,lb=coList('brokers').filter(c=>coState(c)==='late').length;
-  const vt=(db.viewings||[]).filter(v=>v.date===today()&&v.status==='مؤكدة').length;
+  const vt=(db.viewings||[]).filter(vis).filter(v=>v.date===today()&&v.status==='مؤكدة').length;
   const nu=notifs().filter(x=>!x.read).length;
   $('alerts').innerHTML=(nu?`<div class="alert amber" onclick="go('notifs')"><span>🔔 ${nu} تنبيه جديد: وحدات مناسبة لعملائك</span><span>عرض ←</span></div>`:'')+(vt?`<div class="alert amber" onclick="matchTab='view';viewTab='today';go('match')"><span>📅 عندك ${vt} معاينة النهارده</span><span>عرض ←</span></div>`:'')+(lo?`<div class="alert red" onclick="goCo('owners')"><span>⚠️ ${lo} شركة Owners محتاجة متابعة</span><span>عرض ←</span></div>`:'')+(lb?`<div class="alert red" onclick="goCo('brokers')"><span>⚠️ ${lb} شركة Brokers محتاجة متابعة</span><span>عرض ←</span></div>`:'')+(late?`<div class="alert red" onclick="goReq('late')"><span>⚠️ ${late} عميل بقالهم أكتر من ${LATE_DAYS} أيام من غير متابعة</span><span>عرض ←</span></div>`:'')+
     (due.length?`<div class="alert amber" onclick="goReq('due')"><span>🔔 عندك ${due.length} عميل لازم تتابعه النهارده</span><span>عرض ←</span></div>`:'');
@@ -551,7 +585,6 @@ function unitsView(cat){
 function filteredUnits(){
   const q=norm($('u_q')?.value||''), pj=$('u_pj')?.value||'', st=$('u_st')?.value||'', ct=$('u_city')?.value||'';
   return units(current).filter(u=>{
-    if(teamFilter&&ownerOf(u)!==teamFilter)return false;
     if(pj&&u.project!==pj)return false;
     if(ct&&cityOf(u)!==ct)return false;
     if(st&&(u.status||'متاح')!==st)return false;
@@ -561,7 +594,7 @@ function filteredUnits(){
 }
 function drawUnits(){
   const list=filteredUnits(), box=$('u_list');
-  if(!units(current).length){box.innerHTML=`<div class="empty">لسه مفيش وحدات في القسم ده.<br>اسحبي Sheet Excel أو أضيفي وحدة يدوي.</div>`;return}
+  if(!units(current).length){box.innerHTML=`<div class="empty">لسه مفيش وحدات في القسم ده.<br>اسحب Sheet Excel أو أضف وحدة يدوي.</div>`;return}
   if(!list.length){box.innerHTML=`<div class="empty">مفيش نتائج للبحث ده.</div>`;return}
   const mct=$('u_city')?.value||'',mpj=$('u_pj')?.value||'',mq=[mpj,mct].filter(Boolean).join(' ');
   box.innerHTML=`${mq?`<button class="btn o" style="width:100%;margin-bottom:10px" onclick="showMap(${esc(JSON.stringify(mq+' مصر'))},${esc(JSON.stringify(mct))})">🗺️ الخريطة ودليل ${esc(mpj||mct)}</button>`:''}<div class="pj" style="color:var(--muted);font-size:13px;margin-bottom:8px">عدد النتائج: ${list.length.toLocaleString('en-US')}</div>
@@ -633,7 +666,7 @@ function unitForm(id,cat){
         ${inp('totalPrice')}${inp('finishing')}
         ${inp('delivery')}${inp('unitType','وصف النوع')}
         ${inp('view','الفيو / تفاصيل','full')}
-        <div class="fld full"><label>شارات (افصلي بفاصلة)</label><input id="f_tags" value="${esc((u.tags||[]).join('، '))}"></div>
+        <div class="fld full"><label>شارات (افصل بفاصلة)</label><input id="f_tags" value="${esc((u.tags||[]).join('، '))}"></div>
       </div>
     </details>
     <div class="fld"><label>ملاحظات</label><textarea id="f_notes" rows="2">${esc(u.notes||'')}</textarea></div>`,
@@ -755,10 +788,10 @@ async function onExcelPicked(e){
   toast('جاري قراءة Sheet...');
   try{await loadXLSX()}catch(_){kAlert('محتاج إنترنت أول مرة عشان يقرا ملفات Excel');return}
   const buf=await file.arrayBuffer();
-  let wb;try{wb=XLSX.read(buf,{type:'array'})}catch(_){kAlert('الملف ده مش مقروء. اتأكدي إنه Excel أو CSV');return}
+  let wb;try{wb=XLSX.read(buf,{type:'array'})}catch(_){kAlert('الملف ده مش مقروء. اتأكد إنه Excel أو CSV');return}
   const sheets=wb.SheetNames.map(n=>parseSheet(n,XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null,blankrows:true})));
   pendingImport={file:file.name,sheets:sheets.filter(s=>s.units.length)};
-  if(!pendingImport.sheets.length){kAlert('ملقتش وحدات في Sheet ده. ابعتي Sheet للدعم عشان نضيف شكله.');return}
+  if(!pendingImport.sheets.length){kAlert('ملقتش وحدات في Sheet ده. ابعت Sheet للدعم عشان نضيف شكله.');return}
   reviewImport();
 }
 
@@ -907,11 +940,11 @@ function suggestType(s){
   if(/سكني|كمبوند|شقه|شقق|فيلا|تاون|توين|دوبلكس|شاليه|ستوديو|residential/.test(t))return 'res|سكني';
   return '';
 }
-const TYPE_OPTS=[['','⚠️ حددي النوع'],['res|سكني','سكني'],['com|تجاري','تجاري / مولات'],['com|إداري','إداري'],['com|طبي','طبي'],['rent|سكني','إيجار سكني'],['rent|تجاري','إيجار تجاري / إداري'],['coast|شاليه','مصايف / ساحلي'],['resale|Resale','Resale'],['resale|Launch','Launch'],['skip','تجاهل التبويب ده']];
+const TYPE_OPTS=[['','⚠️ حدد النوع'],['res|سكني','سكني'],['com|تجاري','تجاري / مولات'],['com|إداري','إداري'],['com|طبي','طبي'],['rent|سكني','إيجار سكني'],['rent|تجاري','إيجار تجاري / إداري'],['coast|شاليه','مصايف / ساحلي'],['resale|Resale','Resale'],['resale|Launch','Launch'],['skip','تجاهل التبويب ده']];
 function reviewImport(){
   const p=pendingImport,total=p.sheets.reduce((s,x)=>s+x.units.length,0);
   openModal('📤 مراجعة Sheet قبل الحفظ',`
-    <p style="color:var(--muted);margin-bottom:10px;line-height:1.7">الملف: <b>${esc(p.file)}</b><br>لقيت <b>${total.toLocaleString('en-US')}</b> وحدة في <b>${p.sheets.length}</b> تبويب. راجعي نوع كل تبويب — البرنامج هيفتكر اختيارك المرة الجاية.</p>
+    <p style="color:var(--muted);margin-bottom:10px;line-height:1.7">الملف: <b>${esc(p.file)}</b><br>لقيت <b>${total.toLocaleString('en-US')}</b> وحدة في <b>${p.sheets.length}</b> تبويب. راجع نوع كل تبويب — البرنامج هيفتكر اختيارك المرة الجاية.</p>
     <button class="btn o s" style="width:100%;margin-bottom:10px" onclick="setAllTypes()">تطبيق نوع واحد على كل التبويبات اللي مش محددة</button>
     ${p.sheets.map((s,i)=>{const sg=suggestType(s);s.type=sg;return `<div class="shrow ${sg?'':'need'}" id="shr${i}">
       <div class="nm">${esc(s.name)}</div>
@@ -922,13 +955,13 @@ function reviewImport(){
     `<button class="btn o" onclick="closeModal();pendingImport=null">إلغاء</button><button class="btn g" onclick="commitImport()">✅ حفظ الوحدات</button>`);
 }
 function setAllTypes(){
-  const P=$('kdlg')||null;kDialog('اختاري النوع لكل الـ Sheets اللي لسه من غير نوع',[...TYPE_OPTS.slice(1).map((o,i)=>[o[1],'o',i+1]),['إلغاء','o',0]]).then(a=>{const o=TYPE_OPTS[+a];if(!o||!a)return;
+  const P=$('kdlg')||null;kDialog('اختار النوع لكل الـ Sheets اللي لسه من غير نوع',[...TYPE_OPTS.slice(1).map((o,i)=>[o[1],'o',i+1]),['إلغاء','o',0]]).then(a=>{const o=TYPE_OPTS[+a];if(!o||!a)return;
   pendingImport.sheets.forEach((s,i)=>{if(!s.type){s.type=o[0];const el=$('shr'+i);el.querySelector('select').value=o[0];el.classList.remove('need')}});})
 }
 function commitImport(){
   const p=pendingImport;
-  if(p.sheets.some(s=>!s.type)){toast('فيه تبويبات لسه محتاجة تحددي نوعها (اللي باللون الأحمر)');return}
-  const idx=new Map(db.units.map(u=>[u.key,u]));
+  if(p.sheets.some(s=>!s.type)){toast('فيه تبويبات لسه محتاجة تحديد نوعها (اللي باللون الأحمر)');return}
+  const idx=new Map(U().map(u=>[u.key,u]));
   let added=0,updated=0,dups=0;const newIds=[],madeNow=new Set();const PF=['priceFinished','priceFurnished','totalPrice','ppm','area'];
   p.sheets.forEach(s=>{
     db.sheetTypes[s.name]=s.type;
@@ -959,12 +992,12 @@ function isLate(r){return !CLOSED_REQ.includes(r.status)&&daysSince(lastContact(
 function isToday(t){return t&&new Date(t).toDateString()===new Date().toDateString()}
 function followStats(){
   let clientsToday=0,commentsToday=0;
-  db.reqs.forEach(r=>{const n=(r.comments||[]).filter(c=>isToday(c.at)&&c.by!=='من الشيت').length;if(n){clientsToday++;commentsToday+=n}});
-  return {clientsToday,commentsToday,late:db.reqs.filter(isLate).length,due:dueReqs().length};
+  R().forEach(r=>{const n=(r.comments||[]).filter(c=>isToday(c.at)&&c.by!=='من الشيت').length;if(n){clientsToday++;commentsToday+=n}});
+  return {clientsToday,commentsToday,late:R().filter(isLate).length,due:dueReqs().length};
 }
 function reqView(){
   const st=followStats();
-  const statuses=[...new Set([...REQ_STATUS,...db.reqs.map(r=>r.status).filter(Boolean)])];
+  const statuses=[...new Set([...REQ_STATUS,...R().map(r=>r.status).filter(Boolean)])];
   return `<section class="sec">
     <h2>👥 العملاء</h2>
     <div class="sub">طلبات العملاء والبحث عن عقار + المتابعة والتذكير</div>
@@ -994,8 +1027,7 @@ function reqView(){
 }
 function drawReqs(){
   const q=norm($('r_q')?.value||''),qd=($('r_q')?.value||'').replace(/\D/g,''),st=$('r_st')?.value||'',t=today();
-  let list=db.reqs.filter(r=>{
-    if(teamFilter&&ownerOf(r)!==teamFilter)return false;
+  let list=R().filter(r=>{
     if(st==='due'){if(!(r.nextFollow&&r.nextFollow<=t&&!CLOSED_REQ.includes(r.status)))return false}
     else if(st==='late'){if(!isLate(r))return false}
     else if(st==='missing'){if(!reqMissing(r).length)return false}
@@ -1005,7 +1037,7 @@ function drawReqs(){
     return true;
   });
   if(st==='late')list.sort((a,b)=>lastContact(a)-lastContact(b));
-  if(!db.reqs.length){$('r_list').innerHTML=`<div class="empty">لسه مفيش عملاء.<br>اسحبي Sheet Excel أو اضغطي «+ إضافة عميل».</div>`;return}
+  if(!R().length){$('r_list').innerHTML=`<div class="empty">لسه مفيش عملاء.<br>اسحب Sheet Excel أو اضغط «+ إضافة عميل».</div>`;return}
   if(!list.length){$('r_list').innerHTML=`<div class="empty">مفيش نتائج.</div>`;return}
   $('r_list').innerHTML=`<div class="pj" style="color:var(--muted);font-size:13px;margin-bottom:8px">عدد النتائج: ${list.length.toLocaleString('en-US')}</div><div class="cards">${list.slice(0,shown).map(reqCard).join('')}</div>
   ${list.length>shown?`<button class="btn o more" onclick="shown+=50;drawReqs()">عرض المزيد (${(list.length-shown).toLocaleString('en-US')} متبقي)</button>`:''}`;
@@ -1014,10 +1046,10 @@ function reqCard(r){
   const t=today(),due=r.nextFollow&&r.nextFollow<=t&&!CLOSED_REQ.includes(r.status),late=isLate(r);
   const last=(r.comments||[])[0];const m=matchesFor(r).length;const d=daysSince(lastContact(r));
   return `<div class="ucard" style="${late?'border-color:var(--red)':due?'border-color:var(--gold);background:#FFFBF2':''}">
-    <div class="tap" onclick="go('cl:${r.id}')"><div class="t"><div><div class="no" style="direction:rtl">${esc(r.name)}</div><div class="pj" dir="ltr" style="text-align:right">${esc(r.phone||'')}</div></div><span class="bd ${r.status==='تم البيع'?'g':r.status==='غير مهتم'?'red':'gold'}">${esc(r.status||'جديد')}</span></div>
+    <div class="tap" onclick="go('cl:${r.id}')"><div class="t"><div><div class="no" style="direction:rtl">${esc(r.name)}</div><div class="pj" dir="ltr" style="text-align:start">${esc(r.phone||'')}</div></div><span class="bd ${r.status==='تم البيع'?'g':r.status==='غير مهتم'?'red':'gold'}">${esc(r.status||'جديد')}</span></div>
     <div class="badges"><span class="bd g">${CAT_NAMES[r.cat]||''}</span>${r.unitType?`<span class="bd">${esc(r.unitType)}</span>`:''}${r.project?`<span class="bd">🏗️ ${esc(r.project)}</span>`:''}${r.location?`<span class="bd">📍 ${esc(r.location)}</span>`:''}${r.budget?`<span class="bd blue">💰 ${fmt(r.budget)}</span>`:''}${r.area?`<span class="bd">📐 ${r.area} م²</span>`:''}${r.date?`<span class="bd">📅 ${esc(r.date)}</span>`:''}</div>
-    ${reqMissing(r).length?`<div class="pj" style="color:var(--gold2)">⚠️ ناقص: ${reqMissing(r).join('، ')}</div>`:''}${objectionFor(r)?`<div class="pj" style="color:var(--g);font-weight:600">💡 فيه رد مقترح جاهز — افتحي العميل</div>`:''}
-    ${late?`<div class="bd red" style="border-radius:10px;padding:6px 10px">⚠️ بقالك ${d} يوم ما تابعتيش العميل ده</div>`:due?`<div class="bd gold" style="border-radius:10px;padding:6px 10px">🔔 ميعاد المتابعة ${r.nextFollow}</div>`:r.nextFollow?`<div class="pj">📅 المتابعة القادمة: ${r.nextFollow}</div>`:''}
+    ${reqMissing(r).length?`<div class="pj" style="color:var(--gold2)">⚠️ ناقص: ${reqMissing(r).join('، ')}</div>`:''}${objectionFor(r)?`<div class="pj" style="color:var(--g);font-weight:600">💡 فيه رد مقترح جاهز — افتح العميل</div>`:''}
+    ${late?`<div class="bd red" style="border-radius:10px;padding:6px 10px">⚠️ بقالك ${d} يوم ما تابعتش العميل ده</div>`:due?`<div class="bd gold" style="border-radius:10px;padding:6px 10px">🔔 ميعاد المتابعة ${r.nextFollow}</div>`:r.nextFollow?`<div class="pj">📅 المتابعة القادمة: ${r.nextFollow}</div>`:''}
     ${last?`<div class="cmt"><small>${fmtDT(last.at)} — ${esc(last.by||'')}</small>${esc(last.text)}</div>`:''}
     </div>
     <div class="acts">
@@ -1060,7 +1092,7 @@ async function saveReq(id){
   r.date=$('q_date').value;r.status=$('q_status').value;r.area=num($('q_area').value);r.project=$('q_proj').value.trim();
   r.location=$('q_loc').value.trim();r.budget=num($('q_budget').value);r.unitType=$('q_type').value.trim();r.cat=$('q_cat').value;r.nextFollow=$('q_next').value;r.sub=$('q_sub').value;r.payMode=$('q_pay').value;r.downAvail=num($('q_down').value);
   if(!id){
-    if(db.reqs.some(x=>samePhone(x.phone,r.phone))&&!await kAsk('الرقم ده متسجل قبل كده لعميل تاني. تضيفيه برضه؟'))return;
+    if(db.reqs.some(x=>samePhone(x.phone,r.phone))&&!await kAsk('الرقم ده متسجل قبل كده لعميل تاني. تضيفه برضه؟'))return;
     db.reqs.unshift(r);[...document.querySelectorAll('.q_cm')].map(t=>t.value.trim()).filter(Boolean).reverse().forEach(c=>addComment(r,c));
   }
   saveDB();closeModal();render();toast('تم الحفظ ✅');
@@ -1069,12 +1101,12 @@ async function saveReq(id){
 function samePhone(a,b){a=String(a||'').replace(/\D/g,'').slice(-10);b=String(b||'').replace(/\D/g,'').slice(-10);return a.length>=8&&a===b}
 function addComment(r,text){
   r.comments=r.comments||[];r.comments.unshift({text,at:Date.now(),by:session.name});
-  if(NO_ANSWER_RX.test(norm(text))){r.nextFollow=addDays(today(),1);toast('🔔 هفكرك تتابعي العميل ده بكره')}
+  if(NO_ANSWER_RX.test(norm(text))){r.nextFollow=addDays(today(),1);toast('🔔 هفكرك تتابع العميل ده بكره')}
 }
 function reqComments(id){
   const r=getReq(id);
   openModal('📝 متابعة '+esc(r.name),`
-    <div class="fld"><textarea id="c_new" rows="3" placeholder="اكتبي اللي حصل… (لو كتبتي «لم يرد» أو «كلمني بكره» البرنامج هيعمل تذكير لوحده)"></textarea></div>
+    <div class="fld"><textarea id="c_new" rows="3" placeholder="اكتب اللي حصل… (لو كتبت «لم يرد» أو «كلمني بكره» البرنامج هيعمل تذكير لوحده)"></textarea></div>
     <div class="fld"><label>ميعاد المتابعة القادمة</label><input id="c_next" type="date" value="${esc(r.nextFollow||'')}"></div>
     <div>${(r.comments||[]).map((c,i)=>cmtHtml('req',id,c,i)).join('')||'<p style="color:var(--muted)">لسه مفيش تعليقات.</p>'}</div>`,
     `<button class="btn o" onclick="closeModal()">إغلاق</button><button class="btn g" onclick="saveComment('${id}')">➕ إضافة</button>`);
@@ -1129,7 +1161,7 @@ async function onClientsPicked(e){
       if(c.name||c.phone)found.push(c);
     }
   });
-  if(!found.length){kAlert('ملقتش عملاء في Sheet. اتأكدي إن فيه عمود «اسم العميل» أو «رقم التليفون» — أو استخدمي النموذج الجاهز.');return}
+  if(!found.length){kAlert('ملقتش عملاء في Sheet. اتأكد إن فيه عمود «اسم العميل» أو «رقم التليفون» — أو استخدم النموذج الجاهز.');return}
   let added=0,merged=0;
   found.forEach(c=>{
     const ex=c.phone&&db.reqs.find(x=>samePhone(x.phone,c.phone));
@@ -1155,7 +1187,7 @@ async function onClientsPicked(e){
 function clientsReport(){
   openModal('📊 التقرير الذكي للعملاء',`
     <div class="fld"><label>فترة التقرير</label><select id="rp_period" onchange="buildReport()"><option value="1">النهارده</option><option value="7" selected>آخر أسبوع</option><option value="30">آخر شهر</option></select></div>
-    <div class="fld"><label>التقرير (تقدري تعدلي فيه براحتك قبل الإرسال)</label><textarea id="rp_text" rows="16" style="line-height:1.8"></textarea></div>`,
+    <div class="fld"><label>التقرير (تقدر تعدل فيه براحتك قبل الإرسال)</label><textarea id="rp_text" rows="16" style="line-height:1.8"></textarea></div>`,
     `<button class="btn o" onclick="copyReport()">📋 نسخ</button><button class="btn g3" onclick="openWa('',$('rp_text').value)">💬 WhatsApp</button><button class="btn g" onclick="printReport()">🖨️ طباعة / PDF</button>`);
   buildReport();
 }
@@ -1183,8 +1215,8 @@ function buildReport(){
     ...(late.length>10?[`   … و${late.length-10} كمان`]:[]),'',
     `💡 ملاحظات ذكية:`,
     ...(all.length?[`• نسبة المتابعة في الفترة: ${Math.round(followed/all.length*100)}% من العملاء.`]:[]),
-    ...(late.length?[`• ${late.length} عميل محتاجين اتصال سريع قبل ما يبردوا — ابدئي بالأقدم.`]:[]),
-    ...(topP.length?[`• أكتر طلب على ${topP[0][0]} — ركزي على وحداته في الإعلانات.`]:[]),
+    ...(late.length?[`• ${late.length} عميل محتاجين اتصال سريع قبل ما يبردوا — ابدأ بالأقدم.`]:[]),
+    ...(topP.length?[`• أكتر طلب على ${topP[0][0]} — ركز على وحداته في الإعلانات.`]:[]),
     ...(sold?[`• مبروك ${sold} صفقة 🎉`]:[]),
     '',`📝 ملاحظاتك:`,''];
   $('rp_text').value=lines.join('\n');
@@ -1214,12 +1246,12 @@ async function downloadTemplate(){
   /* الشكل الأفقي */
   const ws=wb.addWorksheet('شكل أفقي',{views:[{rightToLeft:true}]});
   ws.columns=[{width:22},...Array(8).fill({width:15})];
-  const t=ws.getCell('A1');ws.mergeCells('A1:I1');t.value='اسم المشروع / المبنى (اكتبيه هنا)';xHead(t,XG);ws.getRow(1).height=32;
+  const t=ws.getCell('A1');ws.mergeCells('A1:I1');t.value='اسم المشروع / المبنى (اكتبه هنا)';xHead(t,XG);ws.getRow(1).height=32;
   const labels=['رقم الوحدة','مساحه','جاردن','متشطب','متشطب بالفرش','الاستمارة'];
   labels.forEach((l,i)=>{const r=ws.getRow(i+2);r.height=24;const c=r.getCell(1);c.value=l;
     if(i===0)xHead(c,XGOLD,'FF0D3B2E');else{c.font={bold:true,color:{argb:XG},name:'Arial'};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:XCREAM}};c.alignment={horizontal:'center',vertical:'middle'};xBorder(c)}
     for(let j=2;j<=9;j++){const d=r.getCell(j);xBorder(d);d.alignment={horizontal:'center',vertical:'middle'};if(i===0){d.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF4E6CC'}};d.font={bold:true,name:'Arial'}}}});
-  const n=ws.getCell('A9');ws.mergeCells('A9:I9');n.value='💡 كل وحدة في عمود. لو عندك أكتر من مبنى، انسخي البلوك ده كله تحت بعض وغيري اسم المبنى.';n.font={italic:true,color:{argb:'FF5C6B66'},name:'Arial'};n.alignment={horizontal:'right',wrapText:true};ws.getRow(9).height=30;
+  const n=ws.getCell('A9');ws.mergeCells('A9:I9');n.value='💡 كل وحدة في عمود. لو عندك أكتر من مبنى، انسخ البلوك ده كله تحت بعض وغير اسم المبنى.';n.font={italic:true,color:{argb:'FF5C6B66'},name:'Arial'};n.alignment={horizontal:'right',wrapText:true};ws.getRow(9).height=30;
   /* الشكل الرأسي */
   verticalSheet(wb,'شكل رأسي',['المشروع','رقم الوحدة','الدور','نوع الوحدة','مساحه','جاردن','متشطب','متشطب بالفرش','المقدم','سنوات التقسيط','الاستلام','الاستمارة','ملاحظات'],[18,14,10,14,10,10,14,16,10,14,12,12,24],40);
   await saveWb(wb,'KEYORA_نموذج_الوحدات.xlsx');toast('النموذج نزل ✅');
@@ -1232,7 +1264,7 @@ async function clientsTemplate(){
     for(let r=2;r<=101;r++){ws.getCell('B'+r).dataValidation={type:'list',allowBlank:true,formulae:['"'+REQ_STATUS.join(',')+'"']};ws.getCell('A'+r).numFmt='yyyy-mm-dd';ws.getCell('D'+r).numFmt='@';ws.getCell('H'+r).numFmt='#,##0'}
   });
   const g=wb.addWorksheet('طريقة الاستخدام',{views:[{rightToLeft:true}]});g.columns=[{width:90}];
-  ['📌 طريقة ملء Sheet العملاء','• كل عميل في صف لوحده.','• الحالة: اختاري من القايمة اللي بتنزل.','• تقدري تزودي أعمدة Comment براحتك (Comment 5، Comment 6 …) — البرنامج هيقراهم كلهم.','• لو رقم العميل موجود قبل كده، البرنامج هيحدّث بياناته ويضيف Comments الجديدة بس.','• ما تغيريش أسماء الأعمدة اللي في أول صف.']
+  ['📌 طريقة ملء Sheet العملاء','• كل عميل في صف لوحده.','• الحالة: اختار من القايمة اللي بتنزل.','• تقدر تزود أعمدة Comment براحتك (Comment 5، Comment 6 …) — البرنامج هيقراهم كلهم.','• لو رقم العميل موجود قبل كده، البرنامج هيحدّث بياناته ويضيف Comments الجديدة بس.','• ما تغيرش أسماء الأعمدة اللي في أول صف.']
     .forEach((l,i)=>{const c=g.getCell('A'+(i+1));c.value=l;c.font={bold:i===0,size:i===0?14:12,color:{argb:i===0?XG:'FF1A2421'},name:'Arial'};g.getRow(i+1).height=26});
   await saveWb(wb,'KEYORA_نموذج_العملاء.xlsx');toast('النموذج نزل ✅');
 }
@@ -1241,9 +1273,9 @@ async function clientsTemplate(){
 function matchView(){
   const tabs=`<div class="tabs">${[['match','⚡ المطابقة'],['view','📅 المعاينات AM/PM']].map(([k,l])=>`<button class="${k===matchTab?'on':''}" onclick="matchTab='${k}';render()">${l}</button>`).join('')}</div>`;
   if(matchTab==='view')return `<section class="sec"><h2>⚡ المطابقة والمعاينات</h2><div class="sub">جدول المعاينات بنظام AM / PM</div>${tabs}${viewingsHtml()}</section>`;
-  const list=db.reqs.filter(r=>!CLOSED_REQ.includes(r.status)).map(r=>({r,n:matchesFor(r).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  const list=R().filter(r=>!CLOSED_REQ.includes(r.status)).map(r=>({r,n:matchesFor(r).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
   return `<section class="sec"><h2>⚡ المطابقة والمعاينات</h2><div class="sub">العملاء اللي عندك وحدات مناسبة ليهم (السكني مع السكني والتجاري مع التجاري)</div>${tabs}
-    ${list.length?list.map(x=>`<div class="shrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="nm">${esc(x.r.name)}</div><div class="mt" style="margin:0">${CAT_NAMES[x.r.cat]} ${x.r.budget?'• حتى '+fmt(x.r.budget):''}</div></div><button class="btn g s" onclick="reqMatches('${x.r.id}')">⚡ ${x.n} وحدة</button></div>`).join(''):'<div class="empty">مفيش مطابقات لسه. أضيفي عملاء ووحدات.</div>'}</section>`;
+    ${list.length?list.map(x=>`<div class="shrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="nm">${esc(x.r.name)}</div><div class="mt" style="margin:0">${CAT_NAMES[x.r.cat]} ${x.r.budget?'• حتى '+fmt(x.r.budget):''}</div></div><button class="btn g s" onclick="reqMatches('${x.r.id}')">⚡ ${x.n} وحدة</button></div>`).join(''):'<div class="empty">مفيش مطابقات لسه. أضف عملاء ووحدات.</div>'}</section>`;
 }
 
 
@@ -1255,16 +1287,16 @@ function commView(){
       <div class="fld"><label>نسبة العمولة %</label><input id="cm_pct" inputmode="decimal" value="${s.commPct}" oninput="runComm()"></div>
       <div class="fld"><label>نسبة Sales من العمولة %</label><input id="cm_sales" inputmode="decimal" value="${s.salesPct}" oninput="runComm()"></div>
       <div class="fld"><label>نسبة Broker / الشريك %</label><input id="cm_broker" inputmode="decimal" value="${s.brokerPct}" oninput="runComm()"></div>
-      <div class="fld"><label>قيمة صفقة معينة (اختياري)</label><input id="cm_deal" inputmode="decimal" placeholder="سيبيها فاضية لحساب كل الوحدات" oninput="runComm()"></div>
+      <div class="fld"><label>قيمة صفقة معينة (اختياري)</label><input id="cm_deal" inputmode="decimal" placeholder="سيبها فاضية لحساب كل الوحدات" oninput="runComm()"></div>
     </div><div class="cres" id="cm_res"></div></section>`;
 }
 function runComm(){
   const s=db.settings;s.commPct=num($('cm_pct').value)||0;s.salesPct=num($('cm_sales').value)||0;s.brokerPct=num($('cm_broker').value)||0;saveDB();
-  const avail=db.units.filter(u=>u.cat!=='rent'&&u.status!=='مباع');
+  const avail=U().filter(u=>u.cat!=='rent'&&u.status!=='مباع');
   const deal=num($('cm_deal').value);
   const base=deal||avail.reduce((a,u)=>a+unitPrice(u),0);
   const gross=base*s.commPct/100,sales=gross*s.salesPct/100,broker=gross*s.brokerPct/100;
-  const sold=db.units.filter(u=>u.status==='مباع').length+db.reqs.filter(r=>r.status==='تم البيع').length;
+  const sold=U().filter(u=>u.status==='مباع').length+R().filter(r=>r.status==='تم البيع').length;
   $('cm_res').innerHTML=`<div><small>${deal?'قيمة الصفقة':'إجمالي قيمة الوحدات ('+avail.length+')'}</small><b>${fmt(base)}</b></div>
     <div><small>إجمالي العمولة</small><b>${fmt(gross)}</b></div>
     <div><small>نصيب Sales</small><b>${fmt(sales)}</b></div>
@@ -1283,7 +1315,7 @@ const CO_FIELDS={
 };
 const CO_TITLE={owners:'🏢 Owners',brokers:'🤝 Brokers'};
 const coTab={owners:'list',brokers:'list'};
-const coList=type=>(db.companies||[]).filter(c=>c.type===type);
+const coList=type=>(db.companies||[]).filter(c=>c.type===type&&vis(c));
 const getCo=id=>(db.companies||[]).find(c=>c.id===id);
 function coLast(c){const x=(c.comments||[])[0];return x?x.at:(c.createdAt||0)}
 function coState(c){const d=daysSince(coLast(c)),iv=c.interval||7;return d>=iv?'late':d>=iv-2?'soon':'ok'}
@@ -1317,7 +1349,7 @@ function coView(type){
   }else if(t==='monthly'){
     const now=new Date();const opts=[0,1,2,3,4,5].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return `<option value="${d.getFullYear()}-${d.getMonth()}">${d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</option>`}).join('');
     body=`<div class="fld"><label>الشهر</label><select id="mr_m" onchange="buildMonthly('${type}')">${opts}</select></div>
-      <div class="fld"><label>التقرير الشهري (تقدري تعدلي فيه قبل الإرسال)</label><textarea id="mr_text" rows="18" style="line-height:1.8"></textarea></div>
+      <div class="fld"><label>التقرير الشهري (تقدر تعدل فيه قبل الإرسال)</label><textarea id="mr_text" rows="18" style="line-height:1.8"></textarea></div>
       <div class="toolbar"><button class="btn o" style="flex:1" onclick="copyText($('mr_text').value).then(()=>toast('اتنسخ ✅'))">📋 نسخ</button><button class="btn g3" style="flex:1" onclick="openWa('',$('mr_text').value)">💬 WhatsApp</button><button class="btn g" style="flex:1" onclick="printText('التقرير الشهري',$('mr_text').value)">🖨️ PDF</button></div>`;
   }else body=groupsView();
   return `<section class="sec">
@@ -1332,7 +1364,7 @@ function drawCos(type){
     if(q){const ok=norm([c.name,c.project,c.leaderName,c.address].join(' ')).includes(q)||(qd.length>=3&&[c.ownerPhone,c.adminPhone,c.leaderPhone].join(' ').replace(/\D/g,'').includes(qd));if(!ok)return false}
     return true;
   }).sort((a,b)=>coLast(a)-coLast(b));
-  if(!coList(type).length){$('co_list').innerHTML=`<div class="empty">لسه مفيش شركات.<br>اضغطي «+ إضافة شركة».</div>`;return}
+  if(!coList(type).length){$('co_list').innerHTML=`<div class="empty">لسه مفيش شركات.<br>اضغط «+ إضافة شركة».</div>`;return}
   if(!L.length){$('co_list').innerHTML=`<div class="empty">مفيش نتائج.</div>`;return}
   $('co_list').innerHTML=`<div class="cards">${L.map(coCard).join('')}</div>`;
 }
@@ -1343,7 +1375,7 @@ function coCard(c){
     :`${c.leaderName?`<span class="bd">👤 ${esc(c.leaderName)}</span>`:''}${c.resUnits!=null?`<span class="bd">🏠 ${c.resUnits} سكني</span>`:''}${c.comUnits!=null?`<span class="bd">🏬 ${c.comUnits} تجاري</span>`:''}`;
   return `<div class="ucard" style="${st==='late'?'border-color:var(--red)':st==='soon'?'border-color:var(--gold)':''}">
     <div class="tap" onclick="go('co:${c.id}')">
-      <div class="t"><div><div class="no" style="direction:rtl">${esc(c.name)}</div>${ph?`<div class="pj" dir="ltr" style="text-align:right">${esc(ph)}</div>`:''}</div>
+      <div class="t"><div><div class="no" style="direction:rtl">${esc(c.name)}</div>${ph?`<div class="pj" dir="ltr" style="text-align:start">${esc(ph)}</div>`:''}</div>
       <span class="bd ${st==='late'?'red':st==='soon'?'gold':'g'}">${st==='late'?'متأخرة':st==='soon'?'قربت':'متابَعة'}</span></div>
       <div class="badges" style="margin-top:6px">${c.project?`<span class="bd g">🏗️ ${esc(c.project)}</span>`:''}${info}<span class="bd">⏱️ كل ${c.interval||7} يوم</span></div>
       <div class="pj" style="margin-top:6px">آخر متابعة: ${last?fmtD(last.at)+` (من ${d} يوم)`:'لسه ما اتابعتش'}</div>
@@ -1375,7 +1407,7 @@ function coDetail(id){
     ${rows}
     <div class="drow"><span>التذكير بالمتابعة</span><span><select onchange="getCo('${c.id}').interval=+this.value;saveDB();render()" style="border:1px solid var(--line);border-radius:8px;padding:4px">${[7,15,30].map(n=>`<option value="${n}" ${n===(c.interval||7)?'selected':''}>كل ${n} يوم</option>`).join('')}</select></span></div>
     <h3 style="color:var(--g);margin:16px 0 8px">📝 سجل المتابعة (${(c.comments||[]).length})</h3>
-    <div class="fld"><textarea id="cd_new" rows="3" placeholder="اكتبي اللي حصل في المتابعة… (مبيعات، مشاكل، طلبات، حلول)"></textarea></div>
+    <div class="fld"><textarea id="cd_new" rows="3" placeholder="اكتب اللي حصل في المتابعة… (مبيعات، مشاكل، طلبات، حلول)"></textarea></div>
     <button class="btn g" style="width:100%;margin-bottom:12px" onclick="addCoComment('${c.id}',$('cd_new').value)">➕ إضافة متابعة</button>
     ${(c.comments||[]).map((x,i)=>cmtHtml('co',c.id,x,i)).join('')||'<p style="color:var(--muted)">لسه مفيش متابعات.</p>'}
   </section>`;
@@ -1391,7 +1423,7 @@ function coForm(type,id){
 function saveCo(type,id){
   const c=id?getCo(id):{id:uid(),type,comments:[],createdAt:Date.now(),by:session.name};
   CO_FIELDS[type].forEach(([k,,t])=>{const v=$('cf_'+k).value.trim();c[k]=t==='n'?num(v):v});
-  if(!c.name){toast('اكتبي اسم الشركة');return}
+  if(!c.name){toast('اكتب اسم الشركة');return}
   c.interval=+$('cf_interval').value;
   if(!id){db.companies=db.companies||[];db.companies.unshift(c);const f=$('cf_c').value.trim();if(f)c.comments.unshift({text:f,at:Date.now(),by:session.name})}
   saveDB();closeModal();render();toast('تم الحفظ ✅');
@@ -1399,11 +1431,11 @@ function saveCo(type,id){
 async function delCo(id){const c=getCo(id);if(!await kAsk(`حذف شركة ${c.name}؟\nالحذف نهائي.`))return;db.companies=db.companies.filter(x=>x.id!==id);saveDB();goBack()}
 function coComment(id){
   const c=getCo(id);
-  openModal('📝 متابعة '+esc(c.name),`<div class="fld"><textarea id="cc_new" rows="4" placeholder="اكتبي اللي حصل في المتابعة…"></textarea></div>
+  openModal('📝 متابعة '+esc(c.name),`<div class="fld"><textarea id="cc_new" rows="4" placeholder="اكتب اللي حصل في المتابعة…"></textarea></div>
     ${(c.comments||[]).slice(0,8).map((x,i)=>cmtHtml('co',id,x,i)).join('')}`,
     `<button class="btn o" onclick="closeModal()">إغلاق</button><button class="btn g" onclick="addCoComment('${id}',$('cc_new').value);closeModal()">➕ إضافة</button>`);
 }
-function addCoComment(id,text){text=String(text||'').trim();if(!text){toast('اكتبي المتابعة الأول');return}const c=getCo(id);c.comments=c.comments||[];c.comments.unshift({text,at:Date.now(),by:session.name});saveDB();render();toast('اتسجلت المتابعة ✅')}
+function addCoComment(id,text){text=String(text||'').trim();if(!text){toast('اكتب المتابعة الأول');return}const c=getCo(id);c.comments=c.comments||[];c.comments.unshift({text,at:Date.now(),by:session.name});saveDB();render();toast('اتسجلت المتابعة ✅')}
 function coFollowWa(id){
   const c=getCo(id),ph=coPhone(c);
   const who=c.type==='owners'?'':(c.leaderName?` أ/ ${c.leaderName}`:'');
@@ -1442,7 +1474,7 @@ function coReportText(c){
 }
 function coReport(id){
   const c=getCo(id);
-  openModal('📄 التقرير الذكي — '+esc(c.name),`<div class="fld"><label>تقدري تعدلي في التقرير قبل الإرسال</label><textarea id="cr_text" rows="18" style="line-height:1.8">${esc(coReportText(c))}</textarea></div>`,
+  openModal('📄 التقرير الذكي — '+esc(c.name),`<div class="fld"><label>تقدر تعدل في التقرير قبل الإرسال</label><textarea id="cr_text" rows="18" style="line-height:1.8">${esc(coReportText(c))}</textarea></div>`,
     `<button class="btn o" onclick="copyText($('cr_text').value).then(()=>toast('اتنسخ ✅'))">📋 نسخ</button><button class="btn g3" onclick="openWa('',$('cr_text').value)">💬 WhatsApp</button><button class="btn g" onclick="printText('تقرير '+getCo('${id}').name,$('cr_text').value)">🖨️ PDF</button>`);
 }
 function buildMonthly(type){
@@ -1469,11 +1501,11 @@ function groupsView(){
     <div class="fld"><label>رسالة Launch / Offer</label><textarea id="g_msg" rows="5" oninput="db.groupMsg=this.value;saveDB()">${esc(db.groupMsg||'')}</textarea></div>
 
     <h3 style="color:var(--g);margin:14px 0 6px">👥 Communities</h3>
-    <div class="soon" style="font-size:13px;margin-bottom:10px">ابعتي الرسالة في Group الإعلانات (Announcements) بتاع Community مرة واحدة، فتوصل لكل الأعضاء. تقدري تضيفي أي عدد من Communities.</div>
+    <div class="soon" style="font-size:13px;margin-bottom:10px">ابعت الرسالة في Group الإعلانات (Announcements) بتاع Community مرة واحدة، فتوصل لكل الأعضاء. تقدر تضيف أي عدد من Communities.</div>
     ${C.map(c=>`<div class="shrow" style="display:flex;align-items:center;gap:8px;padding:8px 10px"><div style="flex:1;min-width:0"><div class="nm" style="font-size:14px">${esc(c.name)}</div><div class="mt" style="margin:0">${c.lastSent?'آخر إرسال: '+fmtDT(c.lastSent):'لسه ما اتبعتش'}</div></div>
       <button class="btn g3 s" onclick="sendCommunity('${c.id}')">📣 ابعت</button><button class="btn o s" onclick="inviteChoose('${c.id}')">📨 دعوة</button><button class="btn r s" onclick="delCommunity('${c.id}')">🗑️</button></div>`).join('')||'<p style="color:var(--muted);font-size:13px;margin-bottom:8px">لسه مفيش Communities.</p>'}
     <button class="btn g" style="width:100%;margin-bottom:6px" onclick="addCommunity()">+ إضافة Community</button>
-    <details style="margin-bottom:14px;font-size:13px;color:var(--muted)"><summary style="cursor:pointer;color:var(--g);font-weight:600">إزاي أعمل Community؟</summary><div style="line-height:1.9;padding-top:6px">1. افتحي WhatsApp ← تبويب <b>Communities</b> ← <b>New community</b>.<br>2. اكتبي الاسم، زي «KEYORA Launches».<br>3. من إعدادات Community خلي الكتابة في Announcements <b>للأدمن بس</b>.<br>4. ادخلي على Announcements ← اسم Group ← <b>Invite via link</b> وانسخي اللينك.<br>5. ارجعي هنا واضغطي «+ إضافة Community» والزقي اللينك.</div></details>
+    <details style="margin-bottom:14px;font-size:13px;color:var(--muted)"><summary style="cursor:pointer;color:var(--g);font-weight:600">إزاي أعمل Community؟</summary><div style="line-height:1.9;padding-top:6px">1. افتح WhatsApp ← تبويب <b>Communities</b> ← <b>New community</b>.<br>2. اكتب الاسم، زي «KEYORA Launches».<br>3. من إعدادات Community خلي الكتابة في Announcements <b>للأدمن بس</b>.<br>4. ادخل على Announcements ← اسم Group ← <b>Invite via link</b> وانسخ اللينك.<br>5. ارجع هنا واضغط «+ إضافة Community» والزق اللينك.</div></details>
 
     <h3 style="color:var(--g);margin:14px 0 6px">💬 Groups</h3>
     <div class="chips" style="grid-template-columns:repeat(3,1fr)">
@@ -1481,37 +1513,37 @@ function groupsView(){
     </div>
     ${nextB.length?`<div class="shrow" style="border-color:var(--gold);background:#FFFBF2">
       <div class="nm">⏭ الدفعة الجاية (${nextB.length}):</div>
-      <div class="mt">١) اضغطي «انسخ الرسالة» ← ٢) في WhatsApp اعملي Forward واختاري Groups دي بالاسم ← ٣) ارجعي اضغطي «تم الإرسال»</div>
+      <div class="mt">١) اضغط «انسخ الرسالة» ← ٢) في WhatsApp اعمل Forward واختار Groups دي بالاسم ← ٣) ارجع اضغط «تم الإرسال»</div>
       ${nextB.map(g=>`<div style="padding:3px 0;font-weight:600">• ${esc(g.name||g.link)}</div>`).join('')}
       <div class="toolbar" style="margin:8px 0 0"><button class="btn o s" style="flex:1" onclick="copyText($('g_msg').value).then(()=>toast('الرسالة اتنسخت ✅'))">📋 انسخ الرسالة</button><button class="btn g s" style="flex:1" onclick="markBatch()">✅ تم الإرسال</button></div>
-      ${nextB.length===1?'':`<button class="btn o s" style="width:100%;margin-top:6px" onclick="sendNextGroup()">أو افتحي Groups واحد واحد ⏭</button>`}
-    </div>`:G.length?`<div class="bd g" style="display:block;text-align:center;padding:10px;border-radius:12px;margin-bottom:8px">✅ خلصتي كل Groups</div>`:''}
+      ${nextB.length===1?'':`<button class="btn o s" style="width:100%;margin-top:6px" onclick="sendNextGroup()">أو افتح Groups واحد واحد ⏭</button>`}
+    </div>`:G.length?`<div class="bd g" style="display:block;text-align:center;padding:10px;border-radius:12px;margin-bottom:8px">✅ خلصت كل Groups</div>`:''}
     <div class="toolbar">
       <select onchange="db.batchSize=+this.value;saveDB();render()" style="flex:1">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===bs?'selected':''}>الدفعة: ⁦${n} Groups⁩</option>`).join('')}</select>
       <button class="btn o" style="flex:1" onclick="resetGroups()">🔄 حملة جديدة</button>
     </div>
     <div class="toolbar"><button class="btn g3" style="flex:1" onclick="$('xlsGroups').click()">📤 سحب Excel</button><button class="btn o" style="flex:1" onclick="groupsTemplate()">📄 نموذج Sheet جاهز</button></div>
     <button class="btn g" style="width:100%;margin-bottom:12px" onclick="addGroups()">+ إضافة يدوي</button>
-    ${G.map((g,i)=>`<div class="shrow" style="display:flex;align-items:center;gap:8px;padding:8px 10px"><span style="font-size:18px">${g.sent?'✅':'⬜'}</span><div style="flex:1;min-width:0"><div class="nm" style="font-size:14px">${esc(g.name||'Group '+(i+1))}</div>${g.link?`<div class="mt" style="margin:0;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.link)}</div>`:''}</div><button class="btn r s" onclick="db.groups.splice(${i},1);saveDB();render()">🗑️</button></div>`).join('')}`;
+    ${G.map((g,i)=>`<div class="shrow" style="display:flex;align-items:center;gap:8px;padding:8px 10px"><span style="font-size:18px">${g.sent?'✅':'⬜'}</span><div style="flex:1;min-width:0"><div class="nm" style="font-size:14px">${esc(g.name||'Group '+(i+1))}</div>${g.link?`<div class="mt" style="margin:0;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.link)}</div>`:''}</div><button class="btn r s" onclick="db.groups.splice(${i},1);saveDB();render()">🗑️</button></div>`).join('')}`;
 }
 function addCommunity(){
   openModal('+ إضافة Community',`<div class="fld"><label>اسم Community</label><input id="cm_name" placeholder="KEYORA Launches"></div><div class="fld"><label>لينك Group الإعلانات (Invite link)</label><input id="cm_link" dir="ltr" placeholder="https://chat.whatsapp.com/..."></div>`,
   `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveCommunity()">💾 حفظ</button>`);
 }
-function saveCommunity(){const name=$('cm_name').value.trim(),link=$('cm_link').value.trim();if(!name||!link){toast('اكتبي الاسم واللينك');return}db.communities=db.communities||[];db.communities.push({id:uid(),name,link});saveDB();closeModal();render()}
+function saveCommunity(){const name=$('cm_name').value.trim(),link=$('cm_link').value.trim();if(!name||!link){toast('اكتب الاسم واللينك');return}db.communities=db.communities||[];db.communities.push({id:uid(),name,link});saveDB();closeModal();render()}
 async function delCommunity(id){if(!await kAsk('حذف Community دي من البرنامج؟'))return;db.communities=db.communities.filter(c=>c.id!==id);saveDB();render()}
 async function sendCommunity(id){
-  const msg=($('g_msg')?.value||'').trim();if(!msg){toast('اكتبي الرسالة الأول');return}
+  const msg=($('g_msg')?.value||'').trim();if(!msg){toast('اكتب الرسالة الأول');return}
   const c=db.communities.find(x=>x.id===id);await copyText(msg);c.lastSent=Date.now();saveDB();
-  toast('✅ الرسالة اتنسخت — الزقيها في Announcements');openLink(c.link);setTimeout(render,500);
+  toast('✅ الرسالة اتنسخت — الزقها في Announcements');openLink(c.link);setTimeout(render,500);
 }
 let inviteType='brokers';const invPhone=b=>inviteType==='brokers'?b.leaderPhone:(b.adminPhone||b.ownerPhone);const invName=b=>inviteType==='brokers'?b.leaderName:'';
 function inviteChoose(id){openModal('📨 دعوة مين للـ Community؟',`<button class="btn o" style="width:100%;margin-bottom:8px" onclick="inviteType='owners';inviteFlow('${id}')">🏢 الشركات (Owners) — على رقم Admin</button><button class="btn o" style="width:100%" onclick="inviteType='brokers';inviteFlow('${id}')">🤝 الشركات (Brokers) — على رقم Team Leader</button>`,'')}
 function brokersInvite(t){inviteType=t||'brokers';
   const C=db.communities||[];
-  if(!C.length){toast('ضيفي Community الأول من Owners ← 🚀 Launches');coTab.owners='groups';go('owners');return}
+  if(!C.length){toast('ضيف Community الأول من Owners ← 🚀 Launches');coTab.owners='groups';go('owners');return}
   if(C.length===1)return inviteFlow(C[0].id);
-  openModal('اختاري Community',C.map(c=>`<button class="btn o" style="width:100%;margin-bottom:6px" onclick="inviteFlow('${c.id}')">${esc(c.name)}</button>`).join(''),'');
+  openModal('اختار Community',C.map(c=>`<button class="btn o" style="width:100%;margin-bottom:6px" onclick="inviteFlow('${c.id}')">${esc(c.name)}</button>`).join(''),'');
 }
 /* دعوة Team Leaders لـ Community واحد واحد */
 let invite=null;
@@ -1523,11 +1555,11 @@ function inviteFlow(id){
 }
 function showInvite(){
   const c=db.communities.find(x=>x.id===invite.cid),b=getCo(invite.list[invite.i]);
-  if(!b){closeModal();toast('✅ خلصتي الدعوات');render();return}
+  if(!b){closeModal();toast('✅ خلصت الدعوات');render();return}
   openModal('📨 دعوة لـ Community',`<p style="margin-bottom:8px;color:var(--muted)">${invite.i+1} من ${invite.list.length}</p>
-    <div class="shrow"><div class="nm">${esc(invName(b)||(inviteType==='brokers'?'Team Leader':'Admin'))} — ${esc(b.name)}</div><div class="mt" dir="ltr" style="text-align:right">${esc(invPhone(b))}</div></div>
-    <p style="font-size:13px;color:var(--muted)">هيتفتح WhatsApp برسالة الدعوة جاهزة، ابعتيها وارجعي اضغطي «التالي».</p>`,
-    `<button class="btn o" onclick="invite.i++;showInvite()">تخطي</button><button class="btn g3" onclick="sendInvite()">💬 ابعت وانتقلي للتالي</button>`);
+    <div class="shrow"><div class="nm">${esc(invName(b)||(inviteType==='brokers'?'Team Leader':'Admin'))} — ${esc(b.name)}</div><div class="mt" dir="ltr" style="text-align:start">${esc(invPhone(b))}</div></div>
+    <p style="font-size:13px;color:var(--muted)">هيتفتح WhatsApp برسالة الدعوة جاهزة، ابعتها وارجع اضغط «التالي».</p>`,
+    `<button class="btn o" onclick="invite.i++;showInvite()">تخطي</button><button class="btn g3" onclick="sendInvite()">💬 ابعت وانتقل للتالي</button>`);
 }
 function sendInvite(){
   const c=db.communities.find(x=>x.id===invite.cid),b=getCo(invite.list[invite.i]);
@@ -1546,13 +1578,13 @@ function saveGroups(){
 }
 function markBatch(){const bs=db.batchSize||5;(db.groups||[]).filter(g=>!g.sent).slice(0,bs).forEach(g=>{g.sent=true;g.sentAt=Date.now()});saveDB();render();toast('✅ تمام — الدفعة اللي بعدها جاهزة')}
 async function sendNextGroup(){
-  const msg=($('g_msg')?.value||'').trim();if(!msg){toast('اكتبي الرسالة الأول');return}
+  const msg=($('g_msg')?.value||'').trim();if(!msg){toast('اكتب الرسالة الأول');return}
   const g=(db.groups||[]).find(x=>!x.sent);if(!g)return;
   await copyText(msg);g.sent=true;g.sentAt=Date.now();saveDB();
-  if(g.link){toast('✅ الرسالة اتنسخت — الزقيها في Group');openLink(g.link)}else toast('✅ اتنسخت — افتحي Group «'+(g.name||'')+'» والزقيها');
+  if(g.link){toast('✅ الرسالة اتنسخت — الزقها في Group');openLink(g.link)}else toast('✅ اتنسخت — افتح Group «'+(g.name||'')+'» والزقها');
   setTimeout(render,500);
 }
-async function resetGroups(){if(!await kAsk('تبدئي حملة جديدة؟ (علامات الإرسال هتتصفر)'))return;(db.groups||[]).forEach(g=>g.sent=false);saveDB();render()}
+async function resetGroups(){if(!await kAsk('تبدأ حملة جديدة؟ (علامات الإرسال هتتصفر)'))return;(db.groups||[]).forEach(g=>g.sent=false);saveDB();render()}
 
 /* ---------- صفحة العميل الكاملة ---------- */
 function clientDetail(id){
@@ -1569,7 +1601,7 @@ function clientDetail(id){
     ${objectionBox(r)}
     ${rows.map(x=>`<div class="drow"><span>${x[0]}</span><span ${x[0]==='رقم التليفون'?'dir="ltr"':''}>${esc(x[1])}</span></div>`).join('')}
     <h3 style="color:var(--g);margin:16px 0 8px">📝 Comments (${(r.comments||[]).length})</h3>
-    <div class="fld"><textarea id="cl_new" rows="3" placeholder="اكتبي اللي حصل… («لم يرد» أو «كلمني بكره» = تذكير تلقائي)"></textarea></div>
+    <div class="fld"><textarea id="cl_new" rows="3" placeholder="اكتب اللي حصل… («لم يرد» أو «كلمني بكره» = تذكير تلقائي)"></textarea></div>
     <div class="fld"><label>ميعاد المتابعة القادمة</label><input id="cl_next" type="date" value="${esc(r.nextFollow||'')}"></div>
     <button class="btn g" style="width:100%;margin-bottom:12px" onclick="clAddComment('${r.id}')">➕ إضافة Comment</button>
     ${(r.comments||[]).map((c,i)=>cmtHtml('req',r.id,c,i)).join('')||'<p style="color:var(--muted)">لسه مفيش Comments.</p>'}
@@ -1594,10 +1626,10 @@ function errText(e){
   const m=String(e&&e.message||e);
   if(m.includes('invalid_code'))return 'كود التفعيل غير صحيح أو متوقف';
   if(m.includes('code_used'))return 'الكود ده متسجل برقم تليفون تاني';
-  if(m.includes('code_stopped'))return 'الكود ده اتوقف — كلمي الإدارة';
+  if(m.includes('code_stopped'))return 'الكود ده اتوقف — كلم الإدارة';
   if(m.includes('not_manager'))return 'الخاصية دي للمدير بس';
   if(m.includes('team_full'))return 'الفريق وصل للحد الأقصى (99)';
-  if(!e.server)return 'مش قادر يوصل للسيرفر — اتأكدي من النت';
+  if(!e.server)return 'مش قادر يوصل للسيرفر — اتأكد من النت';
   return 'حصل خطأ: '+m;
 }
 function hsh(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return x}
@@ -1660,7 +1692,7 @@ async function syncNow(){
     if(!(await ensureToken()))throw new Error('no token');
     if(!sync.since&&!Object.keys(sync.hash).length&&!db._askedUpload&&(db.units.length||db.reqs.length||(db.companies||[]).length)){
       db._askedUpload=true;
-      const keep=await kAsk(`☁️ أول ربط بالسحابة\nعندك على الجهاز: ${db.units.length} وحدة، ${db.reqs.length} عميل، ${(db.companies||[]).length} شركة.\n\nدي بيانات حقيقية ترفعيها للسحابة؟`,'☁️ ارفعها','🗑️ دي تجربة، امسحها');
+      const keep=await kAsk(`☁️ أول ربط بالسحابة\nعندك على الجهاز: ${db.units.length} وحدة، ${db.reqs.length} عميل، ${(db.companies||[]).length} شركة.\n\nدي بيانات حقيقية ترفعها للسحابة؟`,'☁️ ارفعها','🗑️ دي تجربة، امسحها');
       if(!keep){db.units=[];db.reqs=[];db.companies=[];db.groups=[];db.communities=[]}
       try{localStorage.setItem(dbKey(),JSON.stringify(db))}catch(e){}render();
     }
@@ -1677,24 +1709,28 @@ function isTyping(){const a=document.activeElement;return a&&(a.tagName==='TEXTA
 async function loadTeam(){if(!session.token||!navigator.onLine)return teamCache;try{teamCache=await rpc('kc_team',{p_token:session.token})}catch(e){}return teamCache}
 function teamName(code){if(!code||code===session.code)return session.name;if(!teamCache)return code;if(teamCache.manager&&teamCache.manager.code===code)return teamCache.manager.name||code;const m=(teamCache.members||[]).find(x=>x.code===code);return m?m.name:code}
 function ownerOf(r){return r._owner||session.code}
+function seeAll(){return session&&session.role==='manager'&&teamFilter==='*'}
+function vis(o){if(!session||session.role!=='manager'||seeAll())return true;return ownerOf(o)===(teamFilter||session.code)}
+function U(){return db.units.filter(vis)}function R(){return db.reqs.filter(vis)}
 function teamSelect(fn){
   if(session.role!=='manager'||!teamCache||!(teamCache.members||[]).length)return '';
-  return `<div class="toolbar"><select onchange="teamFilter=this.value;${fn}">
-    <option value="">👥 متابعة الفريق: الكل</option><option value="${session.code}" ${teamFilter===session.code?'selected':''}>أنا (${esc(session.name)})</option>
-    ${teamCache.members.map(m=>`<option value="${m.code}" ${teamFilter===m.code?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`;
+  return `<div class="toolbar"><select onchange="teamFilter=this.value===session.code?'':this.value;render()">
+    <option value="${session.code}" ${!teamFilter?'selected':''}>👤 بياناتي أنا</option>
+    <option value="*" ${teamFilter==='*'?'selected':''}>👥 الفريق كله</option>
+    ${teamCache.members.map(m=>`<option value="${m.code}" ${teamFilter===m.code?'selected':''}>👀 شغل ${esc(m.name)}</option>`).join('')}</select></div>${teamFilter?`<div class="tipbox" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>👀 عرض ${teamFilter==='*'?'شغل الفريق كله':'شغل '+esc((teamCache.members.find(m=>m.code===teamFilter)||{}).name||'')}</span><button class="btn g s" onclick="teamFilter='';render()">↩ بياناتي</button></div>`:''}`;
 }
 function teamView(){
   if(session.role!=='manager')return `<section class="sec"><h2>إدارة الفريق</h2><div class="sub">الخاصية دي للمدير بس</div></section>`;
   const T=teamCache,M=(T&&T.members)||[];
-  const stat=code=>{const rs=db.reqs.filter(r=>ownerOf(r)===code);return {clients:rs.length,today:rs.filter(r=>(r.comments||[]).some(c=>isToday(c.at)&&c.by!=='من الشيت')).length,late:rs.filter(isLate).length,units:db.units.filter(u=>ownerOf(u)===code).length}};
-  const row=(code,name,extra)=>{const s=stat(code);return `<div class="ucard"><div class="t"><div><div class="no" style="direction:rtl">${esc(name)}</div><div class="pj" dir="ltr" style="text-align:right">🔑 ••••${code.slice(-4)}</div></div>${extra||''}</div>
+  const stat=code=>{const rs=db.reqs.filter(r=>ownerOf(r)===code);return {clients:rs.length,today:rs.filter(r=>(r.comments||[]).some(c=>isToday(c.at)&&c.by!=='من الشيت')).length,late:rs.filter(isLate).length,units:U().filter(u=>ownerOf(u)===code).length}};
+  const row=(code,name,extra)=>{const s=stat(code);return `<div class="ucard"><div class="t"><div><div class="no" style="direction:rtl">${esc(name)}</div><div class="pj" dir="ltr" style="text-align:start">🔑 ••••${code.slice(-4)}</div></div>${extra||''}</div>
     <div class="chips" style="margin:6px 0 0"><div class="stat"><b>${s.clients}</b><small>عملاء</small></div><div class="stat"><b>${s.today}</b><small>اتابعوا النهارده</small></div><div class="stat ${s.late?'warn':''}"><b>${s.late}</b><small>متأخرين</small></div><div class="stat"><b>${s.units}</b><small>وحدات</small></div></div></div>`};
-  return `<section class="sec"><h2>👥 إدارة الفريق</h2><div class="sub">أضيفي فريقك، وكل واحد بياخد كود خاص بيه، وتابعي شغلهم من هنا</div>
-    ${!navigator.onLine?'<div class="soon" style="margin-bottom:10px">⚠️ محتاجة إنترنت عشان تديري الفريق</div>':''}
+  return `<section class="sec"><h2>👥 إدارة الفريق</h2><div class="sub">أضف فريقك، وكل واحد بياخد كود خاص بيه، وتابع شغلهم من هنا</div>
+    ${!navigator.onLine?'<div class="soon" style="margin-bottom:10px">⚠️ محتاج إنترنت عشان تدير الفريق</div>':''}
     <button class="btn g" style="width:100%;margin-bottom:12px" onclick="addMemberForm()">+ إضافة عضو للفريق</button>
     ${T?'':'<div class="empty">جاري تحميل الفريق...</div>'}
     <div class="cards">${row(session.code,session.name+' (أنا)')}
-    ${M.map(m=>row(m.code,m.name,`<span class="bd ${m.active?'g':'red'}">${m.active?'شغال':'متوقف'}</span>`)+`<div class="acts" style="margin-top:-6px;margin-bottom:6px"><button class="wa" onclick="sendMemberCode('${m.code}')">💬 ابعتله الكود</button><button onclick="toggleMember('${m.code}',${!m.active})">${m.active?'⛔ إيقاف الكود':'✅ تشغيل الكود'}</button><button onclick="teamFilter='${m.code}';go('req')">👀 عملاؤه</button></div>`).join('')}</div>
+    ${M.map(m=>row(m.code,m.name,`<span class="bd ${m.active?'g':'red'}">${m.active?'شغال':'متوقف'}</span>`)+`<div class="acts" style="margin-top:-6px;margin-bottom:6px"><button class="wa" onclick="sendMemberCode('${m.code}')">💬 ابعتله الكود</button><button onclick="toggleMember('${m.code}',${!m.active})">${m.active?'⛔ إيقاف الكود':'✅ تشغيل الكود'}</button><button onclick="teamFilter='${m.code}';go('req',true,true)">👀 شغله</button></div>`).join('')}</div>
   </section>`;
 }
 function addMemberForm(){
@@ -1702,9 +1738,9 @@ function addMemberForm(){
   `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveMember()">إضافة وإنشاء كود</button>`);
 }
 async function saveMember(){
-  const name=$('tm_name').value.trim(),phone=$('tm_phone').value.trim();if(!name||phone.replace(/\D/g,'').length<10){toast('اكتبي الاسم ورقم صحيح');return}
+  const name=$('tm_name').value.trim(),phone=$('tm_phone').value.trim();if(!name||phone.replace(/\D/g,'').length<10){toast('اكتب الاسم ورقم صحيح');return}
   try{const r=await rpc('kc_add_member',{p_token:session.token,p_name:name,p_phone:phone});await loadTeam();render();
-    openModal('✅ اتضاف للفريق',`<p style="line-height:1.9"><b>${esc(name)}</b> اتضاف لفريقك، واتعمله كود دخول خاص بيه ومقفول على رقمه.<br>ابعتيله الكود على WhatsApp بضغطة.</p>`,`<button class="btn o" onclick="closeModal()">بعدين</button><button class="btn g3" onclick="closeModal();sendMemberCode('${r.code}')">💬 ابعتله كود الدخول</button>`)}
+    openModal('✅ اتضاف للفريق',`<p style="line-height:1.9"><b>${esc(name)}</b> اتضاف لفريقك، واتعمله كود دخول خاص بيه ومقفول على رقمه.<br>ابعتله الكود على WhatsApp بضغطة.</p>`,`<button class="btn o" onclick="closeModal()">بعدين</button><button class="btn g3" onclick="closeModal();sendMemberCode('${r.code}')">💬 ابعتله كود الدخول</button>`)}
   catch(e){toast(errText(e))}
 }
 function sendMemberCode(code){
@@ -1739,7 +1775,7 @@ async function pollChat(){
 }
 function updateChatBadge(){const n=totalUnread(),el=$('chatBadge');if(el){el.textContent=n;el.style.display=n?'inline-block':'none'}}
 function chatView(){
-  if(session.role==='solo')return `<section class="sec"><h2>💭 Chat</h2><div class="sub">Chat متاح للفرق (أكواد المديرين وفرقهم)</div><div class="empty">كود SLS فردي — مفيش فريق تتكلمي معاه.</div></section>`;
+  if(session.role==='solo')return `<section class="sec"><h2>💭 Chat</h2><div class="sub">Chat متاح للفرق (أكواد المديرين وفرقهم)</div><div class="empty">كود SLS فردي — مفيش فريق تتكلم معاه.</div></section>`;
   const people=[];if(teamCache){if(teamCache.manager&&teamCache.manager.code!==session.code)people.push({code:teamCache.manager.code,name:teamCache.manager.name||'المدير'});(teamCache.members||[]).filter(m=>m.active&&m.code!==session.code).forEach(m=>people.push(m))}
   const convs=[{code:'',name:'👥 Chat الفريق (عام)'},...people.map(p=>({code:p.code,name:'👤 '+p.name}))];
   return `<section class="sec"><h2>💭 Chat</h2><div class="sub">Chat عام للفريق كله، أو رسالة خاصة لأي حد</div>
@@ -1747,7 +1783,7 @@ function chatView(){
     <div id="chatBox" style="height:52vh;overflow-y:auto;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px"></div>
     <div style="display:flex;gap:6px;margin-top:8px;align-items:flex-end">
       <label class="btn o" style="padding:10px 12px">📎<input type="file" class="hidden" onchange="sendFile(event)"></label>
-      <textarea id="chatIn" rows="1" placeholder="اكتبي رسالة..." style="flex:1;border:1.5px solid var(--line);border-radius:14px;padding:10px;resize:none;max-height:120px"></textarea>
+      <textarea id="chatIn" rows="1" placeholder="اكتب رسالة..." style="flex:1;border:1.5px solid var(--line);border-radius:14px;padding:10px;resize:none;max-height:120px"></textarea>
       <button class="btn g" onclick="sendChat()">إرسال</button>
     </div></section>`;
 }
@@ -1771,7 +1807,7 @@ function sendChat(){
 async function sendFile(e){
   const f=e.target.files[0];e.target.value='';if(!f)return;
   if(f.size>10*1024*1024){toast('الملف أكبر من 10 ميجا');return}
-  if(!navigator.onLine){toast('محتاجة إنترنت لرفع الملفات');return}
+  if(!navigator.onLine){toast('محتاج إنترنت لرفع الملفات');return}
   toast('جاري رفع الملف...');
   const safe=f.name.replace(/[^\w.\-]+/g,'_').slice(-60)||'file';
   const path=`${session.space}/${uid()}-${safe}`;
@@ -1779,7 +1815,7 @@ async function sendFile(e){
     const r=await fetch(`${SB_URL}/storage/v1/object/chat_attachments/${path}`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':f.type||'application/octet-stream'},body:f});
     if(!r.ok)throw new Error(await r.text());
     chatStore.queue.push({to:chatWith,body:'',url:`${SB_URL}/storage/v1/object/public/chat_attachments/${path}`,name:f.name});saveChat();drawChat();pollChat();toast('اتبعت ✅');
-  }catch(err){console.warn(err);toast('الملف ما اترفعش — جربي تاني')}
+  }catch(err){console.warn(err);toast('الملف ما اترفعش — جرب تاني')}
 }
 
 
@@ -1816,7 +1852,7 @@ async function groupsTemplate(){
 /* ---------- ملاحظات ذكية تلقائية للتقارير ---------- */
 function autoNotesCo(type,L,inM,from,to){
   const N=[],followed=L.filter(c=>inM(c).length),notF=L.filter(c=>!inM(c).length);
-  if(L.length){N.push(`• نسبة التغطية: اتابعتي ${followed.length} من ${L.length} شركة (${Math.round(followed.length/L.length*100)}%).`)}
+  if(L.length){N.push(`• نسبة التغطية: اتابعت ${followed.length} من ${L.length} شركة (${Math.round(followed.length/L.length*100)}%).`)}
   if(notF.length){const oldest=notF.slice().sort((a,b)=>coLast(a)-coLast(b)).slice(0,3).map(c=>c.name);N.push(`• الأولوية الشهر الجاي: ${oldest.join('، ')}${notF.length>3?' وغيرهم':''} — ما اتابعوش الشهر ده.`)}
   if(followed.length){const top=followed.slice().sort((a,b)=>inM(b).length-inM(a).length)[0];N.push(`• أكتر شركة اتابعت: ${top.name} (${inM(top).length} متابعة).`)}
   const lateNow=L.filter(c=>coState(c)==='late');if(lateNow.length)N.push(`• ${lateNow.length} شركة عدّى عليها ميعاد التذكير دلوقتي.`);
@@ -1863,7 +1899,7 @@ async function onCoPicked(e,type){
       else{db.companies.push({id:uid(),type,interval:c.interval||7,createdAt:Date.now(),by:session.name,...c,comments:c.comments.slice().reverse().map(t=>({text:t,at:Date.now(),by:'من الشيت'}))});add++}
     });
   });
-  saveDB();render();kAlert(`تم ✅\nشركات جديدة: ${add}\nشركات اتحدثت: ${upd}`+(add+upd?'':'\n\nملقتش شركات — اتأكدي إن فيه عمود «اسم الشركة» أو استخدمي النموذج الجاهز.'));
+  saveDB();render();kAlert(`تم ✅\nشركات جديدة: ${add}\nشركات اتحدثت: ${upd}`+(add+upd?'':'\n\nملقتش شركات — اتأكد إن فيه عمود «اسم الشركة» أو استخدم النموذج الجاهز.'));
 }
 async function coTemplate(type){
   try{await loadExcelJS()}catch(_){toast('محتاج إنترنت');return}
@@ -1872,7 +1908,7 @@ async function coTemplate(type){
   verticalSheet(wb,type==='owners'?'Owners':'Brokers',H,H.map(h=>/Comment|عنوان|Link|Location/.test(h)?28:16),100,ws=>{
     const col=H.length-3;for(let r=2;r<=101;r++)ws.getRow(r).getCell(col).dataValidation={type:'list',allowBlank:true,formulae:['"7,15,30"']}});
   const g=wb.addWorksheet('طريقة الاستخدام',{views:[{rightToLeft:true}]});g.columns=[{width:90}];
-  ['📌 طريقة ملء Sheet الشركات','• كل شركة في صف لوحده.','• اسم الشركة لازم يتكتب، والباقي اختياري.','• تقدري تزودي أعمدة Comment براحتك.','• لو الشركة موجودة قبل كده بنفس الاسم والمشروع، بياناتها بتتحدث من غير تكرار.']
+  ['📌 طريقة ملء Sheet الشركات','• كل شركة في صف لوحده.','• اسم الشركة لازم يتكتب، والباقي اختياري.','• تقدر تزود أعمدة Comment براحتك.','• لو الشركة موجودة قبل كده بنفس الاسم والمشروع، بياناتها بتتحدث من غير تكرار.']
     .forEach((l,i)=>{const c=g.getCell('A'+(i+1));c.value=l;c.font={bold:i===0,size:i===0?14:12,name:'Arial'};g.getRow(i+1).height=26});
   await saveWb(wb,`KEYORA_نموذج_${type==='owners'?'Owners':'Brokers'}.xlsx`);toast('النموذج نزل ✅');
 }
@@ -1890,7 +1926,7 @@ function coRangeLines(type,from,to,label){
 }
 function coGeneralReport(type){
   openModal('📊 التقرير الذكي — '+CO_TITLE[type],`<div class="fld"><label>الفترة</label><select id="cg_p" onchange="$('cg_t').value=coRangeLines('${type}',Date.now()-(+this.value)*864e5,Date.now()+1,'التقرير الذكي')"><option value="7">آخر أسبوع</option><option value="30" selected>آخر شهر</option><option value="90">آخر 3 شهور</option></select></div>
-    <div class="fld"><label>تقدري تعدلي فيه قبل الإرسال</label><textarea id="cg_t" rows="18" style="line-height:1.8"></textarea></div>`,
+    <div class="fld"><label>تقدر تعدل فيه قبل الإرسال</label><textarea id="cg_t" rows="18" style="line-height:1.8"></textarea></div>`,
   `<button class="btn o" onclick="copyText($('cg_t').value).then(()=>toast('اتنسخ ✅'))">📋 نسخ</button><button class="btn g3" onclick="openWa('',$('cg_t').value)">💬 WhatsApp</button><button class="btn g" onclick="printText('التقرير الذكي',$('cg_t').value)">🖨️ PDF</button>`);
   $('cg_t').value=coRangeLines(type,Date.now()-30*864e5,Date.now()+1,'التقرير الذكي');
 }
@@ -1901,11 +1937,11 @@ let viewTab='today',matchTab='match';
 function t12(hm){if(!hm)return '';let [h,m]=hm.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ${ap}`}
 const getView=id=>(db.viewings||[]).find(v=>v.id===id);
 function viewingsHtml(){
-  const t=today(),V=(db.viewings||[]).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const t=today(),V=(db.viewings||[]).filter(vis).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const L=viewTab==='today'?V.filter(v=>v.date===t):viewTab==='next'?V.filter(v=>v.date>t):V.filter(v=>v.date<t).reverse();
   const groups={};L.forEach(v=>{(groups[v.date]=groups[v.date]||{AM:[],PM:[]})[(+String(v.time||'00').split(':')[0])>=12?'PM':'AM'].push(v)});
   const card=v=>`<div class="ucard" style="${v.status==='اتلغت'?'opacity:.6':''}">
-      <div class="t"><div><div class="no" style="direction:ltr;text-align:right">${t12(v.time)}</div><div class="pj">${esc(v.clientName||'')} ${v.clientPhone?'• <span dir="ltr">'+esc(v.clientPhone)+'</span>':''}</div></div><span class="bd ${v.status==='اتعملت'?'g':v.status==='اتلغت'?'red':'gold'}">${esc(v.status||'مؤكدة')}</span></div>
+      <div class="t"><div><div class="no" style="direction:ltr;text-align:start">${t12(v.time)}</div><div class="pj">${esc(v.clientName||'')} ${v.clientPhone?'• <span dir="ltr">'+esc(v.clientPhone)+'</span>':''}</div></div><span class="bd ${v.status==='اتعملت'?'g':v.status==='اتلغت'?'red':'gold'}">${esc(v.status||'مؤكدة')}</span></div>
       <div class="badges">${v.unit?`<span class="bd g">🏠 ${esc(v.unit)}</span>`:''}${v.location?`<span class="bd">📍 ${esc(v.location)}</span>`:''}${v.by&&v.by!==session.name?`<span class="bd">👤 ${esc(v.by)}</span>`:''}</div>
       ${v.notes?`<div class="cmt">${esc(v.notes)}</div>`:''}
       <div class="acts"><button class="wa" onclick="viewRemind('${v.id}')">💬 تذكير</button><button onclick="openQuick('call','${esc(v.clientPhone||'')}')">📞</button><button onclick="openLink(gcalLink(getView('${v.id}')))">📆</button><button onclick="viewForm('${v.id}')">✏️</button><button onclick="delView('${v.id}')">🗑️</button></div>
@@ -1932,7 +1968,7 @@ function viewForm(id,pre){
 function saveView(id){
   const v=id?getView(id):{id:uid(),createdAt:Date.now(),by:session.name};
   v.date=$('v_date').value;v.time=$('v_time').value;v.clientName=$('v_name').value.trim();v.clientPhone=$('v_phone').value.trim();v.unit=$('v_unit').value.trim();v.location=$('v_loc').value.trim();v.status=$('v_st').value;v.notes=$('v_notes').value.trim();
-  if(!v.date||!v.time){toast('حددي التاريخ والوقت');return}
+  if(!v.date||!v.time){toast('حدد التاريخ والوقت');return}
   if(!id){db.viewings=db.viewings||[];db.viewings.push(v);const r=db.reqs.find(x=>samePhone(x.phone,v.clientPhone));if(r){r.status=r.status==='جديد'||r.status==='جاري التواصل'?'معاينة':r.status;addComment(r,`📅 معاينة ${v.date} ${t12(v.time)}${v.unit?' — '+v.unit:''}`)}}
   viewTab=v.date===today()?'today':v.date>today()?'next':'past';
   saveDB();closeModal();if(current!=='match'){matchTab='view';go('match')}else render();toast('اتسجلت المعاينة ✅');
@@ -1948,16 +1984,16 @@ const AD_TPL=[['fb','📘 بوست Facebook / Instagram'],['wa','💬 رسالة
 function adsView(){
   const tabs=`<div class="tabs">${[['ads','📣 الإعلانات'],['bc','📨 Broadcast']].map(([k,l])=>`<button class="${k===adsTab?'on':''}" onclick="adsTab='${k}';render()">${l}</button>`).join('')}</div>`;
   if(adsTab==='ads')return `<section class="sec"><h2>📣 الإعلانات و Broadcast</h2><div class="sub">إعلان احترافي جاهز لأي وحدة في ثانية</div>${tabs}
-    <div class="fld"><label>دوري على الوحدة (رقم الوحدة أو المشروع)</label><input id="ad_q" placeholder="مثلاً: BS15 أو 95" oninput="adSearch()"></div>
+    <div class="fld"><label>دوّر على الوحدة (رقم الوحدة أو المشروع)</label><input id="ad_q" placeholder="مثلاً: BS15 أو 95" oninput="adSearch()"></div>
     <div class="fld"><select id="ad_unit" onchange="adGen()"></select></div>
     <div class="fld"><label>شكل الإعلان</label><select id="ad_tpl" onchange="adGen()">${AD_TPL.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
-    <div class="fld"><label>لينكات النشر (Groups / صفحات / Communities) — كل لينك في سطر، وممكن تكتبي اسمه قبله</label><textarea id="ad_links" rows="4" dir="ltr" placeholder="جروب التجمع https://chat.whatsapp.com/...&#10;https://facebook.com/groups/..." oninput="db.adLinks=this.value;saveDB()">${esc(db.adLinks||'')}</textarea></div>
-    <div class="fld"><label>الإعلان (تقدري تعدلي فيه)</label><textarea id="ad_text" rows="12" style="line-height:1.8"></textarea></div>
+    <div class="fld"><label>لينكات النشر (Groups / صفحات / Communities) — كل لينك في سطر، وممكن تكتب اسمه قبله</label><textarea id="ad_links" rows="4" dir="ltr" placeholder="جروب التجمع https://chat.whatsapp.com/...&#10;https://facebook.com/groups/..." oninput="db.adLinks=this.value;saveDB()">${esc(db.adLinks||'')}</textarea></div>
+    <div class="fld"><label>الإعلان (تقدر تعدل فيه)</label><textarea id="ad_text" rows="12" style="line-height:1.8"></textarea></div>
     <div class="toolbar"><button class="btn o" style="flex:1" onclick="copyText($('ad_text').value).then(()=>toast('اتنسخ ✅'))">📋 نسخ</button><button class="btn g3" style="flex:1" onclick="openWa('',$('ad_text').value)">💬 WhatsApp</button></div>
-    <button class="btn g3" style="width:100%;margin-bottom:8px" onclick="adShareStart()">🚀 انشري على اللينكات (${adLinksCount()})</button>
+    <button class="btn g3" style="width:100%;margin-bottom:8px" onclick="adShareStart()">🚀 انشر على اللينكات (${adLinksCount()})</button>
     <button class="btn g" style="width:100%" onclick="db.groupMsg=$('ad_text').value;saveDB();coTab.owners='groups';go('owners');toast('الإعلان اتحط في Launch ✅')">🚀 ابعته Launch للـ Groups والـ Communities</button></section>`;
-  const projs=[...new Set(db.reqs.map(r=>r.project).filter(Boolean))].sort();
-  return `<section class="sec"><h2>📣 الإعلانات و Broadcast</h2><div class="sub">رسالة واحدة باسم كل عميل — تبعتيها لكل العملاء المناسبين واحد ورا التاني</div>${tabs}
+  const projs=[...new Set(R().map(r=>r.project).filter(Boolean))].sort();
+  return `<section class="sec"><h2>📣 الإعلانات و Broadcast</h2><div class="sub">رسالة واحدة باسم كل عميل — تبعتها لكل العملاء المناسبين واحد ورا التاني</div>${tabs}
     <div class="fgrid">
       <div class="fld"><label>القسم</label><select id="bc_cat" onchange="bcCount()"><option value="">الكل</option>${Object.keys(CAT_NAMES).map(k=>`<option value="${k}">${CAT_NAMES[k]}</option>`).join('')}</select></div>
       <div class="fld"><label>المشروع</label><select id="bc_proj" onchange="bcCount()"><option value="">الكل</option>${projs.map(p=>`<option>${esc(p)}</option>`).join('')}</select></div>
@@ -1966,16 +2002,16 @@ function adsView(){
     </div>
     <div class="shrow" style="text-align:center"><b id="bc_n" style="font-size:20px;color:var(--g)">0</b><div class="mt" style="margin:0">عميل هيوصلهم الرسالة</div></div>
     <div class="fld"><label>نص الرسالة اللي هتتبعت لكل العملاء</label>
-      <button type="button" class="btn o s" style="margin-bottom:6px" onclick="bcInsName()">➕ حطي اسم العميل هنا</button>
+      <button type="button" class="btn o s" style="margin-bottom:6px" onclick="bcInsName()">➕ حط اسم العميل هنا</button>
       <textarea id="bc_msg" rows="4" oninput="bcPrev()" placeholder="مثلاً: نزل عندنا مشروع جديد في التجمع بمقدم 5%...">${esc(db.bcMsg||'أهلاً {الاسم} 🌹\n')}</textarea>
       <div class="mt" id="bc_prev" style="margin-top:6px;font-size:12.5px"></div></div>
-    <div class="toolbar"><button class="btn o" style="flex:1" onclick="bcCopyNums()">📋 نسخ الأرقام</button><button class="btn g3" style="flex:1" onclick="bcStart()">📨 ابدأي الإرسال</button></div>
-    <div class="soon" style="font-size:13px">💡 «ابدأي الإرسال» بيفتح WhatsApp لكل عميل برسالة فيها اسمه، وأنتي تدوسي إرسال وترجعي للتالي. و«نسخ الأرقام» لو عايزة تعملي Broadcast List من WhatsApp نفسه.</div></section>`;
+    <div class="toolbar"><button class="btn o" style="flex:1" onclick="bcCopyNums()">📋 نسخ الأرقام</button><button class="btn g3" style="flex:1" onclick="bcStart()">📨 ابدأ الإرسال</button></div>
+    <div class="soon" style="font-size:13px">💡 «ابدأ الإرسال» بيفتح WhatsApp لكل عميل برسالة فيها اسمه، وتدوس إرسال وترجع للتالي. و«نسخ الأرقام» لو عايز تعمل Broadcast List من WhatsApp نفسه.</div></section>`;
 }
 function bcInsName(){const t=$('bc_msg'),p=t.selectionStart??t.value.length;t.value=t.value.slice(0,p)+'{الاسم}'+t.value.slice(p);t.focus();bcPrev()}
 function bcPrev(){const t=$('bc_msg'),e=$('bc_prev');if(!t||!e)return;const n=(db.reqs.find(r=>r.name)||{}).name||'محمد';e.innerHTML='👀 هتوصل للعميل كده: '+esc(t.value.replace(/\{الاسم\}/g,n).split('\n')[0].slice(0,70))+(t.value.includes('{الاسم}')?'':' <span style="color:var(--red)">(من غير اسم العميل)</span>')}
 function adSearch(){
-  const q=norm($('ad_q')?.value||'');const L=db.units.filter(u=>u.status!=='مباع'&&(!q||norm([u.unitNo,u.project,u.block,u.area].join(' ')).includes(q))).slice(0,100);
+  const q=norm($('ad_q')?.value||'');const L=U().filter(u=>u.status!=='مباع'&&(!q||norm([u.unitNo,u.project,u.block,u.area].join(' ')).includes(q))).slice(0,100);
   $('ad_unit').innerHTML=L.length?L.map(u=>`<option value="${u.id}">${esc(u.unitNo)} — ${esc(u.project||'')} ${u.area?'• '+u.area+'م²':''} • ${fmt(unitPrice(u))}</option>`).join(''):'<option value="">مفيش وحدات</option>';adGen();
 }
 function adGen(){
@@ -1988,16 +2024,16 @@ function adGen(){
 }
 function bcList(){
   const c=$('bc_cat').value,pj=$('bc_proj').value,st=$('bc_st').value,mn=num($('bc_min').value);
-  return db.reqs.filter(r=>r.phone&&(!c||r.cat===c)&&(!pj||r.project===pj)&&(st?r.status===st:!CLOSED_REQ.includes(r.status))&&(!mn||(r.budget||0)>=mn));
+  return R().filter(r=>r.phone&&(!c||r.cat===c)&&(!pj||r.project===pj)&&(st?r.status===st:!CLOSED_REQ.includes(r.status))&&(!mn||(r.budget||0)>=mn));
 }
 function bcCount(){setTimeout(bcPrev,0);const el=$('bc_n');if(el)el.textContent=bcList().length}
 async function bcCopyNums(){const L=bcList();if(!L.length){toast('مفيش عملاء');return}await copyText(L.map(r=>r.phone).join('\n'));toast(`اتنسخ ${L.length} رقم ✅`)}
 let bc=null;
-function bcStart(){const msg=$('bc_msg').value.trim();if(!msg){toast('اكتبي الرسالة');return}db.bcMsg=msg;saveDB();const L=bcList();if(!L.length){toast('مفيش عملاء بالفلتر ده');return}bc={msg,list:L.map(r=>r.id),i:0};bcShow()}
+function bcStart(){const msg=$('bc_msg').value.trim();if(!msg){toast('اكتب الرسالة');return}db.bcMsg=msg;saveDB();const L=bcList();if(!L.length){toast('مفيش عملاء بالفلتر ده');return}bc={msg,list:L.map(r=>r.id),i:0};bcShow()}
 function bcShow(){
-  const r=getReq(bc.list[bc.i]);if(!r){closeModal();toast('✅ خلصتي الـ Broadcast');return}
-  openModal('📨 Broadcast',`<p style="color:var(--muted);margin-bottom:8px">${bc.i+1} من ${bc.list.length}</p><div class="shrow"><div class="nm">${esc(r.name)}</div><div class="mt" dir="ltr" style="text-align:right">${esc(r.phone)}</div></div><div class="cmt" style="white-space:pre-wrap">${esc(bc.msg.replace(/\{الاسم\}/g,r.name))}</div>`,
-  `<button class="btn o" onclick="bc.i++;bcShow()">تخطي</button><button class="btn g3" onclick="openWa(getReq(bc.list[bc.i]).phone,bc.msg.replace(/\\{الاسم\\}/g,getReq(bc.list[bc.i]).name));bc.i++;setTimeout(bcShow,400)">💬 ابعت وانتقلي للتالي</button>`);
+  const r=getReq(bc.list[bc.i]);if(!r){closeModal();toast('✅ خلصت الـ Broadcast');return}
+  openModal('📨 Broadcast',`<p style="color:var(--muted);margin-bottom:8px">${bc.i+1} من ${bc.list.length}</p><div class="shrow"><div class="nm">${esc(r.name)}</div><div class="mt" dir="ltr" style="text-align:start">${esc(r.phone)}</div></div><div class="cmt" style="white-space:pre-wrap">${esc(bc.msg.replace(/\{الاسم\}/g,r.name))}</div>`,
+  `<button class="btn o" onclick="bc.i++;bcShow()">تخطي</button><button class="btn g3" onclick="openWa(getReq(bc.list[bc.i]).phone,bc.msg.replace(/\\{الاسم\\}/g,getReq(bc.list[bc.i]).name));bc.i++;setTimeout(bcShow,400)">💬 ابعت وانتقل للتالي</button>`);
 }
 setInterval(()=>{if(current==='ads'&&adsTab==='bc')bcCount()},1500);
 
@@ -2019,13 +2055,13 @@ function guideView(){
     ${P.length?`<div class="cards">${P.map(p=>`<div class="ucard"><div class="t"><div><div class="no" style="direction:rtl">${esc(p.name)}</div><div class="pj">${esc(p.developer||'')}${p.location?' • 📍 '+esc(p.location):''}</div></div></div>
       <div class="badges">${p.types?`<span class="bd g">${esc(p.types)}</span>`:''}${p.priceFrom?`<span class="bd blue">💰 من ${fmt(p.priceFrom)}${p.priceTo?' لـ '+fmt(p.priceTo):''}</span>`:''}${p.downPct?`<span class="bd">مقدم ${p.downPct}%</span>`:''}${p.years?`<span class="bd">${p.years} سنين</span>`:''}${p.delivery?`<span class="bd">🗝️ ${esc(p.delivery)}</span>`:''}</div>
       ${p.features?`<div class="cmt">${esc(p.features)}</div>`:''}
-      <div class="acts"><button class="wa" onclick="openWa('',projText('${p.id}'))">💬 ابعت للعميل</button>${p.link?`<button onclick="openLink('${esc(p.link)}')">📄 Brochure</button>`:''}<button onclick="projForm('${p.id}')">✏️</button><button onclick="delProj('${p.id}')">🗑️</button></div></div>`).join('')}</div>`:'<div class="empty">لسه مفيش مشاريع. ضيفي المشاريع اللي بتشتغلي عليها عشان تبقى معلوماتها جاهزة.</div>'}</section>`}
+      <div class="acts"><button class="wa" onclick="openWa('',projText('${p.id}'))">💬 ابعت للعميل</button>${p.link?`<button onclick="openLink('${esc(p.link)}')">📄 Brochure</button>`:''}<button onclick="projForm('${p.id}')">✏️</button><button onclick="delProj('${p.id}')">🗑️</button></div></div>`).join('')}</div>`:'<div class="empty">لسه مفيش مشاريع. ضيف المشاريع اللي بتشتغل عليها عشان تبقى معلوماتها جاهزة.</div>'}</section>`}
   const S=[...BASE_SCRIPTS,...(db.scripts||[])];
   return `<section class="sec"><h2>📘 المشاريع و Scripts</h2><div class="sub">ردود جاهزة للمكالمات والاعتراضات — عربي و English</div>${tabs}
     ${sigBox()}
     <button class="btn g" style="width:100%;margin-bottom:12px" onclick="scriptForm()">+ إضافة Script</button>
     ${S.map(s=>{const lang=scriptLang[s.id]||'ar',txt=fillSig(lang==='ar'?s.ar:(s.en||''));return `<div class="ucard" style="margin-bottom:8px"><div class="t"><div class="no" style="direction:rtl;font-size:15px">${esc(s.t)}</div><button class="btn o s" onclick="scriptLang['${s.id}']='${lang==='ar'?'en':'ar'}';render()">🌐 ${lang==='ar'?'EN':'AR'}</button></div>
-      <div class="cmt" style="white-space:pre-wrap;${lang==='en'?'direction:ltr;text-align:left':''}">${esc(txt||'— مفيش نسخة English لسه — اضغطي «ترجمة»')}</div>
+      <div class="cmt" style="white-space:pre-wrap;${lang==='en'?'direction:ltr;text-align:left':''}">${esc(txt||'— مفيش نسخة English لسه — اضغط «ترجمة»')}</div>
       <div class="acts"><button onclick="copyText(${JSON.stringify(txt).replace(/"/g,'&quot;')}).then(()=>toast('اتنسخ ✅'))">📋 نسخ</button><button class="wa" onclick="openWa('',${JSON.stringify(txt).replace(/"/g,'&quot;')})">💬 WhatsApp</button>${!s.en||String(s.id).startsWith('u')?`<button onclick="openLink('https://translate.google.com/?sl=ar&tl=en&op=translate&text='+encodeURIComponent(${JSON.stringify(s.ar).replace(/"/g,'&quot;')}))">🔤 ترجمة</button>`:''}${String(s.id).startsWith('u')?`<button onclick="scriptForm('${s.id}')">✏️</button><button onclick="delScript('${s.id}')">🗑️</button>`:''}</div></div>`}).join('')}</section>`;
 }
 function projForm(id){
@@ -2033,33 +2069,33 @@ function projForm(id){
   openModal(id?'✏️ تعديل المشروع':'+ مشروع جديد',`<div class="fgrid">${PROJ_F.map(([k,l,t])=>`<div class="fld ${k==='features'?'full':''}"><label>${l}</label>${k==='features'?`<textarea id="pf_${k}" rows="3">${esc(p[k]||'')}</textarea>`:`<input id="pf_${k}" ${t?'inputmode="decimal"':''} value="${esc(p[k]??'')}">`}</div>`).join('')}</div>`,
   `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveProj('${id||''}')">💾 حفظ</button>`);
 }
-function saveProj(id){const p=id?db.projects.find(x=>x.id===id):{id:uid(),by:session.name};PROJ_F.forEach(([k,,t])=>{const v=$('pf_'+k).value.trim();p[k]=t?num(v):v});if(!p.name){toast('اكتبي اسم المشروع');return}if(!id){db.projects=db.projects||[];db.projects.push(p)}saveDB();closeModal();render()}
+function saveProj(id){const p=id?db.projects.find(x=>x.id===id):{id:uid(),by:session.name};PROJ_F.forEach(([k,,t])=>{const v=$('pf_'+k).value.trim();p[k]=t?num(v):v});if(!p.name){toast('اكتب اسم المشروع');return}if(!id){db.projects=db.projects||[];db.projects.push(p)}saveDB();closeModal();render()}
 async function delProj(id){if(!await kAsk('حذف المشروع؟'))return;db.projects=db.projects.filter(x=>x.id!==id);saveDB();render()}
 function projText(id){const p=db.projects.find(x=>x.id===id);return [`🏗️ ${p.name}${p.developer?' — '+p.developer:''}`,p.location&&`📍 ${p.location}`,p.types&&`🏠 ${p.types}`,p.priceFrom&&`💰 الأسعار تبدأ من ${fmt(p.priceFrom)} ج.م`,p.downPct&&`💳 مقدم ${p.downPct}%${p.years?' وتقسيط على '+p.years+' سنين':''}`,p.delivery&&`🗝️ الاستلام: ${p.delivery}`,p.features&&`✨ ${p.features}`,p.link&&`📄 ${p.link}`,'',`📞 ${sig()} — ${session.phone}`].filter(x=>x!==undefined&&x!==null&&x!==false&&x!==0).join('\n')}
 function scriptForm(id){const s=id?db.scripts.find(x=>x.id===id):{};
   openModal(id?'✏️ تعديل Script':'+ Script جديد',`<div class="fld"><label>العنوان</label><input id="sc_t" value="${esc(s.t||'')}"></div><div class="fld"><label>النص بالعربي</label><textarea id="sc_ar" rows="5">${esc(s.ar||'')}</textarea></div><div class="fld"><label>English (اختياري)</label><textarea id="sc_en" rows="5" dir="ltr">${esc(s.en||'')}</textarea></div>`,
   `<button class="btn o" onclick="closeModal()">إلغاء</button><button class="btn g" onclick="saveScript('${id||''}')">💾 حفظ</button>`)}
-function saveScript(id){const s=id?db.scripts.find(x=>x.id===id):{id:'u'+uid()};s.t=$('sc_t').value.trim();s.ar=$('sc_ar').value.trim();s.en=$('sc_en').value.trim();if(!s.t||!s.ar){toast('اكتبي العنوان والنص');return}if(!id){db.scripts=db.scripts||[];db.scripts.push(s)}saveDB();closeModal();render()}
+function saveScript(id){const s=id?db.scripts.find(x=>x.id===id):{id:'u'+uid()};s.t=$('sc_t').value.trim();s.ar=$('sc_ar').value.trim();s.en=$('sc_en').value.trim();if(!s.t||!s.ar){toast('اكتب العنوان والنص');return}if(!id){db.scripts=db.scripts||[];db.scripts.push(s)}saveDB();closeModal();render()}
 async function delScript(id){if(!await kAsk('حذف الـ Script؟'))return;db.scripts=db.scripts.filter(x=>x.id!==id);saveDB();render()}
 
 /* ---------- الشروحات والتثبيت ---------- */
 function helpView(){
-  const sec=[['🏠','الوحدات السكنية / التجاري / الإيجار / Resale','اسحبي Sheet الشركة (أفقي أو رأسي)، البرنامج بيفرز الوحدات لوحده. كل وحدة فيها السعرين وحاسبة السداد وزرار إرسال.'],['👥','العملاء','كل عميل ليه Comments مفتوحة. اكتبي «لم يرد» أو «كلمني بكره» والبرنامج يفكرك. وعداد بيوريكي اتابعتي كام عميل النهارده.'],['⚡','المطابقة والمعاينات','بمجرد ما تسجلي طلب العميل، البرنامج يطلعلك الوحدات المطابقة والقريبة، ويبلغك أول ما تنزل وحدة جديدة تناسبه. وجدول معاينات AM/PM.'],['💡','ردود مقنعة','لو كتبتي في Comment «مش مهتم» أو «البادجيت قليل» أو «هفكر»، البرنامج يجهزلك رد مقنع ووحدات بديلة.'],['🏖️','المصايف والساحلي','الساحل والبحر الأحمر وسيناء — بالمدينة ودليل كل منطقة. الخريطة: اختاري مدينة أو مشروع من الفلاتر ← 🗺️ الخريطة، أو من «📋 تفاصيل وحاسبة» في أي وحدة.'],['🏢','Owners و Brokers','بيانات الشركات + سجل متابعة + تذكير كل 7/15/30 يوم + تقرير ذكي وشهري جاهز للطباعة.'],['🚀','Launch','رسالة واحدة توصل للكل عن طريق Communities، و Groups بالدفعات.'],['📣','الإعلانات و Broadcast','إعلان جاهز لأي وحدة، ورسالة باسم كل عميل لكل العملاء المناسبين.'],['📘','المشاريع و Scripts','معلومات المشاريع جاهزة، وردود جاهزة للمكالمات والاعتراضات بالعربي و English.'],['☁️','Online / Offline','كل حاجة بتتحفظ أونلاين لوحدها، ولو النت فصل البرنامج بيكمل عادي ويرفع أول ما يرجع.']];
-  return `<section class="sec"><h2>📲 الشروحات والتثبيت</h2><div class="sub">ثبتي البرنامج كأيقونة على الموبايل أو الكمبيوتر</div>
+  const sec=[['🏠','الوحدات السكنية / التجاري / الإيجار / Resale','اسحب Sheet الشركة (أفقي أو رأسي)، البرنامج بيفرز الوحدات لوحده. كل وحدة فيها السعرين وحاسبة السداد وزرار إرسال.'],['👥','العملاء','كل عميل ليه Comments مفتوحة. اكتب «لم يرد» أو «كلمني بكره» والبرنامج يفكرك. وعداد بيوريك اتابعت كام عميل النهارده.'],['⚡','المطابقة والمعاينات','بمجرد ما تسجل طلب العميل، البرنامج يطلعلك الوحدات المطابقة والقريبة، ويبلغك أول ما تنزل وحدة جديدة تناسبه. وجدول معاينات AM/PM.'],['💡','ردود مقنعة','لو كتبت في Comment «مش مهتم» أو «البادجيت قليل» أو «هفكر»، البرنامج يجهزلك رد مقنع ووحدات بديلة.'],['🏖️','المصايف والساحلي','الساحل والبحر الأحمر وسيناء — بالمدينة ودليل كل منطقة. الخريطة: اختار مدينة أو مشروع من الفلاتر ← 🗺️ الخريطة، أو من «📋 تفاصيل وحاسبة» في أي وحدة.'],['🏢','Owners و Brokers','بيانات الشركات + سجل متابعة + تذكير كل 7/15/30 يوم + تقرير ذكي وشهري جاهز للطباعة.'],['🚀','Launch','رسالة واحدة توصل للكل عن طريق Communities، و Groups بالدفعات.'],['📣','الإعلانات و Broadcast','إعلان جاهز لأي وحدة، ورسالة باسم كل عميل لكل العملاء المناسبين.'],['📘','المشاريع و Scripts','معلومات المشاريع جاهزة، وردود جاهزة للمكالمات والاعتراضات بالعربي و English.'],['☁️','Online / Offline','كل حاجة بتتحفظ أونلاين لوحدها، ولو النت فصل البرنامج بيكمل عادي ويرفع أول ما يرجع.']];
+  return `<section class="sec"><h2>📲 الشروحات والتثبيت</h2><div class="sub">ثبت البرنامج كأيقونة على الموبايل أو الكمبيوتر</div>
     <button class="btn g" style="width:100%;margin-bottom:12px;padding:14px" onclick="installApp()">📲 تثبيت KEYORA CRM</button>
-    <div class="tipbox">💡 لو البرنامج ظاهر صغير زي شاشة الكمبيوتر: من قائمة المتصفح ⋮ شيلي علامة ✓ من قدام <b>Desktop site</b>.
+    <div class="tipbox">💡 لو البرنامج ظاهر صغير زي شاشة الكمبيوتر: من قائمة المتصفح ⋮ شيل علامة ✓ من قدام <b>Desktop site</b>.
 </div>
     <h3 style="color:var(--g);margin:6px 0 8px">📲 خطوات التثبيت</h3>
     <img src="help7.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help7.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">
     <img src="help8.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help8.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">
     ${notifyBox()}
     <div class="cards" style="margin-bottom:14px">
-      <div class="ucard"><div class="no" style="direction:rtl">📱 Android (Chrome)</div><div class="cmt">افتحي البرنامج ← قائمة ⋮ فوق ← «Install app» أو «إضافة إلى الشاشة الرئيسية».</div></div>
-      <div class="ucard"><div class="no" style="direction:rtl">🍎 iPhone (Safari)</div><div class="cmt">افتحي البرنامج في Safari ← زرار المشاركة ⬆️ ← «Add to Home Screen».</div></div>
-      <div class="ucard"><div class="no" style="direction:rtl">💻 كمبيوتر (Chrome / Edge)</div><div class="cmt">اضغطي على أيقونة التثبيت ⊕ في آخر شريط العنوان ← «Install».</div></div>
+      <div class="ucard"><div class="no" style="direction:rtl">📱 Android (Chrome)</div><div class="cmt">افتح البرنامج ← قائمة ⋮ فوق ← «Install app» أو «إضافة إلى الشاشة الرئيسية».</div></div>
+      <div class="ucard"><div class="no" style="direction:rtl">🍎 iPhone (Safari)</div><div class="cmt">افتح البرنامج في Safari ← زرار المشاركة ⬆️ ← «Add to Home Screen».</div></div>
+      <div class="ucard"><div class="no" style="direction:rtl">💻 كمبيوتر (Chrome / Edge)</div><div class="cmt">اضغط على أيقونة التثبيت ⊕ في آخر شريط العنوان ← «Install».</div></div>
     </div>
-    <h3 style="color:var(--g);margin:6px 0 8px">📖 إزاي تستخدمي البرنامج — 📱 على الموبايل</h3>
-    <div class="sub" style="margin-bottom:8px">صور حقيقية من البرنامج — اضغطي على أي صورة تكبر</div>
+    <h3 style="color:var(--g);margin:6px 0 8px">📖 إزاي تستخدم البرنامج — 📱 على الموبايل</h3>
+    <div class="sub" style="margin-bottom:8px">صور حقيقية من البرنامج — اضغط على أي صورة تكبر</div>
     ${[1,2,3,4].map(n=>`<img src="help${n}.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help${n}.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">`).join('')}
     <h3 style="color:var(--g);margin:6px 0 8px">💻 على الكمبيوتر</h3>
     ${[5,6].map(n=>`<img src="help${n}.webp" loading="lazy" alt="" onclick="openModal('',&quot;<img src='help${n}.webp' style='width:100%;border-radius:12px'>&quot;,'')" style="width:100%;border-radius:16px;margin-bottom:10px;border:1px solid var(--line);background:#F7F3EA;min-height:120px">`).join('')}
@@ -2067,7 +2103,7 @@ function helpView(){
     ${sec.map(([i,t,d])=>`<div class="shrow"><div class="nm">${i} ${t}</div><div class="mt" style="margin:4px 0 0;line-height:1.7">${d}</div></div>`).join('')}</section>`;
 }
 let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
-function installApp(){if(deferredInstall){deferredInstall.prompt();deferredInstall=null}else toast('اتبعي الخطوات اللي تحت حسب جهازك 👇')}
+function installApp(){if(deferredInstall){deferredInstall.prompt();deferredInstall=null}else toast('اتبع الخطوات اللي تحت حسب جهازك 👇')}
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* =========================================================
@@ -2114,7 +2150,7 @@ function cityOf(x){if(x.city)return x.city;const t=norm([x.project,x.location,x.
 /* ---------- البيانات الناقصة ---------- */
 function reqMissing(r){const m=[];if(!r.budget)m.push('الميزانية');if(!r.area)m.push('المساحة');if(!r.project&&!r.location)m.push('المشروع / المنطقة');if(!r.unitType)m.push('نوع الوحدة');if(!r.payMode)m.push('كاش ولا تقسيط');return m}
 function unitMissing(u){const m=[];if(!unitPrice(u))m.push('السعر');if(!u.area)m.push('المساحة');if(!u.project)m.push('المشروع');if(!cityOf(u))m.push('المدينة');return m}
-function missingBox(list,onFix){return list.length?`<div class="bd gold" style="display:block;border-radius:12px;padding:8px 10px;line-height:1.7">⚠️ ناقص: ${list.join('، ')}<br><small style="font-weight:500">كل ما تكمّلي البيانات، البرنامج يطابق ويساعدك أكتر</small>${onFix?` <a href="#" onclick="${onFix};return false" style="color:var(--g);font-weight:700">كمّلي دلوقتي ←</a>`:''}</div>`:''}
+function missingBox(list,onFix){return list.length?`<div class="bd gold" style="display:block;border-radius:12px;padding:8px 10px;line-height:1.7">⚠️ ناقص: ${list.join('، ')}<br><small style="font-weight:500">كل ما تكمّل البيانات، البرنامج يطابق ويساعدك أكتر</small>${onFix?` <a href="#" onclick="${onFix};return false" style="color:var(--g);font-weight:700">كمّل دلوقتي ←</a>`:''}</div>`:''}
 
 /* ---------- المطابقة الذكية v2 (دقيقة + تقريبية) ---------- */
 function matchScore(r,u){
@@ -2130,8 +2166,8 @@ function matchScore(r,u){
   if(r.payMode==='تقسيط'&&r.downAvail&&p){const need=p*(u.downPct||10)/100;if(need>r.downAvail*1.25)return 0;if(need>r.downAvail)near=true}
   return near?1:2;
 }
-function matchesFor(r){return db.units.filter(u=>matchScore(r,u)===2)}
-function nearFor(r){return db.units.filter(u=>matchScore(r,u)===1)}
+function matchesFor(r){return U().filter(u=>matchScore(r,u)===2)}
+function nearFor(r){return U().filter(u=>matchScore(r,u)===1)}
 function reqMatches(id){
   const r=getReq(id),ex=matchesFor(r),nr=nearFor(r);
   const card=u=>`<div class="ucard"><div class="no">${esc(u.unitNo)}</div><div class="pj">${esc(u.project||'')} ${u.area?'• '+u.area+' م²':''}${cityOf(u)?' • 📍 '+esc(cityOf(u)):''}</div><div class="prices"><div><span>السعر</span><b>${fmt(unitPrice(u))}</b></div>${u.downPct?`<div><span>المقدم ${u.downPct}%</span><span>${fmt(unitPrice(u)*u.downPct/100)}</span></div>`:''}</div><div class="acts"><button class="wa" onclick="openWa('${esc(r.phone)}',unitText(getUnit('${u.id}')))">💬 ابعتها</button><button onclick="closeModal();unitDetails('${u.id}')">📋</button></div></div>`;
@@ -2146,9 +2182,9 @@ function reqMatches(id){
 function notifs(){return db.notifs=db.notifs||[]}
 function checkNewMatches(unitIds){
   if(!unitIds||!unitIds.length)return;
-  const set=new Set(unitIds),U=db.units.filter(u=>set.has(u.id));let n=0;
-  db.reqs.filter(r=>!CLOSED_REQ.includes(r.status)).forEach(r=>{
-    const ex=U.filter(u=>matchScore(r,u)===2),nr=U.filter(u=>matchScore(r,u)===1);
+  const set=new Set(unitIds),NU=db.units.filter(u=>set.has(u.id));let n=0;
+  R().filter(r=>!CLOSED_REQ.includes(r.status)).forEach(r=>{
+    const ex=NU.filter(u=>matchScore(r,u)===2),nr=NU.filter(u=>matchScore(r,u)===1);
     if(!ex.length&&!nr.length)return;
     const best=(ex[0]||nr[0]);
     notifs().unshift({id:uid(),at:Date.now(),reqId:r.id,units:[...ex,...nr].slice(0,10).map(u=>u.id),read:false,
@@ -2183,7 +2219,7 @@ const OBJ=[
 function objectionFor(r){
   const txt=norm(((r.comments||[]).slice(0,3).map(c=>c.text)).join(' '));if(!txt)return null;
   const o=OBJ.find(x=>x.rx.test(txt));if(!o)return null;
-  let alt=[];if(o.t==='الميزانية / السعر'){alt=db.units.filter(u=>u.cat===(r.cat||'res')&&u.status!=='مباع'&&unitPrice(u)).sort((a,b)=>unitPrice(a)-unitPrice(b));if(r.budget)alt=alt.filter(u=>unitPrice(u)<=r.budget*1.05);alt=alt.slice(0,3)}
+  let alt=[];if(o.t==='الميزانية / السعر'){alt=U().filter(u=>u.cat===(r.cat||'res')&&u.status!=='مباع'&&unitPrice(u)).sort((a,b)=>unitPrice(a)-unitPrice(b));if(r.budget)alt=alt.filter(u=>unitPrice(u)<=r.budget*1.05);alt=alt.slice(0,3)}
   return {o,alt};
 }
 function objectionBox(r){
@@ -2196,7 +2232,7 @@ function objectionBox(r){
 /* ---------- شرح الوحدة للمبتدئين ---------- */
 function unitExplain(u){
   const p=unitPrice(u),ppm=u.ppm||(p&&u.area?Math.round(p/u.area):0),L=[];
-  const same=db.units.filter(x=>x.project===u.project&&x.area&&unitPrice(x));const avg=same.length>2?same.reduce((s,x)=>s+unitPrice(x)/x.area,0)/same.length:0;
+  const same=U().filter(x=>x.project===u.project&&x.area&&unitPrice(x));const avg=same.length>2?same.reduce((s,x)=>s+unitPrice(x)/x.area,0)/same.length:0;
   L.push(`🏠 دي ${u.unitType||u.sub||CAT_NAMES[u.cat]} مساحتها ${u.area||'—'} م²${u.project?' في مشروع '+u.project:''}${cityOf(u)?' ('+cityOf(u)+')':''}.`);
   if(ppm)L.push(`📐 سعر المتر حوالي ${fmt(ppm)} ج.م${avg?` — ${ppm<avg?'أقل':'أعلى'} من متوسط المشروع بـ ${Math.abs(Math.round((ppm-avg)/avg*100))}%`:''}.`);
   if(u.gardenArea||u.gardenPrice)L.push(`🌿 ليها جاردن/تراس${u.gardenArea?' '+u.gardenArea+' م²':''}${u.gardenPrice?' بسعر '+fmt(u.gardenPrice):''} — ميزة قوية للعائلات وبتزود قيمة الوحدة.`);
@@ -2204,7 +2240,7 @@ function unitExplain(u){
   if(u.priceFurnished)L.push(`🛋️ «بالفرش» يعني جاهزة للسكن أو الإيجار على طول — الفرق ${fmt(u.priceFurnished-(u.priceFinished||p))} ج.م.`);
   if(u.downPct)L.push(`💳 المقدم ${u.downPct}% = ${fmt(p*u.downPct/100)} ج.م${u.years?` والباقي على ${u.years} سنين (حوالي ${fmt((p-p*u.downPct/100)/(u.years*12))} شهريًا)`:''}.`);
   if(u.formNo)L.push(`📄 رقم الاستمارة ${u.formNo}: ده رقم تسجيل الوحدة عند المطور، بيتطلب وقت الحجز.`);
-  (u.tags||[]).forEach(t=>{if(/ممنوع التقسيم/.test(t))L.push('⚠️ «ممنوع التقسيم»: لازم الدفع كاش أو بنظام محدد من المطور.');if(/تعاقد فقط/.test(t))L.push('⚠️ «تعاقد فقط»: الوحدة للتعاقد مباشرة، اسألي عن الشروط.');if(/تحويل/.test(t))L.push('ℹ️ «تحويل»: الوحدة بنظام تحويل/نقل ملكية، اتأكدي من الرسوم.')});
+  (u.tags||[]).forEach(t=>{if(/ممنوع التقسيم/.test(t))L.push('⚠️ «ممنوع التقسيم»: لازم الدفع كاش أو بنظام محدد من المطور.');if(/تعاقد فقط/.test(t))L.push('⚠️ «تعاقد فقط»: الوحدة للتعاقد مباشرة، اسأل عن الشروط.');if(/تحويل/.test(t))L.push('ℹ️ «تحويل»: الوحدة بنظام تحويل/نقل ملكية، اتأكد من الرسوم.')});
   return L.join('\n');
 }
 
@@ -2214,12 +2250,12 @@ function adLinksCount(){return String(db.adLinks||'').split('\n').filter(l=>/htt
 function adShareStart(){
   const links=String($('ad_links').value||'').split('\n').map(l=>{const m=l.match(/https?:\/\/\S+/);return m?{link:m[0],name:l.replace(m[0],'').trim()}:null}).filter(Boolean);
   db.adLinks=$('ad_links').value;saveDB();
-  const t=$('ad_text').value.trim();if(!t){toast('اختاري وحدة الأول');return}if(!links.length){toast('ضيفي لينكات النشر');return}
+  const t=$('ad_text').value.trim();if(!t){toast('اختار وحدة الأول');return}if(!links.length){toast('ضيف لينكات النشر');return}
   adShare={t,links,i:0};adShareShow();
 }
 function adShareShow(){
-  const L=adShare.links[adShare.i];if(!L){closeModal();toast('✅ خلصتي النشر على كل اللينكات');return}
-  openModal('🚀 نشر الإعلان',`<p style="color:var(--muted);margin-bottom:8px">${adShare.i+1} من ${adShare.links.length}</p><div class="shrow"><div class="nm">${esc(L.name||'لينك '+(adShare.i+1))}</div><div class="mt" dir="ltr" style="text-align:right;word-break:break-all">${esc(L.link)}</div></div><p style="font-size:13px;color:var(--muted)">الإعلان هيتنسخ واللينك هيتفتح — الزقي وانشري وارجعي للتالي.</p>`,
+  const L=adShare.links[adShare.i];if(!L){closeModal();toast('✅ خلصت النشر على كل اللينكات');return}
+  openModal('🚀 نشر الإعلان',`<p style="color:var(--muted);margin-bottom:8px">${adShare.i+1} من ${adShare.links.length}</p><div class="shrow"><div class="nm">${esc(L.name||'لينك '+(adShare.i+1))}</div><div class="mt" dir="ltr" style="text-align:start;word-break:break-all">${esc(L.link)}</div></div><p style="font-size:13px;color:var(--muted)">الإعلان هيتنسخ واللينك هيتفتح — الزق وانشر وارجع للتالي.</p>`,
   `<button class="btn o" onclick="adShare.i++;adShareShow()">تخطي</button><button class="btn g3" onclick="adShareGo()">📋 انسخ وافتح ⏭</button>`);
 }
 async function adShareGo(){await copyText(adShare.t);openLink(adShare.links[adShare.i].link);adShare.i++;setTimeout(adShareShow,400)}
@@ -2293,8 +2329,8 @@ function sigBox(){return `<div class="shrow" style="margin-bottom:12px"><div cla
 function notifyBox(){
   if(!('Notification' in window))return `<div class="soon" style="margin-bottom:10px;font-size:13px">الجهاز أو المتصفح ده مش بيدعم الإشعارات — التنبيهات هتظهر جوه البرنامج.</div>`;
   if(Notification.permission==='granted')return `<div class="tipbox ok">✅ إشعارات الموبايل شغالة على المتصفح ده</div>`;
-  if(Notification.permission==='denied')return `<div class="tipbox">🔕 الإشعارات مقفولة على المتصفح ده.<br><b>Chrome:</b> قائمة ⋮ ← <b>Site controls</b> ← <b>Notifications</b> ← Allow<br><b>Samsung Internet:</b> علامة 🔒 جنب اللينك ← <b>Notifications</b> ← Allow<br>وبعدين اعملي Refresh. (كل متصفح ليه إذن لوحده)</div>`;
-  return `<button class="btn o" style="width:100%;margin-bottom:10px" onclick="enableNotify()">🔔 فعّلي إشعارات الموبايل</button>`;
+  if(Notification.permission==='denied')return `<div class="tipbox">🔕 الإشعارات مقفولة على المتصفح ده.<br><b>Chrome:</b> قائمة ⋮ ← <b>Site controls</b> ← <b>Notifications</b> ← Allow<br><b>Samsung Internet:</b> علامة 🔒 جنب اللينك ← <b>Notifications</b> ← Allow<br>وبعدين اعمل Refresh. (كل متصفح ليه إذن لوحده)</div>`;
+  return `<button class="btn o" style="width:100%;margin-bottom:10px" onclick="enableNotify()">🔔 فعّل إشعارات الموبايل</button>`;
 }
 
 /* ---------- حالة المزامنة ---------- */
@@ -2308,7 +2344,7 @@ function syncInfo(){
     <div class="drow"><span>الوحدات على الجهاز</span><span>${db.units.length.toLocaleString('en-US')}</span></div>
     <div class="drow"><span>العملاء على الجهاز</span><span>${db.reqs.length.toLocaleString('en-US')}</span></div>
     ${sync.lastErr?`<div class="alert red" style="cursor:default;display:block;margin-top:10px">آخر خطأ: ${esc(sync.lastErr)}</div>`:''}
-    <div class="soon" style="margin-top:10px;font-size:13px;line-height:1.8">💡 عشان تشوفي نفس البيانات على أي جهاز أو متصفح: ادخلي بنفس <b>الكود</b> ونفس <b>رقم التليفون</b>، والبيانات بتنزل لوحدها.</div>`,
+    <div class="soon" style="margin-top:10px;font-size:13px;line-height:1.8">💡 عشان تشوف نفس البيانات على أي جهاز أو متصفح: ادخل بنفس <b>الكود</b> ونفس <b>رقم التليفون</b>، والبيانات بتنزل لوحدها.</div>`,
   `<button class="btn o" onclick="closeModal()">إغلاق</button><button class="btn g" onclick="closeModal();toast('جاري المزامنة...');syncNow().then(()=>{toast(netOk?'✅ اتزامن':'⚠️ المزامنة ما نجحتش');render()})">🔄 مزامنة الآن</button>`);
 }
 
@@ -2347,9 +2383,9 @@ function soonView(id){
   const txt={
     owners:'<b>المرحلة 2:</b> بيانات الشركة (الاسم، رقم صاحب الشركة، Admin، عدد Sales، العنوان واللوكيشن، عدد الوحدات المباعة، اللينك) + سجل تعليقات مفتوح + تذكير 7 / 15 / 30 يوم + التقرير الذكي (تعديل، نسخ، WhatsApp، طباعة PDF) + تبويب التقرير الشهري + أداة إرسال Launches للGroups.',
     brokers:'<b>المرحلة 2:</b> بيانات الشركة (الاسم، رقم Team Leader، المشروع، الوحدات المتاحة سكني وتجاري، اللينك) + سجل تعليقات + تذكير 7 / 15 / 30 يوم + البنر الأحمر + WhatsApp متابعة جاهز + التقرير الذكي والتقرير الشهري.',
-    ads:'<b>المرحلة 4:</b> مولد إعلانات احترافي لأي وحدة + حملات Broadcast. (دلوقتي تقدري تبعتي أي وحدة من زرار 💬 إرسال على الكارت.)',
+    ads:'<b>المرحلة 4:</b> مولد إعلانات احترافي لأي وحدة + حملات Broadcast. (دلوقتي تقدر تبعت أي وحدة من زرار 💬 إرسال على الكارت.)',
     guide:'<b>المرحلة 4:</b> دليل المشاريع وScripts بالعربي والإنجليزي.',
-    help:'<b>المرحلة 4:</b> بوستر التثبيت على الموبايل والكمبيوتر وشرح الأقسام.<br><br>📲 <b>للتثبيت دلوقتي على أندرويد:</b> افتحي البرنامج في Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».'
+    help:'<b>المرحلة 4:</b> بوستر التثبيت على الموبايل والكمبيوتر وشرح الأقسام.<br><br>📲 <b>للتثبيت دلوقتي على أندرويد:</b> افتح البرنامج في Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».'
   }[id]||'';
   return `<section class="sec"><h2>${s.icon} ${s.name}</h2><div class="sub">القسم ده بيتبني</div><div class="soon">${txt}</div></section>`;
 }
@@ -2366,7 +2402,7 @@ function openQuick(kind,phone){
   setTimeout(()=>$('qk_ph')?.focus(),100);
 }
 async function startCall(){
-  const p=$('qk_ph').value.replace(/[^\d+]/g,'');if(p.length<8){toast('اكتبي رقم صحيح');return}
+  const p=$('qk_ph').value.replace(/[^\d+]/g,'');if(p.length<8){toast('اكتب رقم صحيح');return}
   await copyText(p);closeModal();
   toast('✅ الرقم اتنسخ: '+p+' — بيفتح شاشة الاتصال');
   setTimeout(()=>{location.href='tel:'+p},600);
