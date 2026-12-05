@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D3B2E">
+<meta name="robots" content="noindex">
+<title>سجّل طلبك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:linear-gradient(160deg,#0D3B2E,#145A45);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;color:#1f2a26}
+.card{background:#FFFDF7;border-radius:24px;max-width:430px;width:100%;padding:26px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25);border-top:5px solid #C9A45C}
+h1{font-size:22px;color:#0D3B2E;text-align:center}
+.co{text-align:center;color:#B08A3E;font-weight:700;margin:4px 0 4px;font-size:15px;min-height:20px}
+.sub{text-align:center;color:#6b756f;font-size:14px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px;color:#0D3B2E}
+input{width:100%;padding:13px 14px;border:1.5px solid #E8DFC9;border-radius:14px;font:inherit;font-size:16px;background:#F7F3EA;outline:none}
+input:focus{border-color:#C9A45C;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #E8DFC9;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:#0D3B2E;color:#fff;border-color:#0D3B2E}
+.opt{color:#9aa39e;font-weight:400;font-size:12px}
+button.go{width:100%;margin-top:20px;padding:15px;border:none;border-radius:16px;background:#0D3B2E;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+button.go:disabled{opacity:.6}
+.err{color:#B3261E;text-align:center;margin-top:10px;font-size:14px;min-height:18px}
+.ok{text-align:center;padding:20px 0}
+.ok .ic{font-size:56px}
+.ok h2{color:#0D3B2E;margin:10px 0 6px}
+.ok p{color:#6b756f;line-height:1.8}
+.ft{text-align:center;font-size:11px;color:#a8b0ab;margin-top:16px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="form">
+    <h1>سجّل طلبك وهنكلمك فوراً</h1>
+    <div class="co" id="co"></div>
+    <div class="sub">اكتب بياناتك وطلبك، وفريقنا هيتواصل معاك</div>
+    <label>الاسم</label><input id="nm" autocomplete="name">
+    <label>رقم الموبايل (WhatsApp)</label><input id="ph" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
+    <label>بتدور على إيه؟</label>
+    <div class="chips" id="tp"></div>
+    <label>المنطقة <span class="opt">(اختياري)</span></label><input id="ar" placeholder="مثلاً: التجمع، الشيخ زايد، الساحل">
+    <label>الميزانية <span class="opt">(اختياري)</span></label><input id="bd" inputmode="numeric" placeholder="مثلاً: 3 مليون">
+    <button class="go" id="go">إرسال الطلب</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="done" class="ok hidden"><div class="ic">✅</div><h2>طلبك وصل</h2><p>شكراً ليك، هنتواصل معاك في أقرب وقت.</p></div>
+  <div class="ft">KEYORA CRM</div>
+</div>
+<script>
+const SB_URL='https://wasxoxtuejwgbyurmdbz.supabase.co',SB_KEY='sb_publishable_lwjcxGQuHY-fuk7If-P9jw_KuS11kRE';
+const q=new URLSearchParams(location.search),K=q.get('k')||'',SRC={fb:'Facebook',ig:'Instagram',tt:'TikTok',wa:'WhatsApp'}[q.get('s')]||'الرابط';
+const $=i=>document.getElementById(i);
+async function rpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||m}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
+const TYPES=['شقة','فيلا','دوبلكس','شاليه / مصيف','محل / تجاري','مكتب / إداري','عيادة','إيجار'];let picked=[];
+$('tp').innerHTML=TYPES.map((t,i)=>`<button type="button" class="chip" data-i="${i}">${t}</button>`).join('');
+$('tp').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const t=TYPES[+b.dataset.i];picked=picked.includes(t)?picked.filter(x=>x!==t):[...picked,t];b.classList.toggle('on')};
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+(async()=>{if(!K){$('form').innerHTML='<p class="err">الرابط ده ناقص</p>';return}
+  try{const r=await rpc('kc_lead_info',{p_key:K});$('co').textContent=r.title||''}catch(e){$('form').innerHTML='<p class="err" style="padding:20px 0">الرابط ده مش شغال حالياً</p>'}})();
+$('go').onclick=async()=>{
+  const nm=$('nm').value.trim(),ph=$('ph').value.replace(/[^\d+]/g,'');
+  if(nm.length<2){$('err').textContent='اكتب اسمك';return}
+  if(ph.replace(/\D/g,'').length<10){$('err').textContent='اكتب رقم موبايل صحيح';return}
+  const need=[picked.length?'بيدور على: '+picked.join('، '):'',$('ar').value.trim()?'المنطقة: '+$('ar').value.trim():'',$('bd').value.trim()?'الميزانية: '+$('bd').value.trim():''].filter(Boolean).join(' | ');
+  $('err').textContent='';$('go').disabled=true;$('go').textContent='جاري الإرسال...';
+  try{await rpc('kc_lead',{p_key:K,p_name:nm,p_phone:ph,p_need:need,p_source:SRC});$('form').classList.add('hidden');$('done').classList.remove('hidden')}
+  catch(e){$('go').disabled=false;$('go').textContent='إرسال الطلب';$('err').textContent=/too_many/.test(e.message)?'حاول تاني بعد شوية':'حصلت مشكلة، حاول تاني'}
+};
+</script>
+</body>
+</html>
